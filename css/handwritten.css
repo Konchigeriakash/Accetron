@@ -1,0 +1,787 @@
+/* ==========================================================================
+   SEM 5 · ISE Notes - Handwritten-Style Notebook Theme
+   A4 Portrait, Ruled Notebook Paper, Authentic Student Ink, Vector KaTeX & SVGs
+   All fonts licensed under SIL Open Font License (OFL 1.1)
+   ========================================================================== */
+
+@import url('../fonts/fonts.css');
+@import url('../assets/katex/katex.min.css');
+
+:root {
+  /* Paper Dimensions (A4 Portrait) */
+  --page-width: 210mm;
+  --page-height: 297mm;
+  --content-top: 20mm;
+  --content-bottom: 18mm;
+  --content-left: 28mm;
+  --content-right: 14mm;
+
+  /* Ruled Line Grid - 28px standard rule */
+  --rule-height: 28px;
+  --rule-color: rgba(180, 205, 230, 0.45);
+  --paper-bg: #FCFBF7; /* Warm natural college paper */
+  --margin-line-red: rgba(220, 38, 38, 0.55);
+  --margin-line-red-faint: rgba(220, 38, 38, 0.25);
+
+  /* Essential Theme Tokens for SVGs and Diagrams */
+  --surface: #FFFFFF;
+  --surface-alt: #F8F9FA;
+  --bg: #FCFBF7;
+  --bg-soft: #F8F9FA;
+  --border: #334155;
+  --border-strong: #1E293B;
+  --ink: #163660;
+  --ink-muted: #4B5563;
+  --label: #1E293B;
+  --green: #15803D;
+  --green-hover: #166534;
+  --green-ink: #FFFFFF;
+  --green-tint: rgba(187, 247, 208, 0.45);
+  --green-tint-ink: #14532D;
+  --brand: #2563EB;
+
+  /* Restrained Student Pen System */
+  --ink-blue: #163660;       /* Rich blue ballpoint / fountain pen for body text */
+  --ink-dark: #0f172a;       /* Black pen for headings and primary labels */
+  --ink-red: #b91c1c;        /* Red pen for exam tips, warnings & common mistakes */
+  --ink-green: #15803d;      /* Green pen for definitions & accepted states */
+  --ink-purple: #6b21a8;     /* Purple pen for formulas, theorems & math keys */
+  --ink-accent: #b45309;     /* Warm amber/brown pen for examples */
+
+  /* Highlighters */
+  --hl-yellow: rgba(254, 240, 138, 0.5);
+  --hl-green: rgba(187, 247, 208, 0.5);
+  --hl-pink: rgba(251, 207, 232, 0.5);
+  --hl-blue: rgba(186, 230, 253, 0.45);
+
+  /* Font Stacks - Strictly NO generic 'cursive', Arial, Times, or Consolas fallbacks */
+  --font-body: 'Patrick Hand', 'KaTeX_Math', 'KaTeX_Main', 'KaTeX_AMS', 'JetBrains Mono', sans-serif;
+  --font-heading: 'Caveat', 'Patrick Hand', 'KaTeX_Math', 'KaTeX_Main', 'KaTeX_AMS', 'JetBrains Mono', sans-serif;
+  --font-kalam: 'Kalam', 'Patrick Hand', 'KaTeX_Math', 'KaTeX_Main', 'KaTeX_AMS', 'JetBrains Mono', sans-serif;
+  --font-mono: 'JetBrains Mono', 'KaTeX_Main', 'KaTeX_Math', 'KaTeX_AMS', sans-serif;
+  --font-display: var(--font-heading);
+}
+
+button, input, select, textarea, optgroup, option {
+  font-family: inherit !important;
+}
+
+code, pre, kbd, samp, tt, .code, .mono, .section-badge {
+  font-family: var(--font-mono) !important;
+}
+
+svg text, text.st-txt, text.el-txt {
+  font-family: var(--font-heading), var(--font-body), sans-serif !important;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #e2e8f0; /* Soft neutral desktop viewer background */
+  font-family: var(--font-body);
+  color: var(--ink-blue);
+  font-size: 18px; /* Readable, comfortable handwriting scale */
+  line-height: var(--rule-height);
+  -webkit-font-smoothing: antialiased;
+}
+
+em, i {
+  font-style: normal !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  color: var(--ink-dark);
+}
+
+strong, b {
+  font-family: var(--font-kalam) !important;
+  font-weight: 700 !important;
+  color: var(--ink-dark);
+}
+
+@media print {
+  .notebook-nav-bar {
+    display: none !important;
+  }
+}
+
+/* Responsive Top Bar for Web View */
+.notebook-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0f172a;
+  color: #f8fafc;
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.notebook-nav-bar a.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #f8fafc;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  transition: all 0.2s ease;
+}
+
+.notebook-nav-bar a.nav-btn:hover {
+  background-color: rgba(255,255,255,0.15);
+}
+
+.notebook-nav-bar a.nav-btn-primary {
+  background-color: #10b981;
+  border-color: #10b981;
+  color: #064e3b;
+}
+
+.notebook-nav-bar a.nav-btn-primary:hover {
+  background-color: #059669;
+}
+
+@media print {
+  .notebook-nav-bar {
+    display: none !important;
+  }
+}
+
+/* Page Container (A4 Dimensions) */
+.notebook-page {
+  width: var(--page-width);
+  height: var(--page-height);
+  min-height: var(--page-height);
+  max-height: var(--page-height);
+  position: relative;
+  overflow: hidden;
+  margin: 20px auto;
+  background-color: var(--paper-bg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  page-break-after: always;
+  break-after: page;
+}
+
+@media print {
+  body {
+    background-color: transparent !important;
+  }
+  .notebook-page {
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Ruled Lines Background */
+.page-ruled {
+  background-color: var(--paper-bg);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    var(--rule-color) 28px
+  );
+  background-position: 0 var(--content-top);
+}
+
+/* Margin Red Lines */
+.notebook-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 22mm;
+  width: 1.5px;
+  background-color: var(--margin-line-red);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.notebook-page::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24mm;
+  width: 0.5px;
+  background-color: var(--margin-line-red-faint);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* 3 Standard Punch Holes */
+.punch-hole {
+  position: absolute;
+  left: 8mm;
+  width: 7mm;
+  height: 7mm;
+  border-radius: 50%;
+  background-color: #e5e0d3;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.25), 0 0 0 1px #d6cebe;
+  z-index: 3;
+}
+.punch-top { top: 40mm; }
+.punch-mid { top: 145mm; }
+.punch-bot { top: 250mm; }
+
+/* Page Header & Footer */
+.page-header {
+  position: absolute;
+  top: 6mm;
+  left: var(--content-left);
+  right: var(--content-right);
+  height: 10mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 15px;
+  color: var(--ink-dark);
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.7);
+  padding-bottom: 1mm;
+  z-index: 5;
+}
+
+.page-header .header-left {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.page-header .header-right {
+  font-style: normal;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60%;
+}
+
+.page-footer {
+  position: absolute;
+  bottom: 6mm;
+  left: var(--content-left);
+  right: var(--content-right);
+  height: 8mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  color: var(--ink-muted);
+  border-top: 1px dashed rgba(148, 163, 184, 0.7);
+  padding-top: 1mm;
+  z-index: 5;
+}
+
+/* Page Content Body (Fixed 34 Ruled Lines = 952px) */
+.page-content {
+  position: absolute;
+  top: var(--content-top);
+  bottom: var(--content-bottom);
+  left: var(--content-left);
+  right: var(--content-right);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  z-index: 4;
+  padding-top: 3px; /* Exact baseline calibration for 28px ruled lines */
+}
+
+/* Typography Locked to 28px Grid Multiples */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--ink-dark);
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  font-size: 32px;
+  line-height: calc(var(--rule-height) * 2); /* 56px = 2 ruled lines */
+  margin-bottom: var(--rule-height);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 26px;
+  line-height: calc(var(--rule-height) * 2); /* 56px = 2 ruled lines */
+  margin: 0;
+  color: var(--ink-dark);
+  font-weight: 700;
+  display: inline-block;
+  border-bottom: 2px solid var(--ink-dark);
+  padding-bottom: 0;
+}
+
+h3 {
+  font-size: 22px;
+  line-height: var(--rule-height); /* 28px = 1 ruled line */
+  margin: 0;
+  color: var(--ink-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--ink-red);
+  text-underline-offset: 3px;
+}
+
+h4 {
+  font-size: 19px;
+  line-height: var(--rule-height);
+  font-weight: 700;
+  color: var(--ink-dark);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  line-height: var(--rule-height);
+}
+
+ul, ol {
+  margin: 0;
+  padding-left: 24px;
+  line-height: var(--rule-height);
+}
+
+li {
+  line-height: var(--rule-height);
+  margin: 0;
+}
+
+/* Human Variations */
+.wobble-1 { transform: rotate(-0.25deg); }
+.wobble-2 { transform: rotate(0.25deg); }
+.wobble-3 { transform: rotate(-0.15deg); }
+.wobble-4 { transform: rotate(0.2deg); }
+
+/* Inks & Highlights */
+.ink-red { color: var(--ink-red); }
+.ink-green { color: var(--ink-green); }
+.ink-purple { color: var(--ink-purple); }
+.ink-dark { color: var(--ink-dark); }
+.ink-blue { color: var(--ink-blue); }
+
+.hl-box, .hl-yellow {
+  background: var(--hl-yellow);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+.hl-green {
+  background: var(--hl-green);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+.hl-pink {
+  background: var(--hl-pink);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+.hl-blue {
+  background: var(--hl-blue);
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+/* Authentic Student Callout Blocks */
+.hand-card {
+  position: relative;
+  margin: 14px 0;
+  padding: 7px 14px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-left: 3.5px solid var(--ink-blue);
+  border-radius: 2px;
+}
+
+.hand-label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 19px;
+  display: inline-block;
+  margin-bottom: 2px;
+  letter-spacing: 0.2px;
+}
+
+.card-def {
+  border-left-color: var(--ink-green);
+  background-color: rgba(240, 253, 244, 0.55);
+}
+.card-def .hand-label {
+  color: var(--ink-green);
+  text-decoration: underline;
+  text-decoration-color: var(--ink-green);
+}
+
+.card-formula {
+  border-left-color: var(--ink-purple);
+  background-color: rgba(250, 245, 255, 0.55);
+}
+.card-formula .hand-label {
+  color: var(--ink-purple);
+  text-decoration: underline;
+  text-decoration-color: var(--ink-purple);
+}
+
+.card-example {
+  border-left-color: var(--ink-accent);
+  background-color: rgba(254, 243, 199, 0.45);
+}
+.card-example .hand-label {
+  color: var(--ink-accent);
+  text-decoration: underline;
+  text-decoration-color: var(--ink-accent);
+}
+
+.card-tip {
+  border-left-color: var(--ink-red);
+  background-color: rgba(254, 242, 242, 0.55);
+}
+.card-tip .hand-label {
+  color: var(--ink-red);
+  text-decoration: underline;
+  text-decoration-color: var(--ink-red);
+}
+
+.card-warning {
+  border-left-color: #c2410c;
+  background-color: rgba(255, 247, 237, 0.55);
+}
+.card-warning .hand-label {
+  color: #c2410c;
+  text-decoration: underline;
+  text-decoration-color: #c2410c;
+}
+
+.card-recall {
+  border-left-color: #475569;
+  background-color: rgba(248, 250, 252, 0.55);
+}
+.card-recall .hand-label {
+  color: #475569;
+  text-decoration: underline;
+  text-decoration-color: #475569;
+}
+
+/* Practice Problem Cards */
+.practice-card, .problem-card {
+  position: relative;
+  margin: 14px 0;
+  padding: 7px 14px;
+  background-color: rgba(239, 246, 255, 0.45);
+  border-left: 3.5px solid #2563eb;
+  border-radius: 2px;
+}
+
+.practice-header {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 19px;
+  color: #1d4ed8;
+  margin-bottom: 2px;
+  text-decoration: underline;
+}
+
+.practice-ans-box {
+  border-top: 1px dashed #93c5fd;
+  padding-top: 4px;
+  margin-top: 4px;
+}
+
+.ans-badge {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--ink-green);
+  text-decoration: underline;
+  margin-right: 6px;
+}
+
+/* Rough.js Vector Overlays */
+.card-rough-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-content-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.h2-rough-line {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 2px;
+  pointer-events: none;
+}
+
+/* KaTeX Equations in Notebook (Royal Blue Ink) */
+.katex {
+  font-family: KaTeX_Main, KaTeX_Math, KaTeX_AMS, 'Patrick Hand', sans-serif !important;
+  color: #1a365d !important;
+}
+
+.katex .mathrm, .katex .text {
+  font-family: KaTeX_Main, 'Patrick Hand', sans-serif !important;
+}
+
+.katex-display {
+  margin: 6px 0 !important;
+  overflow-x: auto !important;
+}
+
+.formula-highlight {
+  display: inline-block;
+  border: 1px solid rgba(107, 33, 168, 0.4);
+  border-radius: 2px;
+  background-color: rgba(250, 245, 255, 0.6);
+  padding: 2px 10px;
+  margin: 2px 0;
+}
+
+/* Hand-ruled Student Tables */
+.hand-table-wrap {
+  margin: 14px 0;
+  overflow-x: auto;
+}
+
+table.hand-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: var(--rule-height);
+  background-color: transparent;
+  border-top: 2px solid var(--ink-dark);
+  border-bottom: 2px solid var(--ink-dark);
+  border-left: none;
+  border-right: none;
+}
+
+table.hand-table th {
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-dark);
+  border-bottom: 1.5px solid var(--ink-dark);
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  padding: 3px 8px;
+  background-color: rgba(254, 240, 138, 0.35); /* Subtle yellow highlighter header */
+  text-align: left;
+}
+
+table.hand-table td {
+  border-bottom: 1px dashed rgba(148, 163, 184, 0.7);
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  padding: 3px 8px;
+  color: var(--ink-blue);
+}
+
+/* Monospace Code Blocks */
+.hand-code-box {
+  background-color: rgba(241, 245, 249, 0.75);
+  border: 1px dashed #94a3b8;
+  border-radius: 4px;
+  padding: 6px 12px;
+  margin: 10px 0;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 20px;
+  color: #0f172a;
+  white-space: pre-wrap;
+}
+
+/* Diagrams & Flowcharts (Full Text Column Width, Centered, Never Clipped) */
+.diagram-wrapper, .diagram-card, .diagram-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 12px auto;
+  text-align: center;
+  background-color: transparent;
+  border: none;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.diagram-wrapper svg, .diagram-card svg, .diagram-container svg, svg.svg-diagram {
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100%;
+  display: block;
+  margin: 0 auto;
+}
+
+.diagram-title, .diagram-caption {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: var(--ink-dark);
+  margin: 4px auto;
+  font-style: italic;
+  text-align: center;
+}
+
+/* SVG Text elements style */
+svg text {
+  font-family: var(--font-heading), var(--font-body), sans-serif !important;
+  fill: var(--ink-blue) !important;
+}
+
+/* Interactive Note Callout (for explorers) */
+.interactive-note {
+  border-left: 3px dashed #0284c7;
+  background-color: rgba(240, 249, 255, 0.6);
+  padding: 4px 12px;
+  margin: 6px 0;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  color: #0369a1;
+}
+
+/* Cover Page (Page 1) */
+.cover-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  margin-left: var(--content-left);
+  margin-right: var(--content-right);
+  width: calc(var(--page-width) - var(--content-left) - var(--content-right));
+  padding: 10mm 2mm;
+  text-align: center;
+}
+
+.cover-header {
+  margin-top: 10mm;
+}
+
+.cover-badge {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e3a8a;
+  border: 1.5px solid #1e3a8a;
+  border-radius: 999px;
+  padding: 2px 16px;
+  margin-bottom: 12px;
+}
+
+.cover-title {
+  font-family: var(--font-heading);
+  font-size: 38px;
+  line-height: 44px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.cover-subtitle {
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: #2563eb;
+  margin-bottom: 16px;
+}
+
+.cover-syllabus-card {
+  border: 1.5px solid #64748b;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 16px;
+  line-height: 24px;
+  margin: 10px auto;
+  max-width: 92%;
+}
+
+.cover-toc-card {
+  border: 1.8px solid #1e3a8a;
+  border-radius: 6px;
+  background: rgba(248, 250, 252, 0.9);
+  padding: 12px 18px;
+  text-align: left;
+  margin: 10px auto;
+  max-width: 92%;
+  width: 92%;
+}
+
+.cover-toc-title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e3a8a;
+  border-bottom: 1.5px dashed #93c5fd;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.toc-item {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dotted #cbd5e1;
+}
+
+.cover-footer {
+  margin-bottom: 5mm;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+
+/* Mobile & Browser Responsive Rules */
+@media screen and (max-width: 840px) {
+  body {
+    background-color: #f1f5f9;
+  }
+  .notebook-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    max-height: none !important;
+    margin: 12px 0 !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08) !important;
+    page-break-after: unset !important;
+    break-after: unset !important;
+  }
+  .page-content {
+    position: static !important;
+    padding: 15px 14px 25px 28px !important;
+  }
+  .page-header, .page-footer {
+    position: static !important;
+    padding: 8px 14px !important;
+  }
+  .punch-hole { display: none !important; }
+}

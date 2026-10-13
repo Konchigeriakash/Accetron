@@ -1,0 +1,15 @@
+{
+  "name": "sem5-notes",
+  "version": "1.0.0",
+  "description": "SEM 5 · ISE Notes Portal - Centralized study portal for 5th Semester ISE engineering students",
+  "private": true,
+  "scripts": {
+    "verify": "python scripts/verify_cie1_gates.py",
+    "check:paths": "python scripts/check_site_paths.py",
+    "check:mojibake": "python scripts/verify_no_mojibake.py"
+  },
+  "devDependencies": {
+    "playwright": "^1.64.0",
+    "roughjs": "^4.6.6"
+  }
+}

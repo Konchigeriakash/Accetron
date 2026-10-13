@@ -1,0 +1,90 @@
+{
+  "AI-2.pdf": {
+    "sourcePath": "A:\\SEM 5\\ISE552 - AI\\Recent Notes\\AI-2.pdf",
+    "targetPath": "notes/ai/recent-notes/ai-intelligent-agents-intro.pdf",
+    "unit": 1,
+    "title": "Unit 1 - Introduction to AI & Intelligent Agents Lecture Presentation",
+    "topic": "Introduction to AI, 4 Approaches, PEAS & Agent Architectures",
+    "sizeBytes": 1701680,
+    "size": "1.7 MB",
+    "pages": 39,
+    "sha256": "da9833ba8541c416f4066060ea0b4404746f3ce05a76e0be43b4df9d1cf43ff9"
+  },
+  "WhatsApp Image 2026-09-07 at 9.11.31 AM.jpeg": {
+    "sourcePath": "A:\\SEM 5\\ISE552 - AI\\Recent Notes\\WhatsApp Image 2026-09-07 at 9.11.31 AM.jpeg",
+    "targetPath": "notes/ai/recent-notes/ai-important-questions.jpg",
+    "unit": 1,
+    "title": "Unit 1 - Important Questions Board Photo (9 Core Questions)",
+    "topic": "Curated Classroom 9-Question List",
+    "sizeBytes": 38050,
+    "size": "38 KB",
+    "type": "image",
+    "sha256": "84f2f3a9cf1b988f98a28fe7da5107da5a78cc31d686001ffcb888db09c86126"
+  },
+  "AI-Intelligent_Agents.pdf": {
+    "sourcePath": "A:\\SEM 5\\ISE552 - AI\\Recent Notes\\AI-Intelligent_Agents.pdf",
+    "targetPath": "notes/ai/recent-notes/ai-problem-solving-agents.pdf",
+    "unit": 2,
+    "title": "Unit 2 - Problem-Solving Agents & State-Space Formulation",
+    "topic": "5 Components of Problem Formulation & State-Space Representation",
+    "sizeBytes": 418510,
+    "size": "409 KB",
+    "pages": 15,
+    "sha256": "9fab6beb07040409cb352c809e53ce833c8bf228be0ecab951c56ea880a62372"
+  },
+  "AI-Intelligent_Agents-PS.pdf": {
+    "sourcePath": "A:\\SEM 5\\ISE552 - AI\\Recent Notes\\AI-Intelligent_Agents-PS.pdf",
+    "targetPath": "notes/ai/recent-notes/ai-problem-solving-agents-ps.pdf",
+    "unit": 2,
+    "title": "Unit 2 - Problem-Solving Agents (Problem Set & Formulation)",
+    "topic": "Problem-Solving Agents Classroom Problem Set",
+    "sizeBytes": 419163,
+    "size": "410 KB",
+    "pages": 16,
+    "sha256": "eb90bc4737107297e68c679267104b281f6215eb3793f7737397b919d7d2beeb"
+  },
+  "AI-AGENTS-Uninformed_Search.pdf": {
+    "sourcePath": "A:\\SEM 5\\ISE552 - AI\\Recent Notes\\AI-AGENTS-Uninformed_Search.pdf",
+    "targetPath": "notes/ai/recent-notes/ai-uninformed-search.pdf",
+    "unit": 2,
+    "title": "Unit 2 - Uninformed Search Strategies (BFS, DFS, UCS, DLS, IDS)",
+    "topic": "Blind Search Algorithms & Criteria Comparison",
+    "sizeBytes": 174456,
+    "size": "171 KB",
+    "pages": 15,
+    "sha256": "b38e69e199cc8742b2d7117b960f27c3da89ecb41a547a46944b260902888636"
+  },
+  "AI-Informed_Search.pdf": {
+    "sourcePath": "A:\\SEM 5\\ISE552 - AI\\Recent Notes\\AI-Informed_Search.pdf",
+    "targetPath": "notes/ai/recent-notes/ai-informed-search.pdf",
+    "unit": 2,
+    "title": "Unit 2 - Informed Search Strategies (Heuristics, Greedy & A*)",
+    "topic": "Heuristic Search, Greedy Best-First & A* Optimality",
+    "sizeBytes": 177846,
+    "size": "174 KB",
+    "pages": 19,
+    "sha256": "ec144ec4086055ce8c0fc3fe61beaeecbb2b5b14197368bb3ad14e8a715fbc35"
+  },
+  "AI-Local_Search.pdf": {
+    "sourcePath": "A:\\SEM 5\\ISE552 - AI\\Recent Notes\\AI-Local_Search.pdf",
+    "targetPath": "notes/ai/recent-notes/ai-local-search.pdf",
+    "unit": 2,
+    "title": "Unit 2 - Local Search Algorithms (Hill Climbing & Simulated Annealing)",
+    "topic": "Optimization Landscapes, Hill Climbing & Simulated Annealing",
+    "sizeBytes": 174371,
+    "size": "171 KB",
+    "pages": 19,
+    "sha256": "f9ad028ea466986cf01b1b4f44766f600f9185a5e317c2a71f005aee73c4d320"
+  },
+  "AI-Adversarial_Search.pdf": {
+    "sourcePath": "A:\\SEM 5\\ISE552 - AI\\Recent Notes\\AI-Adversarial_Search.pdf",
+    "targetPath": "notes/ai/recent-notes/ai-adversarial-search.pdf",
+    "unit": 2,
+    "title": "Unit 2 - Adversarial Search & Game Playing (Minimax & Alpha-Beta)",
+    "topic": "Game Playing, Minimax & Alpha-Beta Pruning",
+    "sizeBytes": 194418,
+    "size": "190 KB",
+    "pages": 19,
+    "sha256": "558783e9d1cae235eebdf872bc8cb52c418706346294709ca693f1d248c8959f"
+  }
+}

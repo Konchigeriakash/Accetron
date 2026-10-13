@@ -1,0 +1,3133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontend Development using React JS (23ISAEC594) — CIE-1 Question Bank</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg: #090d16;
+  --surface: #111827;
+  --surface-alt: #0f172a;
+  --border: #1e293b;
+  --brand: #38bdf8;
+  --brand-dim: #0c4a6e;
+  --green: #10b981;
+  --orange: #f59e0b;
+  --red: #ef4444;
+  --indigo: #6366f1;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --code-bg: #1e293b;
+  --code-text: #38bdf8;
+  --tag-must: #dc2626;
+  --tag-high: #ea580c;
+  --tag-med: #16a34a;
+  --c26: #d97706;
+  --c25: #0d9488;
+  --cie: #dc2626;
+
+  /* Complete Design & SVG Tokens (Dark) */
+  --surface:#162232;--surface-alt:#0d1622;--bg-card:#162232;--bg-primary:#0b1118;--bg-secondary:#111b27;--bg-soft:#162232;--bg-tertiary:#1f2e3d;
+  --border:#2a3d52;--border-color:#2a3d52;--border-strong:#3d5673;--border-subtle:#1f2e3d;--stroke:#64748b;
+  --text:#f8fafc;--text-main:#f8fafc;--text-primary:#f8fafc;--text-secondary:#94a3b8;--text-muted:#94a3b8;--ink-muted:#94a3b8;
+  --green:#4ade80;--green-ink:#86efac;--green-tint:#14532d;--green-tint-ink:#bbf7d0;--success:#4ade80;
+  --brand-tint:#083344;--warning:#fbbf24;--callout-warning-label:#fbbf24;--danger:#f87171;
+  --orange:#fb923c;--purple:#a78bfa;--code:#162232;--code-bg:#162232;--code-text:#f8fafc;--codebg:#162232;--codeink:#f8fafc;
+  --kw:#60a5fa;--str:#34d399;--num:#fbbf24;--com:#64748b;--label:#94a3b8;--tag:#94a3b8;
+
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #cbd5e1;
+    --brand: #0284c7;
+    --brand-dim: #e0f2fe;
+    --green: #059669;
+    --orange: #d97706;
+    --red: #dc2626;
+    --indigo: #4f46e5;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --code-bg: #f8fafc;
+    --code-text: #0369a1;
+  
+  /* Complete Design & SVG Tokens (Light) */
+  --surface:#ffffff;--surface-alt:#f1f5f9;--bg-card:#ffffff;--bg-primary:#ffffff;--bg-secondary:#f8fafc;--bg-soft:#f1f5f9;--bg-tertiary:#e2e8f0;
+  --border:#cbd5e1;--border-color:#cbd5e1;--border-strong:#94a3b8;--border-subtle:#e2e8f0;--stroke:#64748b;
+  --text:#0f172a;--text-main:#0f172a;--text-primary:#0f172a;--text-secondary:#475569;--text-muted:#64748b;--ink-muted:#64748b;
+  --green:#16a34a;--green-ink:#15803d;--green-tint:#dcfce7;--green-tint-ink:#166534;--success:#16a34a;
+  --brand-tint:#e0f2fe;--warning:#b45309;--callout-warning-label:#b45309;--danger:#dc2626;
+  --orange:#ea580c;--purple:#7c3aed;--code:#f1f5f9;--code-bg:#f1f5f9;--code-text:#0f172a;--codebg:#f1f5f9;--codeink:#0f172a;
+  --kw:#2563eb;--str:#059669;--num:#d97706;--com:#94a3b8;--label:#475569;--tag:#475569;
+
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 16px 80px;
+}
+header.hero {
+  padding: 34px 0 12px;
+}
+header.hero h1 {
+  margin: 0 0 6px;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--brand);
+}
+header.hero p {
+  margin: 4px 0;
+  color: var(--text-muted);
+}
+.scope-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font-size: 0.95rem;
+}
+.scope-box b { color: var(--brand); }
+
+/* Sticky controls */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  padding: 10px 0;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+.search-input {
+  flex: 1 1 240px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+}
+.search-input:focus { border-color: var(--brand); }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn:hover, .btn.active {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand);
+}
+.counter {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-left: auto;
+}
+
+/* Frequency table */
+.freq-table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 30px;
+}
+table.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  text-align: left;
+}
+table.freq-table th, table.freq-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+table.freq-table th {
+  background: var(--surface-alt);
+  color: var(--brand);
+  font-weight: 700;
+  white-space: nowrap;
+}
+table.freq-table tr:hover { background: color-mix(in srgb, var(--brand) 8%, transparent); }
+table.freq-table a { color: var(--text); text-decoration: none; font-weight: 600; }
+table.freq-table a:hover { color: var(--brand); text-decoration: underline; }
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.badge.must { background: rgba(220, 38, 38, 0.2); color: #f87171; border: 1px solid #ef4444; }
+.badge.high { background: rgba(234, 88, 12, 0.2); color: #fb923c; border: 1px solid #f97316; }
+.badge.med { background: rgba(22, 163, 74, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+.dot.c26 { background: var(--c26); }
+.dot.c25 { background: var(--c25); }
+.dot.cie { background: var(--cie); }
+
+/* Question Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 22px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.card:hover { border-color: color-mix(in srgb, var(--brand) 50%, var(--border)); }
+.chead {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+}
+.chead .rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.chead .ctitle { flex: 1; }
+.chead h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+.chead .meta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+.chead .meta .unit { color: var(--text-muted); }
+.chead .chips {
+  margin-top: 6px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.chip {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--border);
+  color: var(--text);
+}
+.chip.c26 { background: rgba(217, 119, 6, 0.2); color: #fde68a; border: 1px solid #d97706; }
+.chip.c25 { background: rgba(13, 148, 136, 0.2); color: #99f6e4; border: 1px solid #0d9488; }
+.chip.cie { background: rgba(220, 38, 38, 0.2); color: #fecaca; border: 1px solid #dc2626; }
+
+.done-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-left: auto;
+}
+details.ans {
+  padding: 0;
+}
+details.ans summary {
+  padding: 10px 20px;
+  font-weight: 700;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--surface) 95%, var(--border));
+  color: var(--brand);
+  border-bottom: 1px solid var(--border);
+}
+.abody {
+  padding: 18px 20px 22px;
+  font-size: 0.96rem;
+}
+.qv {
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+  border-left: 3px solid var(--brand);
+  padding: 8px 14px;
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+}
+.warn {
+  background: color-mix(in srgb, var(--orange) 12%, transparent);
+  border-left: 3px solid var(--orange);
+  padding: 8px 14px;
+  border-radius: 0 6px 6px 0;
+  margin-top: 16px;
+  font-size: 0.88rem;
+}
+.src {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+/* EXAM DIAGRAM CONTAINER */
+.exam-diag {
+  margin: 18px 0 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.exam-diag .diag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: color-mix(in srgb, var(--surface) 80%, var(--border));
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+.exam-diag .diag-tag {
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--brand);
+  text-transform: uppercase;
+}
+.exam-diag .diag-sub {
+  color: var(--text-muted);
+  font-style: italic;
+}
+.exam-diag .diag-canvas {
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: auto;
+}
+.exam-diag svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Code and Table formatting */
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+}
+pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 0.9rem;
+}
+table.data-table th, table.data-table td {
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+}
+table.data-table th { background: var(--surface-alt); color: var(--brand); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1>Frontend Development using React JS (23ISAEC594) — CIE-1 Question Bank</h1>
+  <p>Merged from <b>23ISAEC594 Semester End Examinations (Jan 2026)</b>, <b>Ramaiah CIE-1 Midterms (2025/2026)</b>, and faculty lecture syllabi. Ranked by historical frequency with verified solutions, code implementations, and hand-drawable exam diagrams.</p>
+  <div class="scope-box">
+    <b>Scope Included:</b> Unit 1 (SPA Philosophy, Virtual DOM vs Real DOM, Reconciliation, JSX Compilation & Babel, Components & Props, props.children, Unidirectional Data Flow, Declarative UI) and Unit 2 (State Management, useState with Objects/Arrays, Lifting State Up, Component Lifecycle & useEffect, Event Bubbling & SyntheticEvents, Controlled vs Uncontrolled Forms, Rules of Hooks).<br>
+    <b>Exam Pattern:</b> 50 Marks total (SEE) / 15-20 Marks (CIE-1). Part-A 10 Objective/MCQ items (1M each), Part-B Descriptive/Coding questions (4M each).
+  </div>
+</header>
+
+<div class="bar">
+  <input type="text" id="searchBox" class="search-input" placeholder="Search topics (e.g. Virtual DOM, useEffect, useState, Babel)...">
+  <div class="filters">
+    <button class="btn active" data-filter="all">All</button>
+    <button class="btn" data-filter="must">Must do (High Freq)</button>
+    <button class="btn" data-filter="high">High</button>
+    <button class="btn" data-filter="expand">Expand all</button>
+    <button class="btn" data-filter="collapse">Collapse all</button>
+  </div>
+  <div class="counter"><span id="doneCount">0</span> / 20 topics done</div>
+</div>
+
+<h2>Frequency overview</h2>
+<div class="freq-table-wrap">
+<table class="freq-table">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Topic</th>
+      <th>Unit</th>
+      <th>Times asked</th>
+      <th>Exam appearances</th>
+      <th>Avg marks</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr data-tier="must">
+  <td>1</td>
+  <td><a href="#vdom">Virtual DOM & Reconciliation</a></td>
+  <td>Unit 1</td>
+  <td class="num"><span class="badge must">4&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q1a (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q1a (5M)"></span><span class="dot c25" title="SEE 2025 Q1a (6M)"></span></td>
+  <td class="num">6</td>
+</tr>
+<tr data-tier="must">
+  <td>2</td>
+  <td><a href="#lifecycle">Component Lifecycle Phases</a></td>
+  <td>Unit 1</td>
+  <td class="num"><span class="badge must">4&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Part-A Q3/Q4 (2M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q1b (6M)"></span><span class="dot c25" title="SEE 2025 Q1b (6M)"></span></td>
+  <td class="num">6</td>
+</tr>
+<tr data-tier="must">
+  <td>3</td>
+  <td><a href="#controlled">Controlled vs Uncontrolled Forms</a></td>
+  <td>Unit 2</td>
+  <td class="num"><span class="badge must">4&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Part-A Q6 (1M)"></span><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q6a (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q2b (5M)"></span></td>
+  <td class="num">5</td>
+</tr>
+<tr data-tier="must">
+  <td>4</td>
+  <td><a href="#babel">JSX Compilation & Babel</a></td>
+  <td>Unit 1</td>
+  <td class="num"><span class="badge must">3&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q2a (4M)"></span><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Part-A Q2 (1M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q1a (4M)"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="must">
+  <td>5</td>
+  <td><a href="#rules">Two Rules of Hooks</a></td>
+  <td>Unit 2</td>
+  <td class="num"><span class="badge must">3&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q10a (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q2a (6M)"></span><span class="dot c25" title="SEE 2025 Q2a (5M)"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="must">
+  <td>6</td>
+  <td><a href="#stateflow">Unidirectional Data Flow</a></td>
+  <td>Unit 1</td>
+  <td class="num"><span class="badge must">3&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q4b (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q1b (5M)"></span><span class="dot c25" title="SEE 2025 Q2b (6M)"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="must">
+  <td>7</td>
+  <td><a href="#usestate">useState with Objects & Arrays</a></td>
+  <td>Unit 2</td>
+  <td class="num"><span class="badge must">3&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q10a (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q2a (5M)"></span><span class="dot c26" title="Faculty PPT Chapter 2 Slide 11"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="must">
+  <td>8</td>
+  <td><a href="#lift">Lifting State Up</a></td>
+  <td>Unit 2</td>
+  <td class="num"><span class="badge must">3&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q6b (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q2b (6M)"></span><span class="dot c25" title="SEE 2025 Q3b (6M)"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="must">
+  <td>9</td>
+  <td><a href="#useeffect">useEffect & Timer Cleanup</a></td>
+  <td>Unit 2</td>
+  <td class="num"><span class="badge must">3&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q10b (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q2b (5M)"></span><span class="dot c25" title="SEE 2025 Q4a (5M)"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="high">
+  <td>10</td>
+  <td><a href="#bubbling">SyntheticEvent & Bubbling</a></td>
+  <td>Unit 2</td>
+  <td class="num"><span class="badge high">3&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q5a (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q2a (4M)"></span><span class="dot c25" title="SEE 2025 Q3a (6M)"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="high">
+  <td>11</td>
+  <td><a href="#propsvsstate">props.children vs Normal Props</a></td>
+  <td>Unit 1</td>
+  <td class="num"><span class="badge high">3&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q3b (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q1b (4M)"></span><span class="dot c26" title="Faculty PPT Chapter 1 Slide 85"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="high">
+  <td>12</td>
+  <td><a href="#declarative">Declarative vs Imperative UI</a></td>
+  <td>Unit 1</td>
+  <td class="num"><span class="badge high">3&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q1b (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q1a (4M)"></span><span class="dot c25" title="SEE 2025 Q1b (5M)"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="high">
+  <td>13</td>
+  <td><a href="#syntax">JSX Syntax Rules</a></td>
+  <td>Unit 1</td>
+  <td class="num"><span class="badge high">3&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q2b (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q1a (5M)"></span><span class="dot c26" title="Faculty PPT Chapter 1 Slide 42"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="high">
+  <td>14</td>
+  <td><a href="#inputs">Handling Multi-Input Forms</a></td>
+  <td>Unit 2</td>
+  <td class="num"><span class="badge high">3&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q6a (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q2b (5M)"></span><span class="dot c26" title="Lab Exercise Form Handling"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="high">
+  <td>15</td>
+  <td><a href="#reactdom">Role of ReactDOM & createRoot</a></td>
+  <td>Unit 1</td>
+  <td class="num"><span class="badge high">2&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q1a (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q1a (4M)"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="high">
+  <td>16</td>
+  <td><a href="#parentchild">Parent-to-Child Message Passing</a></td>
+  <td>Unit 1</td>
+  <td class="num"><span class="badge high">2&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q4a (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q1b (4M)"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="high">
+  <td>17</td>
+  <td><a href="#propdrill">Prop Drilling & Context API</a></td>
+  <td>Unit 1</td>
+  <td class="num"><span class="badge high">2&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q4b (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q2b (6M)"></span></td>
+  <td class="num">5</td>
+</tr>
+<tr data-tier="high">
+  <td>18</td>
+  <td><a href="#typing">Character Counter Component</a></td>
+  <td>Unit 2</td>
+  <td class="num"><span class="badge high">2&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q5b (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q2a (5M)"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="high">
+  <td>19</td>
+  <td><a href="#funcprops">Student Marks & Grade Component</a></td>
+  <td>Unit 1</td>
+  <td class="num"><span class="badge high">2&times;</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Q3a (4M)"></span><span class="dot cie" title="Ramaiah CIE-1 Oct-2025 Q1b (5M)"></span></td>
+  <td class="num">4</td>
+</tr>
+<tr data-tier="must">
+  <td>20</td>
+  <td><a href="#see-mcq">SEE Jan-2026 Part-A (10 Questions)</a></td>
+  <td>Units 1-2</td>
+  <td class="num"><span class="badge must">100%</span></td>
+  <td><span class="dot c26" title="23ISAEC594 SEE Jan-2026 Part-A Q1-Q10 (10M)"></span><span class="dot cie" title="Faculty Question Bank Objective"></span></td>
+  <td class="num">10</td>
+</tr>
+  </tbody>
+</table>
+</div>
+
+<div class="cards-wrap">
+<section class="card" id="vdom" data-tier="must" data-unit="Unit 1 &middot; Core Architecture">
+<div class="chead">
+  <div class="rank">1</div>
+  <div class="ctitle">
+    <h2>Virtual DOM & Reconciliation — Diffing heuristics, element types & keys in O(n) time</h2>
+    <div class="meta">
+      <span class="badge must">Asked 4&times; &middot; MUST DO</span>
+      <span class="unit">Unit 1 &middot; Core Architecture</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q1a &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q1a &middot; 5M</span><span class="chip c25">SEE 2025 &middot; Q1a &middot; 6M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="vdom"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> What is the Virtual DOM in React? &middot; Explain how the Reconciliation algorithm updates the real DOM efficiently &middot; Discuss heuristic O(n) diffing assumptions.</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the two virtual trees compared by the O(n) heuristic diffing algorithm to output batched Real DOM patches.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 260" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-react" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Left: Previous Virtual DOM -->
+  <g transform="translate(15, 20)">
+    <rect width="210" height="220" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="105" y="25" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="700">PREVIOUS VIRTUAL DOM</text>
+    <!-- Tree nodes -->
+    <circle cx="105" cy="55" r="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="105" y="59" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">&lt;div&gt;</text>
+    
+    <line x1="95" y1="70" x2="60" y2="105" stroke="#475569" stroke-width="1.5"/>
+    <line x1="115" y1="70" x2="150" y2="105" stroke="#475569" stroke-width="1.5"/>
+    
+    <circle cx="60" cy="115" r="15" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="60" y="119" text-anchor="middle" fill="#f8fafc" font-size="10">&lt;h1&gt;</text>
+    <circle cx="150" cy="115" r="15" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="150" y="119" text-anchor="middle" fill="#f8fafc" font-size="10">&lt;p&gt;</text>
+    
+    <line x1="60" y1="130" x2="60" y2="165" stroke="#475569" stroke-width="1.5"/>
+    <circle cx="60" cy="175" r="14" fill="#334155" stroke="#64748b" stroke-width="1"/>
+    <text x="60" y="179" text-anchor="middle" fill="#94a3b8" font-size="9">"Score: 5"</text>
+    
+    <text x="105" y="210" text-anchor="middle" fill="#64748b" font-size="10">Snapshot at time t0</text>
+  </g>
+
+  <!-- Center: Diffing Engine Box -->
+  <g transform="translate(245, 20)">
+    <rect width="250" height="220" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,2"/>
+    <text x="125" y="25" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">RECONCILIATION &middot; O(n) DIFF</text>
+    
+    <rect x="15" y="42" width="220" height="36" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+    <text x="25" y="57" fill="#f8fafc" font-size="10" font-weight="700">1. Different Type Heuristic:</text>
+    <text x="25" y="70" fill="#94a3b8" font-size="9">Tears down old tree, rebuilds new</text>
+
+    <rect x="15" y="86" width="220" height="36" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+    <text x="25" y="101" fill="#f8fafc" font-size="10" font-weight="700">2. Same Type Heuristic:</text>
+    <text x="25" y="114" fill="#94a3b8" font-size="9">Retains node, only patches changed attrs</text>
+
+    <rect x="15" y="130" width="220" height="36" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+    <text x="25" y="145" fill="#f8fafc" font-size="10" font-weight="700">3. Keyed Children Heuristic:</text>
+    <text x="25" y="158" fill="#94a3b8" font-size="9">Matches keys across renders (reorders)</text>
+
+    <rect x="25" y="178" width="200" height="28" rx="6" fill="#0369a1" stroke="#38bdf8" stroke-width="1"/>
+    <text x="125" y="196" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">Generates Minimal Mutation Set</text>
+  </g>
+
+  <!-- Right: Real DOM Patch -->
+  <g transform="translate(515, 20)">
+    <rect width="230" height="220" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="115" y="25" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">ACTUAL BROWSER DOM</text>
+    
+    <!-- Real DOM nodes -->
+    <circle cx="115" cy="55" r="16" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <text x="115" y="59" text-anchor="middle" fill="#94a3b8" font-size="10">&lt;div&gt;</text>
+    
+    <line x1="105" y1="70" x2="70" y2="105" stroke="#334155" stroke-width="1.5"/>
+    <line x1="125" y1="70" x2="160" y2="105" stroke="#334155" stroke-width="1.5"/>
+    
+    <circle cx="70" cy="115" r="15" fill="#1e293b" stroke="#10b981" stroke-width="2"/>
+    <text x="70" y="119" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">&lt;h1&gt;*</text>
+    <circle cx="160" cy="115" r="15" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+    <text x="160" y="119" text-anchor="middle" fill="#64748b" font-size="10">&lt;p&gt;</text>
+    
+    <line x1="70" y1="130" x2="70" y2="165" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="25" y="165" width="90" height="24" rx="4" fill="#065f46" stroke="#10b981" stroke-width="1"/>
+    <text x="70" y="181" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="700">"Score: 6" (Patched!)</text>
+
+    <text x="115" y="210" text-anchor="middle" fill="#10b981" font-size="10">Zero Full Page Repaints</text>
+  </g>
+
+  <!-- Connective Arrows -->
+  <line x1="225" y1="130" x2="245" y2="130" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-react)"/>
+  <line x1="495" y1="130" x2="515" y2="130" stroke="#10b981" stroke-width="2" marker-end="url(#arr-green)"/>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Definition of Virtual DOM</h4><p>The <strong>Virtual DOM (VDOM)</strong> is a lightweight, in-memory JavaScript object representation of the real browser DOM. Directly manipulating the real DOM is slow and expensive because each mutation triggers layout recalculation, style recalculation, and page re-rendering (reflow and repaint).</p>
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"><svg viewBox="0 0 780 240" class="diagram-svg" role="img" aria-label="Workflow diagram showing State Change leading to Previous VDOM and New VDOM diffing, calculating minimal patch and updating Real DOM" style="width:100%;max-width:760px;margin:1.25rem auto;display:block;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 9 5 L 0 9 z" fill="var(--accent, #3b82f6)"/></marker>
+  </defs>
+            <title>Virtual DOM Reconciliation Architecture</title>
+            <!-- Step 1: State Change -->
+            <rect x="20" y="80" width="130" height="70" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+            <text x="85" y="110" text-anchor="middle" font-weight="700" fill="var(--text-primary)" font-size="12">State Change</text>
+            <text x="85" y="130" text-anchor="middle" fill="var(--text-secondary)" font-size="10">User Interaction</text>
+
+            <path d="M 150 115 L 180 115" stroke="var(--green)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+
+            <!-- Step 2: New VDOM Tree -->
+            <rect x="190" y="40" width="160" height="70" rx="10" fill="var(--surface)" stroke="var(--green)" stroke-width="2"/>
+            <text x="270" y="70" text-anchor="middle" font-weight="700" fill="var(--green)" font-size="12">New VDOM Tree</text>
+            <text x="270" y="90" text-anchor="middle" fill="var(--text-secondary)" font-size="10">Re-rendered in Memory</text>
+
+            <rect x="190" y="130" width="160" height="70" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+            <text x="270" y="160" text-anchor="middle" font-weight="700" fill="var(--text-primary)" font-size="12">Previous VDOM Tree</text>
+            <text x="270" y="180" text-anchor="middle" fill="var(--text-secondary)" font-size="10">Cached Snapshot</text>
+
+            <!-- Diffing Algorithm Box -->
+            <path d="M 350 75 L 390 100" stroke="var(--green)" stroke-width="2" fill="none"/>
+            <path d="M 350 165 L 390 130" stroke="var(--green)" stroke-width="2" fill="none"/>
+
+            <rect x="400" y="75" width="170" height="80" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+            <text x="485" y="105" text-anchor="middle" font-weight="800" fill="var(--text-primary)" font-size="13">Diffing Algorithm</text>
+            <text x="485" y="125" text-anchor="middle" fill="var(--green)" font-weight="600" font-size="11">O(n) Heuristic Diff</text>
+            <text x="485" y="142" text-anchor="middle" fill="var(--text-secondary)" font-size="9">Computes Delta Patch</text>
+
+            <path d="M 570 115 L 610 115" stroke="var(--green)" stroke-width="2" marker-end="url(#arrow)" fill="none"/>
+
+            <!-- Real DOM Batch Update -->
+            <rect x="620" y="75" width="140" height="80" rx="12" fill="var(--surface)" stroke="var(--green)" stroke-width="2.5"/>
+            <text x="690" y="105" text-anchor="middle" font-weight="800" fill="var(--green)" font-size="13">Real Browser DOM</text>
+            <text x="690" y="125" text-anchor="middle" fill="var(--text-primary)" font-size="10">Targeted Patch</text>
+            <text x="690" y="142" text-anchor="middle" fill="var(--text-secondary)" font-size="9">Minimal Reflow/Repaint</text>
+          </svg></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+<h4>2. The Reconciliation Diffing Algorithm ($O(n)$)</h4><p>When component state changes, React creates a new Virtual DOM snapshot and compares it with the previous snapshot. React achieves an $O(n)$ heuristic comparison based on two key assumptions:</p><ol><li><strong>Different Element Types Produce Different Trees:</strong> If a root element changes type (e.g. from <code>&lt;div&gt;</code> to <code>&lt;span&gt;</code>), React unmounts the entire old tree and mounts a new tree from scratch without attempting to diff children.</li><li><strong>Keys Identify Stable Children:</strong> When list items change, React uses unique <code>key</code> props to match children across renders, determining whether an item was inserted, deleted, or reordered without tearing down all nodes.</li></ol><h4>3. Batching & Patching</h4><p>React calculates the minimal set of changes (the "diff") and applies them in a single batched update to the real DOM, ensuring 60 FPS UI responsiveness.</p>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> State the two core diffing heuristics clearly: (1) Elements of different types generate completely different trees; (2) Keys are used to match children across renders.</p>
+    <p class="src">From: React Official Docs (Reconciliation); Unit 1 Slides (UNIT-1 ReactJS.pptx, slides 14–17)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="lifecycle" data-tier="must" data-unit="Unit 1 &middot; Core Architecture">
+<div class="chead">
+  <div class="rank">2</div>
+  <div class="ctitle">
+    <h2>React Component Lifecycle — Mounting, Updating, and Unmounting phases with modern Hook equivalents</h2>
+    <div class="meta">
+      <span class="badge must">Asked 4&times; &middot; MUST DO</span>
+      <span class="unit">Unit 1 &middot; Core Architecture</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Part-A &middot; 2M</span><span class="chip cie">CIE-1 &middot; Q1b &middot; 6M</span><span class="chip c25">SEE 2025 &middot; Q1b &middot; 6M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="lifecycle"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Explain the three phases of the React component lifecycle &middot; Compare class lifecycle methods with their modern React Hook equivalents.</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the 3-column chronological lifecycle matrix: Mounting, Updating, and Unmounting with Class methods vs Hook equivalents.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 270" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <!-- Columns: 3 phases -->
+  <!-- Phase 1: Mounting -->
+  <g transform="translate(15, 15)">
+    <rect width="230" height="240" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="230" height="34" rx="8" fill="#0284c7"/>
+    <text x="115" y="22" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">1. MOUNTING (Birth)</text>
+    
+    <rect x="15" y="46" width="200" height="28" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="115" y="64" text-anchor="middle" fill="#f8fafc" font-size="10">constructor(props)</text>
+
+    <line x1="115" y1="74" x2="115" y2="86" stroke="#38bdf8" stroke-width="1.5"/>
+
+    <rect x="15" y="86" width="200" height="28" rx="5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="115" y="104" text-anchor="middle" fill="#38bdf8" font-size="10" font-weight="700">render() &middot; Returns JSX</text>
+
+    <line x1="115" y1="114" x2="115" y2="126" stroke="#38bdf8" stroke-width="1.5"/>
+
+    <rect x="15" y="126" width="200" height="28" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="115" y="144" text-anchor="middle" fill="#f8fafc" font-size="10">React Updates DOM &amp; Refs</text>
+
+    <line x1="115" y1="154" x2="115" y2="166" stroke="#38bdf8" stroke-width="1.5"/>
+
+    <rect x="15" y="166" width="200" height="32" rx="5" fill="#065f46" stroke="#10b981" stroke-width="1.5"/>
+    <text x="115" y="181" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="700">componentDidMount()</text>
+    <text x="115" y="193" text-anchor="middle" fill="#34d399" font-size="8">API Calls &middot; Subscriptions</text>
+
+    <rect x="15" y="206" width="200" height="24" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+    <text x="115" y="222" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700">Hook: useEffect(..., [])</text>
+  </g>
+
+  <!-- Phase 2: Updating -->
+  <g transform="translate(265, 15)">
+    <rect width="230" height="240" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect width="230" height="34" rx="8" fill="#d97706"/>
+    <text x="115" y="22" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">2. UPDATING (Growth)</text>
+    
+    <rect x="15" y="46" width="200" height="28" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="115" y="64" text-anchor="middle" fill="#f8fafc" font-size="10">New Props or setState()</text>
+
+    <line x1="115" y1="74" x2="115" y2="86" stroke="#f59e0b" stroke-width="1.5"/>
+
+    <rect x="15" y="86" width="200" height="28" rx="5" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="115" y="104" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">render() &middot; Re-evaluates</text>
+
+    <line x1="115" y1="114" x2="115" y2="126" stroke="#f59e0b" stroke-width="1.5"/>
+
+    <rect x="15" y="126" width="200" height="28" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="115" y="144" text-anchor="middle" fill="#f8fafc" font-size="10">getSnapshotBeforeUpdate()</text>
+
+    <line x1="115" y1="154" x2="115" y2="166" stroke="#f59e0b" stroke-width="1.5"/>
+
+    <rect x="15" y="166" width="200" height="32" rx="5" fill="#78350f" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="115" y="181" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">componentDidUpdate()</text>
+    <text x="115" y="193" text-anchor="middle" fill="#fcd34d" font-size="8">DOM side-effects after re-render</text>
+
+    <rect x="15" y="206" width="200" height="24" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+    <text x="115" y="222" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700">Hook: useEffect(..., [deps])</text>
+  </g>
+
+  <!-- Phase 3: Unmounting -->
+  <g transform="translate(515, 15)">
+    <rect width="230" height="240" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+    <rect width="230" height="34" rx="8" fill="#dc2626"/>
+    <text x="115" y="22" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">3. UNMOUNTING (Death)</text>
+    
+    <rect x="15" y="60" width="200" height="36" rx="5" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="115" y="78" text-anchor="middle" fill="#f8fafc" font-size="10">Component Removed</text>
+    <text x="115" y="90" text-anchor="middle" fill="#94a3b8" font-size="8">Removed from Real DOM tree</text>
+
+    <line x1="115" y1="96" x2="115" y2="120" stroke="#ef4444" stroke-width="1.5"/>
+
+    <rect x="15" y="120" width="200" height="50" rx="5" fill="#7f1d1d" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="115" y="140" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="700">componentWillUnmount()</text>
+    <text x="115" y="155" text-anchor="middle" fill="#fca5a5" font-size="9">clearInterval &middot; removeListener</text>
+
+    <line x1="115" y1="170" x2="115" y2="206" stroke="#ef4444" stroke-width="1.5"/>
+
+    <rect x="15" y="206" width="200" height="24" rx="4" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+    <text x="115" y="222" text-anchor="middle" fill="#ef4444" font-size="9" font-weight="700">Hook: return () =&gt; cleanup()</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Three Lifecycle Phases</h4>
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"><svg viewBox="0 0 760 220" class="diagram-svg" role="img" aria-label="React Component Lifecycle Phases" style="width:100%;max-width:760px;margin:1.25rem auto;display:block;">
+  <title>React Component Lifecycle Phases</title>
+  <desc>Three major lifecycle phases: Mounting, Updating, and Unmounting, mapped to class lifecycle methods and modern React hooks.</desc>
+  <defs>
+    <marker id="react-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--accent, #3b82f6)"/>
+    </marker>
+  </defs>
+
+  <rect x="30" y="20" width="220" height="180" rx="8" fill="var(--surface-card, #ffffff)" stroke="var(--green, #10b981)" stroke-width="2"/>
+  <rect x="30" y="20" width="220" height="32" rx="8" fill="var(--green-tint, #ecfdf5)"/>
+  <text x="140" y="42" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="var(--green-tint-ink, #065f46)">1. MOUNTING</text>
+  <text x="50" y="75" font-family="var(--font-mono, monospace)" font-size="12" font-weight="600" fill="var(--text-primary, #0f172a)">&bull; constructor()</text>
+  <text x="50" y="100" font-family="var(--font-mono, monospace)" font-size="12" font-weight="600" fill="var(--text-primary, #0f172a)">&bull; render()</text>
+  <text x="50" y="125" font-family="var(--font-mono, monospace)" font-size="12" font-weight="600" fill="var(--text-primary, #0f172a)">&bull; componentDidMount()</text>
+  <line x1="50" y1="140" x2="230" y2="140" stroke="var(--border-color, #cbd5e1)" stroke-width="1"/>
+  <text x="140" y="165" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="var(--green, #10b981)">Hook Equivalent:</text>
+  <text x="140" y="185" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="11" fill="var(--text-secondary, #64748b)">useEffect(..., [])</text>
+
+  <line x1="250" y1="110" x2="268" y2="110" stroke="var(--accent, #3b82f6)" stroke-width="2" marker-end="url(#react-arr)"/>
+
+  <rect x="270" y="20" width="220" height="180" rx="8" fill="var(--surface-card, #ffffff)" stroke="var(--accent, #3b82f6)" stroke-width="2"/>
+  <rect x="270" y="20" width="220" height="32" rx="8" fill="rgba(59, 130, 246, 0.12)"/>
+  <text x="380" y="42" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="var(--accent, #3b82f6)">2. UPDATING</text>
+  <text x="290" y="75" font-family="sans-serif" font-size="11.5" fill="var(--text-secondary, #64748b)">(New props, setState())</text>
+  <text x="290" y="100" font-family="var(--font-mono, monospace)" font-size="12" font-weight="600" fill="var(--text-primary, #0f172a)">&bull; render()</text>
+  <text x="290" y="125" font-family="var(--font-mono, monospace)" font-size="12" font-weight="600" fill="var(--text-primary, #0f172a)">&bull; componentDidUpdate()</text>
+  <line x1="290" y1="140" x2="470" y2="140" stroke="var(--border-color, #cbd5e1)" stroke-width="1"/>
+  <text x="380" y="165" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="var(--accent, #3b82f6)">Hook Equivalent:</text>
+  <text x="380" y="185" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="11" fill="var(--text-secondary, #64748b)">useEffect(..., [deps])</text>
+
+  <line x1="490" y1="110" x2="508" y2="110" stroke="var(--accent, #3b82f6)" stroke-width="2" marker-end="url(#react-arr)"/>
+
+  <rect x="510" y="20" width="220" height="180" rx="8" fill="var(--surface-card, #ffffff)" stroke="#ef4444" stroke-width="2"/>
+  <rect x="510" y="20" width="220" height="32" rx="8" fill="rgba(239, 68, 68, 0.12)"/>
+  <text x="620" y="42" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#ef4444">3. UNMOUNTING</text>
+  <text x="530" y="80" font-family="sans-serif" font-size="11.5" fill="var(--text-secondary, #64748b)">(Component removed)</text>
+  <text x="530" y="115" font-family="var(--font-mono, monospace)" font-size="12" font-weight="600" fill="var(--text-primary, #0f172a)">&bull; componentWillUnmount()</text>
+  <line x1="530" y1="140" x2="710" y2="140" stroke="var(--border-color, #cbd5e1)" stroke-width="1"/>
+  <text x="620" y="165" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#ef4444">Hook Equivalent:</text>
+  <text x="620" y="185" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="11" fill="var(--text-secondary, #64748b)">return () =&gt; cleanup()</text>
+</svg></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+<ol><li><strong>Mounting:</strong> When a component instance is being created and inserted into the DOM.</li><li><strong>Updating:</strong> When a component re-renders due to changes in <code>props</code> or <code>state</code>.</li><li><strong>Unmounting:</strong> When a component is removed from the DOM and destroyed.</li></ol><h4>2. Comparison: Class Methods vs Functional Hooks</h4><table class="table-clean"><thead><tr><th>Lifecycle Phase</th><th>Class Component Method</th><th>Functional Component Hook Equivalent</th><th>Typical Purpose</th></tr></thead><tbody><tr><td><strong>Mounting</strong></td><td><code>componentDidMount()</code></td><td><code>useEffect(() => { ... }, [])</code> (empty dependency array)</td><td>API network calls, setting up WebSocket listeners, DOM measurements.</td></tr><tr><td><strong>Updating</strong></td><td><code>componentDidUpdate(prevProps, prevState)</code></td><td><code>useEffect(() => { ... }, [dep1, dep2])</code></td><td>Responding to prop/state updates (e.g. re-fetching data on user ID change).</td></tr><tr><td><strong>Unmounting</strong></td><td><code>componentWillUnmount()</code></td><td><code>useEffect(() => { return () => { cleanup(); } }, [])</code></td><td>Clearing interval timers, canceling pending network requests, removing event listeners.</td></tr></tbody></table>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> Be sure to contrast componentDidMount (empty dependency array []) with componentDidUpdate ([deps]) and componentWillUnmount (cleanup return function).</p>
+    <p class="src">From: React Official Docs; Unit 1 Slides (UNIT-1 ReactJS.pptx, slides 45–50)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="controlled" data-tier="must" data-unit="Unit 2 &middot; State & Forms">
+<div class="chead">
+  <div class="rank">3</div>
+  <div class="ctitle">
+    <h2>Controlled vs Uncontrolled Components — Form state binding, SyntheticEvent vs useRef</h2>
+    <div class="meta">
+      <span class="badge must">Asked 4&times; &middot; MUST DO</span>
+      <span class="unit">Unit 2 &middot; State & Forms</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Part-A &middot; 1M</span><span class="chip c26">SEE Jan-2026 &middot; Q6a &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q2b &middot; 5M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="controlled"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Differentiate between controlled and uncontrolled components in React &middot; Which component pattern is favored and why?</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the two flowcharts side-by-side: Controlled (State binds value + onChange) vs Uncontrolled (DOM holds state + useRef reads on demand).</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 240" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+    <marker id="arr-u" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <!-- Left Box: Controlled Component -->
+  <g transform="translate(15, 20)">
+    <rect width="350" height="200" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+    <text x="175" y="25" text-anchor="middle" fill="#10b981" font-size="13" font-weight="700">CONTROLLED COMPONENT (React Governed)</text>
+    
+    <!-- State Box -->
+    <rect x="30" y="50" width="120" height="40" rx="6" fill="#065f46" stroke="#10b981" stroke-width="1.5"/>
+    <text x="90" y="68" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="700">React State</text>
+    <text x="90" y="82" text-anchor="middle" fill="#d1fae5" font-size="8">useState("")</text>
+
+    <!-- DOM Input Box -->
+    <rect x="200" y="50" width="120" height="40" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+    <text x="260" y="68" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">&lt;input /&gt;</text>
+    <text x="260" y="82" text-anchor="middle" fill="#94a3b8" font-size="8">DOM Element</text>
+
+    <!-- Arrows: Value down, onChange up -->
+    <path d="M 150 62 L 200 62" stroke="#10b981" stroke-width="2" marker-end="url(#arr-c)"/>
+    <text x="175" y="55" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">value={val}</text>
+
+    <path d="M 260 90 L 260 130 L 90 130 L 90 90" fill="none" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-c)"/>
+    <text x="175" y="145" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700">onChange={e =&gt; setVal(e.target.value)}</text>
+
+    <rect x="25" y="160" width="300" height="26" rx="4" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="175" y="177" text-anchor="middle" fill="#94a3b8" font-size="9">&check; Single Source of Truth &middot; Instant Validation &middot; Push UI</text>
+  </g>
+
+  <!-- Right Box: Uncontrolled Component -->
+  <g transform="translate(395, 20)">
+    <rect width="350" height="200" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+    <text x="175" y="25" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="700">UNCONTROLLED COMPONENT (DOM Governed)</text>
+    
+    <!-- DOM Input Box -->
+    <rect x="30" y="50" width="130" height="40" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="95" y="68" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">&lt;input /&gt;</text>
+    <text x="95" y="82" text-anchor="middle" fill="#fcd34d" font-size="8">Stores state internally</text>
+
+    <!-- Ref Box -->
+    <rect x="200" y="50" width="120" height="40" rx="6" fill="#78350f" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="260" y="68" text-anchor="middle" fill="#fef3c7" font-size="10" font-weight="700">useRef()</text>
+    <text x="260" y="82" text-anchor="middle" fill="#fde68a" font-size="8">ref={inputRef}</text>
+
+    <path d="M 160 70 L 200 70" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-u)"/>
+    <text x="180" y="63" text-anchor="middle" fill="#f59e0b" font-size="8">ref link</text>
+
+    <!-- On submit arrow -->
+    <rect x="30" y="115" width="290" height="32" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <text x="175" y="132" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="700">On Submit: const val = inputRef.current.value</text>
+    <text x="175" y="143" text-anchor="middle" fill="#94a3b8" font-size="8">Pull data on demand &middot; defaultValue="abc"</text>
+
+    <rect x="25" y="160" width="300" height="26" rx="4" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="175" y="177" text-anchor="middle" fill="#94a3b8" font-size="9">&check; Legacy code &middot; Non-React library integration &middot; File inputs</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>Comparison: Controlled vs Uncontrolled Components</h4><table class="table-clean"><thead><tr><th>Parameter</th><th>Controlled Components (Recommended)</th><th>Uncontrolled Components</th></tr></thead><tbody><tr><td><strong>State Source</strong></td><td>Managed directly by React state (<code>useState</code>).</td><td>Managed by the DOM itself (internal DOM state).</td></tr><tr><td><strong>Value Access</strong></td><td>Values accessed via React state variables.</td><td>Values accessed via <code>useRef()</code> DOM reference.</td></tr><tr><td><strong>Form Validation</strong></td><td>Instant real-time validation on every keystroke.</td><td>Validation typically performed only at form submission.</td></tr><tr><td><strong>Example Syntax</strong></td><td><code>&lt;input value={val} onChange={e =&gt; setVal(e.target.value)} /&gt;</code></td><td><code>&lt;input type="text" ref={inputRef} defaultValue="Initial" /&gt;</code></td></tr></tbody></table>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> Highlight that Controlled inputs bind state to the value prop with onChange handlers, making React the single source of truth.</p>
+    <p class="src">From: React Official Docs (Uncontrolled Components); Unit 2 Slides (Unit-2.pdf, pages 23–24)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="babel" data-tier="must" data-unit="Unit 1 &middot; Syntax & Compilation">
+<div class="chead">
+  <div class="rank">4</div>
+  <div class="ctitle">
+    <h2>JSX Compilation Internals — Babel AST transformations into React.createElement calls</h2>
+    <div class="meta">
+      <span class="badge must">Asked 3&times; &middot; MUST DO</span>
+      <span class="unit">Unit 1 &middot; Syntax & Compilation</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q2a &middot; 4M</span><span class="chip c26">SEE Jan-2026 &middot; Part-A &middot; 1M</span><span class="chip cie">CIE-1 &middot; Q1a &middot; 4M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="babel"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Explain how JSX is compiled internally with Babel transformations &middot; What does React.createElement() take as arguments?</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the 3-stage compilation pipeline: JSX tag &rarr; Babel React.createElement call &rarr; React Element virtual DOM object.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 220" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Step 1: JSX Source -->
+  <g transform="translate(15, 20)">
+    <rect width="210" height="180" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="210" height="28" rx="8" fill="#0284c7"/>
+    <text x="105" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">STAGE 1: JSX SOURCE</text>
+    
+    <rect x="15" y="42" width="180" height="110" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="25" y="65" fill="#f43f5e" font-size="10" font-family="monospace">&lt;div <tspan fill="#38bdf8">className</tspan>=<tspan fill="#f59e0b">"card"</tspan>&gt;</text>
+    <text x="40" y="85" fill="#f43f5e" font-size="10" font-family="monospace">&lt;h1&gt;<tspan fill="#f8fafc">CIE Exam</tspan>&lt;/h1&gt;</text>
+    <text x="40" y="105" fill="#f43f5e" font-size="10" font-family="monospace">&lt;p&gt;<tspan fill="#f8fafc">React JS</tspan>&lt;/p&gt;</text>
+    <text x="25" y="125" fill="#f43f5e" font-size="10" font-family="monospace">&lt;/div&gt;</text>
+
+    <text x="105" y="170" text-anchor="middle" fill="#94a3b8" font-size="9">Syntactic sugar for developer</text>
+  </g>
+
+  <!-- Step 2: Babel Transpiler -->
+  <g transform="translate(265, 20)">
+    <rect width="230" height="180" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect width="230" height="28" rx="8" fill="#d97706"/>
+    <text x="115" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">STAGE 2: BABEL TRANSFORM</text>
+    
+    <rect x="15" y="42" width="200" height="110" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="22" y="62" fill="#38bdf8" font-size="9" font-family="monospace">React.createElement(</text>
+    <text x="32" y="77" fill="#f59e0b" font-size="9" font-family="monospace">"div",</text>
+    <text x="32" y="92" fill="#a7f3d0" font-size="9" font-family="monospace">{ className: "card" },</text>
+    <text x="32" y="107" fill="#38bdf8" font-size="9" font-family="monospace">React.createElement("h1"...),</text>
+    <text x="32" y="122" fill="#38bdf8" font-size="9" font-family="monospace">React.createElement("p"...)</text>
+    <text x="22" y="137" fill="#38bdf8" font-size="9" font-family="monospace">)</text>
+
+    <text x="115" y="170" text-anchor="middle" fill="#94a3b8" font-size="9">Pure Vanilla JS executable</text>
+  </g>
+
+  <!-- Step 3: Virtual Object Output -->
+  <g transform="translate(535, 20)">
+    <rect width="210" height="180" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <rect width="210" height="28" rx="8" fill="#059669"/>
+    <text x="105" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">STAGE 3: REACT ELEMENT</text>
+    
+    <rect x="15" y="42" width="180" height="110" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <text x="25" y="60" fill="#a7f3d0" font-size="9" font-family="monospace">{</text>
+    <text x="35" y="75" fill="#f8fafc" font-size="9" font-family="monospace">$$typeof: Symbol(...),</text>
+    <text x="35" y="90" fill="#38bdf8" font-size="9" font-family="monospace">type: "div",</text>
+    <text x="35" y="105" fill="#f59e0b" font-size="9" font-family="monospace">props: {</text>
+    <text x="45" y="120" fill="#cbd5e1" font-size="8" font-family="monospace">className: "card",</text>
+    <text x="45" y="133" fill="#cbd5e1" font-size="8" font-family="monospace">children: [...]</text>
+    <text x="35" y="146" fill="#f59e0b" font-size="9" font-family="monospace">}</text>
+    <text x="25" y="149" fill="#a7f3d0" font-size="9" font-family="monospace">}</text>
+
+    <text x="105" y="170" text-anchor="middle" fill="#10b981" font-size="9">Lightweight VDOM JS Object</text>
+  </g>
+
+  <!-- Connecting Arrows -->
+  <line x1="225" y1="110" x2="265" y2="110" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-b)"/>
+  <line x1="495" y1="110" x2="535" y2="110" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-b)"/>
+</svg>
+
+  </div>
+</div>
+    <h4>1. JSX Compilation Process</h4><p>Browsers cannot understand JSX directly because it is not standard ECMAScript. During the build process, a JavaScript compiler such as <strong>Babel</strong> transforms JSX into plain JavaScript function calls.</p><h4>2. Classic Runtime: <code>React.createElement</code></h4><p>Each JSX tag compiles into a call to <code>React.createElement(type, props, ...children)</code>:</p><ul><li><strong>Type:</strong> A string for HTML tags (<code>'div'</code>, <code>'h1'</code>) or a function/class reference for custom components (<code>App</code>).</li><li><strong>Props:</strong> An object containing all attributes and event handlers (or <code>null</code> if none).</li><li><strong>Children:</strong> Any nested JSX elements, text strings, or expressions passed as rest parameters.</li></ul><h4>3. Transformation Example:</h4><p><strong>Input JSX:</strong></p><pre class="code-block"><code>const element = (
+  &lt;div className="card"&gt;
+    &lt;h1&gt;Welcome&lt;/h1&gt;
+    &lt;p&gt;Hello Aki&lt;/p&gt;
+  &lt;/div&gt;
+);</code></pre><p><strong>Babel Transpiled Output:</strong></p><pre class="code-block"><code>const element = React.createElement(
+  'div',
+  { className: 'card' },
+  React.createElement('h1', null, 'Welcome'),
+  React.createElement('p', null, 'Hello Aki')
+);</code></pre><p>This produces a lightweight Virtual DOM JavaScript object with properties: <code>{ $$typeof: Symbol(react.element), type: 'div', props: { className: 'card', children: [...] } }</code>.</p>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> Remember signature: React.createElement(type, props, ...children). Show how nested tags expand into nested calls.</p>
+    <p class="src">From: React Official Docs; Unit 1 Slides (UNIT-1 ReactJS.pptx, slide 18)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="rules" data-tier="must" data-unit="Unit 2 &middot; Hooks & Internals">
+<div class="chead">
+  <div class="rank">5</div>
+  <div class="ctitle">
+    <h2>Two Rules of Hooks — Top-level calls, order preservation & Fiber linked-list internals</h2>
+    <div class="meta">
+      <span class="badge must">Asked 3&times; &middot; MUST DO</span>
+      <span class="unit">Unit 2 &middot; Hooks & Internals</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q10a &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q2a &middot; 6M</span><span class="chip c25">SEE 2025 &middot; Q2a &middot; 5M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="rules"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> State the two Rules of Hooks in React and explain why these rules must be strictly followed.</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the Fiber Linked-List chain of hooks and show why calling a hook inside an if-statement breaks index pointer alignment.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 220" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-hook" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Title Banner -->
+  <rect x="15" y="10" width="730" height="30" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <text x="380" y="29" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">RULE OF HOOKS INTERNALS: FIBER LINKED-LIST EXECUTION ORDER</text>
+
+  <!-- Fiber Node Box -->
+  <g transform="translate(15, 55)">
+    <rect width="120" height="145" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+    <text x="60" y="25" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Fiber Node</text>
+    <rect x="15" y="45" width="90" height="40" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="60" y="62" text-anchor="middle" fill="#94a3b8" font-size="8">pointer to:</text>
+    <text x="60" y="76" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700">memoizedState</text>
+    <text x="60" y="115" text-anchor="middle" fill="#64748b" font-size="8">Maintains hook chain</text>
+    <text x="60" y="130" text-anchor="middle" fill="#64748b" font-size="8">per component</text>
+  </g>
+
+  <path d="M 135 110 L 165 110" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-hook)"/>
+
+  <!-- Hook Node 1 -->
+  <g transform="translate(165, 55)">
+    <rect width="160" height="145" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+    <rect width="160" height="24" rx="8" fill="#065f46"/>
+    <text x="80" y="16" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="700">HOOK 1 (Index 0)</text>
+    <text x="80" y="45" text-anchor="middle" fill="#f8fafc" font-size="10" font-family="monospace">useState(0)</text>
+    <rect x="15" y="58" width="130" height="35" rx="4" fill="#1e293b"/>
+    <text x="80" y="74" text-anchor="middle" fill="#94a3b8" font-size="8">memoizedState: 0</text>
+    <text x="80" y="86" text-anchor="middle" fill="#10b981" font-size="8">queue: UpdateQueue</text>
+    <text x="80" y="115" text-anchor="middle" fill="#38bdf8" font-size="9">.next &rarr;</text>
+    <text x="80" y="135" text-anchor="middle" fill="#64748b" font-size="8">Guaranteed Call 1</text>
+  </g>
+
+  <path d="M 325 110 L 355 110" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-hook)"/>
+
+  <!-- Hook Node 2 -->
+  <g transform="translate(355, 55)">
+    <rect width="160" height="145" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+    <rect width="160" height="24" rx="8" fill="#92400e"/>
+    <text x="80" y="16" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="700">HOOK 2 (Index 1)</text>
+    <text x="80" y="45" text-anchor="middle" fill="#f8fafc" font-size="10" font-family="monospace">useEffect(fn)</text>
+    <rect x="15" y="58" width="130" height="35" rx="4" fill="#1e293b"/>
+    <text x="80" y="74" text-anchor="middle" fill="#94a3b8" font-size="8">memoizedState: Effect</text>
+    <text x="80" y="86" text-anchor="middle" fill="#f59e0b" font-size="8">deps: []</text>
+    <text x="80" y="115" text-anchor="middle" fill="#38bdf8" font-size="9">.next &rarr;</text>
+    <text x="80" y="135" text-anchor="middle" fill="#64748b" font-size="8">Guaranteed Call 2</text>
+  </g>
+
+  <path d="M 515 110 L 545 110" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-hook)"/>
+
+  <!-- Hook Node 3 (Violation Trap) -->
+  <g transform="translate(545, 55)">
+    <rect width="190" height="145" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+    <rect width="190" height="24" rx="8" fill="#991b1b"/>
+    <text x="95" y="16" text-anchor="middle" fill="#fecaca" font-size="10" font-weight="700">VIOLATION: if (condition)</text>
+    <text x="95" y="45" text-anchor="middle" fill="#ef4444" font-size="10" font-weight="700">&times; Skipped in render 2</text>
+    <rect x="15" y="58" width="160" height="42" rx="4" fill="#1e293b" stroke="#ef4444" stroke-width="1"/>
+    <text x="95" y="74" text-anchor="middle" fill="#fca5a5" font-size="8">Index 2 shifted to 1!</text>
+    <text x="95" y="88" text-anchor="middle" fill="#ef4444" font-size="8" font-weight="700">Reads WRONG state node!</text>
+    <text x="95" y="120" text-anchor="middle" fill="#fecaca" font-size="8">&rarr; Inconsistent Render Crash</text>
+    <text x="95" y="135" text-anchor="middle" fill="#94a3b8" font-size="8">Must remain at Top Level!</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. The Two Golden Rules of Hooks</h4><ol><li><strong>Only Call Hooks at the Top Level:</strong> Do not call hooks inside loops, conditions, or nested functions. Always use Hooks at the top level of your React function component before any early returns.</li><li><strong>Only Call Hooks from React Functions:</strong> Only call Hooks from React function components or from custom Hooks. Do not call Hooks from regular JavaScript functions.</li></ol><h4>2. Rationale: Hook Call Order Preservation</h4><ul><li>React does not rely on variable names to identify state. Instead, React maintains an <strong>internal linked-list / array of hook state cells</strong> for each component instance.</li><li>React relies on the exact <strong>order</strong> in which Hooks are called on every single render to match each Hook call with its corresponding internal state slot.</li><li>If a Hook is placed inside an <code>if</code> condition that evaluates to false on a subsequent render, the Hook call order is shifted, destroying state synchronization and causing runtime crashes.</li></ul>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> Explain the Fiber linked-list mechanism: React relies on the exact invocation order of hooks across re-renders to match up states.</p>
+    <p class="src">From: React Official Docs (Rules of Hooks); Unit 2 Slides (Unit-2.pdf, page 5)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="stateflow" data-tier="must" data-unit="Unit 1 &middot; Architecture">
+<div class="chead">
+  <div class="rank">6</div>
+  <div class="ctitle">
+    <h2>Unidirectional Data Flow — Top-down props streaming, callback lifting & state predictability</h2>
+    <div class="meta">
+      <span class="badge must">Asked 3&times; &middot; MUST DO</span>
+      <span class="unit">Unit 1 &middot; Architecture</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q4b &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q1b &middot; 5M</span><span class="chip c25">SEE 2025 &middot; Q2b &middot; 6M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="stateflow"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Explain how state flows inside a React application with an example &middot; Why is unidirectional flow beneficial?</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the unidirectional data loop: Props flow strictly DOWN from parent to children, while events bubble UP via callbacks.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 240" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-down" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+    <marker id="arr-up" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Parent Component -->
+  <g transform="translate(230, 15)">
+    <rect width="300" height="70" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <text x="150" y="25" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="700">PARENT COMPONENT (&lt;Dashboard&gt;)</text>
+    <text x="150" y="44" text-anchor="middle" fill="#f8fafc" font-size="10">Owns State: const [score, setScore] = useState(0)</text>
+    <text x="150" y="58" text-anchor="middle" fill="#94a3b8" font-size="9">Callback: handleIncrement = () =&gt; setScore(s =&gt; s + 1)</text>
+  </g>
+
+  <!-- Left Downward Path: Props Flow Down -->
+  <path d="M 290 85 L 180 145" stroke="#10b981" stroke-width="2.5" marker-end="url(#arr-down)"/>
+  <rect x="150" y="98" width="120" height="22" rx="4" fill="#065f46"/>
+  <text x="210" y="112" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="700">&darr; Props (score={score})</text>
+
+  <!-- Right Upward Path: Events Bubble Up -->
+  <path d="M 580 145 L 470 85" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arr-up)"/>
+  <rect x="490" y="98" width="130" height="22" rx="4" fill="#0369a1"/>
+  <text x="555" y="112" text-anchor="middle" fill="#e0f2fe" font-size="9" font-weight="700">&uarr; onIncrement() event</text>
+
+  <!-- Child A: Display -->
+  <g transform="translate(70, 150)">
+    <rect width="250" height="70" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="125" y="25" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">CHILD A: &lt;ScoreCard&gt;</text>
+    <text x="125" y="44" text-anchor="middle" fill="#f8fafc" font-size="10">Receives: props.score (Read-only)</text>
+    <text x="125" y="58" text-anchor="middle" fill="#64748b" font-size="9">Cannot mutate props directly!</text>
+  </g>
+
+  <!-- Child B: Control -->
+  <g transform="translate(440, 150)">
+    <rect width="250" height="70" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="125" y="25" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">CHILD B: &lt;ActionButton&gt;</text>
+    <text x="125" y="44" text-anchor="middle" fill="#f8fafc" font-size="10">Receives: props.onIncrement callback</text>
+    <text x="125" y="58" text-anchor="middle" fill="#64748b" font-size="9">Triggers event upwards on user click</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. One-Way Data Flow (Unidirectional Flow)</h4><p>In React, state follows a strict <strong>top-down (unidirectional) data flow</strong>:</p>
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"><svg viewBox="0 0 760 220" class="diagram-svg" role="img" aria-label="React Component Hierarchy and Unidirectional Data Flow" style="width:100%;max-width:760px;margin:1.25rem auto;display:block;">
+  <title>React Unidirectional Data Flow</title>
+  <desc>Component tree showing Props flowing down from Parent to Child and Events flowing up via callbacks.</desc>
+  <defs>
+    <marker id="react-props-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="var(--accent, #3b82f6)"/>
+    </marker>
+    <marker id="react-events-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect x="520" y="20" width="210" height="55" rx="6" fill="var(--surface-hover, #f1f5f9)" stroke="var(--border-color, #cbd5e1)" stroke-width="1.5"/>
+  <line x1="535" y1="36" x2="565" y2="36" stroke="var(--accent, #3b82f6)" stroke-width="2.5" marker-end="url(#react-props-arr)"/>
+  <text x="575" y="40" font-family="sans-serif" font-size="12" font-weight="700" fill="var(--accent, #3b82f6)">Props (Downwards)</text>
+  <line x1="535" y1="56" x2="565" y2="56" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#react-events-arr)"/>
+  <text x="575" y="60" font-family="sans-serif" font-size="12" font-weight="700" fill="#f59e0b">Events / Callbacks (Up)</text>
+
+  <rect x="300" y="20" width="160" height="45" rx="8" fill="var(--surface-card, #ffffff)" stroke="var(--accent, #3b82f6)" stroke-width="2.5"/>
+  <text x="380" y="48" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="15" font-weight="800" fill="var(--text-primary, #0f172a)">&lt;App /&gt;</text>
+
+  <rect x="100" y="140" width="160" height="45" rx="8" fill="var(--surface-card, #ffffff)" stroke="var(--green, #10b981)" stroke-width="2"/>
+  <text x="180" y="168" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="14" font-weight="700" fill="var(--text-primary, #0f172a)">&lt;UserList /&gt;</text>
+
+  <rect x="300" y="140" width="160" height="45" rx="8" fill="var(--surface-card, #ffffff)" stroke="var(--green, #10b981)" stroke-width="2"/>
+  <text x="380" y="168" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="14" font-weight="700" fill="var(--text-primary, #0f172a)">&lt;SearchBox /&gt;</text>
+
+  <rect x="500" y="140" width="160" height="45" rx="8" fill="var(--surface-card, #ffffff)" stroke="var(--green, #10b981)" stroke-width="2"/>
+  <text x="580" y="168" text-anchor="middle" font-family="var(--font-mono, monospace)" font-size="14" font-weight="700" fill="var(--text-primary, #0f172a)">&lt;UserProfile /&gt;</text>
+
+  <path d="M 330 65 Q 230 90 190 130" fill="none" stroke="var(--accent, #3b82f6)" stroke-width="2.5" marker-end="url(#react-props-arr)"/>
+  <text x="235" y="92" font-family="sans-serif" font-size="11" font-weight="700" fill="var(--accent, #3b82f6)">users={data}</text>
+
+  <path d="M 210 135 Q 255 105 345 70" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#react-events-arr)"/>
+  <text x="280" y="118" font-family="sans-serif" font-size="11" font-weight="700" fill="#f59e0b">onSelect(id)</text>
+
+  <line x1="365" y1="65" x2="365" y2="132" stroke="var(--accent, #3b82f6)" stroke-width="2" marker-end="url(#react-props-arr)"/>
+  <line x1="395" y1="135" x2="395" y2="72" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#react-events-arr)"/>
+
+  <path d="M 430 65 Q 520 90 570 130" fill="none" stroke="var(--accent, #3b82f6)" stroke-width="2.5" marker-end="url(#react-props-arr)"/>
+  <text x="520" y="92" font-family="sans-serif" font-size="11" font-weight="700" fill="var(--accent, #3b82f6)">currentUser={u}</text>
+</svg></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+
+<div class="pyq-diagram-wrap" style="margin: 1.25rem 0;"></div>
+<ul><li><strong>Single Source of Truth:</strong> State is owned and maintained by a specific component.</li><li><strong>Downward Flow:</strong> State is passed down to child components exclusively via <strong>props</strong>. Child components cannot directly alter parent state.</li><li><strong>Upward Communication via Callbacks:</strong> If a child needs to trigger a state change, the parent passes down a callback function via props. The child invokes the callback with updated values, allowing the parent to update its own state, triggering a clean re-render cycle.</li></ul><h4>2. Illustrative Example</h4><pre class="code-block"><code>import React, { useState } from 'react';
+
+// Child component receives value and update handler
+function ToggleButton({ isOn, onToggle }) {
+  return (
+    &lt;button onClick={onToggle}&gt;
+      Status: {isOn ? 'ACTIVE' : 'INACTIVE'}
+    &lt;/button&gt;
+  );
+}
+
+// Parent holds state and passes it down
+function App() {
+  const [isActive, setIsActive] = useState(false);
+
+  const handleToggle = () => {
+    setIsActive(prev => !prev); // Parent updates state
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;h3&gt;Parent State: {isActive ? 'Running' : 'Stopped'}&lt;/h3&gt;
+      &lt;ToggleButton isOn={isActive} onToggle={handleToggle} /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> Draw data flowing DOWN as props, and events/messages flowing UP via callback functions. Siblings never mutate each other directly.</p>
+    <p class="src">From: React Official Docs (State: A Component's Memory); Unit 1 Slides (UNIT-1 ReactJS.pptx, slide 42)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="usestate" data-tier="must" data-unit="Unit 2 &middot; State Management">
+<div class="chead">
+  <div class="rank">7</div>
+  <div class="ctitle">
+    <h2>useState Hook with Objects & Arrays — Immutability, spread operator & reference equality</h2>
+    <div class="meta">
+      <span class="badge must">Asked 3&times; &middot; MUST DO</span>
+      <span class="unit">Unit 2 &middot; State Management</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q10a &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q2a &middot; 5M</span><span class="chip c26">Faculty Core &middot; 4M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="usestate"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Explain useState with an example of updating state objects and arrays &middot; Why does in-place mutation fail to trigger re-renders?</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the memory reference comparison: In-place mutation maintains same pointer (bailout) vs spread operator creates new pointer (re-render).</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 230" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <!-- Left: Mutation Trap -->
+  <g transform="translate(15, 15)">
+    <rect width="350" height="195" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="2"/>
+    <rect width="350" height="28" rx="8" fill="#991b1b"/>
+    <text x="175" y="19" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">&times; MUTATION TRAP (NO RE-RENDER)</text>
+    
+    <rect x="20" y="42" width="310" height="42" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="30" y="60" fill="#fca5a5" font-size="10" font-family="monospace">user.name = "Bob";</text>
+    <text x="30" y="75" fill="#fca5a5" font-size="10" font-family="monospace">setUser(user); // Direct Mutation!</text>
+
+    <!-- Pointer Memory Box -->
+    <rect x="60" y="98" width="230" height="45" rx="6" fill="#1e293b" stroke="#ef4444" stroke-width="1"/>
+    <text x="175" y="115" text-anchor="middle" fill="#94a3b8" font-size="9">Heap Address: <tspan fill="#fca5a5" font-weight="700">0x00A4FC</tspan> (Unchanged)</text>
+    <text x="175" y="132" text-anchor="middle" fill="#ef4444" font-size="9" font-weight="700">Object.is(oldState, newState) === TRUE</text>
+
+    <rect x="40" y="155" width="270" height="26" rx="4" fill="#7f1d1d"/>
+    <text x="175" y="172" text-anchor="middle" fill="#fecaca" font-size="9" font-weight="700">React Bails Out &middot; Virtual DOM Skip &middot; UI Frozen</text>
+  </g>
+
+  <!-- Right: Immutability Pattern -->
+  <g transform="translate(395, 15)">
+    <rect width="350" height="195" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+    <rect width="350" height="28" rx="8" fill="#065f46"/>
+    <text x="175" y="19" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">&check; IMMUTABLE UPDATE (TRIGGERS RE-RENDER)</text>
+    
+    <rect x="20" y="42" width="310" height="42" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="30" y="60" fill="#a7f3d0" font-size="10" font-family="monospace">setUser(prev =&gt; ({ ...prev, name: "Bob" }));</text>
+    <text x="30" y="75" fill="#a7f3d0" font-size="10" font-family="monospace">setList(prev =&gt; [...prev, newItem]);</text>
+
+    <!-- Pointer Memory Box -->
+    <rect x="60" y="98" width="230" height="45" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1"/>
+    <text x="175" y="115" text-anchor="middle" fill="#94a3b8" font-size="9">New Heap Address: <tspan fill="#a7f3d0" font-weight="700">0x00B89D</tspan> (New Ref)</text>
+    <text x="175" y="132" text-anchor="middle" fill="#10b981" font-size="9" font-weight="700">Object.is(oldState, newState) === FALSE</text>
+
+    <rect x="40" y="155" width="270" height="26" rx="4" fill="#065f46"/>
+    <text x="175" y="172" text-anchor="middle" fill="#d1fae5" font-size="9" font-weight="700">Triggers Diffing &middot; Reconciliation &middot; UI Updates!</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. The <code>useState</code> Hook & Immutability</h4><p>The <code>useState</code> hook lets functional components declare state variables. In React, <strong>state must be treated as immutable</strong>. Mutating an object or array in place (e.g. <code>arr.push()</code> or <code>obj.name = 'X'</code>) does not change the object's reference memory address, causing React to miss the update and fail to re-render.</p><h4>2. Correct Immutable Update Patterns</h4><pre class="code-block"><code>import React, { useState } from 'react';
+
+function ProfileEditor() {
+  // 1. Object State
+  const [user, setUser] = useState({ name: 'Aki', sem: 5, college: 'MSRIT' });
+
+  // 2. Array State
+  const [courses, setCourses] = useState(['CN', 'ReactJS', 'AI']);
+
+  // Updating Object: Use Object Spread (...)
+  const updateCollege = () => {
+    setUser(prev => ({
+      ...prev,           // Copy existing properties
+      college: 'Ramaiah Institute of Technology'
+    }));
+  };
+
+  // Updating Array: Use Array Spread (...) or filter/map
+  const addCourse = () => {
+    setCourses(prev => [...prev, 'SE']); // Append without mutating original
+  };
+
+  const removeCourse = (courseToRemove) => {
+    setCourses(prev => prev.filter(c => c !== courseToRemove)); // Return new array
+  };
+
+  return (
+    &lt;div&gt;
+      &lt;h4&gt;User: {user.name} ({user.college})&lt;/h4&gt;
+      &lt;button onClick={updateCollege}&gt;Update College&lt;/button&gt;
+      &lt;h5&gt;Courses:&lt;/h5&gt;
+      &lt;ul&gt;{courses.map(c => &lt;li key={c}&gt;{c}&lt;/li&gt;)}&lt;/ul&gt;
+      &lt;button onClick={addCourse}&gt;Add SE&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> In-place mutation (e.g. obj.name = 'x' or arr.push(y)) maintains the same object reference pointer; Object.is() evaluates to true and React skips re-rendering.</p>
+    <p class="src">From: React Official Docs (Updating Objects and Arrays in State); Unit 2 Slides (Unit-2.pdf, pages 8–11)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="lift" data-tier="must" data-unit="Unit 2 &middot; State Architecture">
+<div class="chead">
+  <div class="rank">8</div>
+  <div class="ctitle">
+    <h2>Lifting State Up — Synchronizing sibling components through common ancestor state</h2>
+    <div class="meta">
+      <span class="badge must">Asked 3&times; &middot; MUST DO</span>
+      <span class="unit">Unit 2 &middot; State Architecture</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q6b &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q2b &middot; 6M</span><span class="chip c25">SEE 2025 &middot; Q3b &middot; 6M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="lift"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Why is lifting state up required? Provide a real-time example &middot; Temperature conversion or synchronized counter inputs.</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the state lifting topology: State moves from isolated siblings up to common parent, which passes value down and listens to callbacks.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 230" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-lift" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Parent Box -->
+  <g transform="translate(180, 15)">
+    <rect width="400" height="75" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <rect width="400" height="26" rx="10" fill="#0284c7"/>
+    <text x="200" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">COMMON ANCESTOR &lt;TemperatureCalculator&gt;</text>
+    <text x="200" y="44" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="700">LIFTED STATE: const [celsius, setCelsius] = useState(0)</text>
+    <text x="200" y="60" text-anchor="middle" fill="#94a3b8" font-size="9">Single Source of Truth coordinating both sibling inputs</text>
+  </g>
+
+  <!-- Connectors -->
+  <path d="M 280 90 L 170 145" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-lift)"/>
+  <rect x="140" y="105" width="110" height="20" rx="3" fill="#1e293b"/>
+  <text x="195" y="119" text-anchor="middle" fill="#38bdf8" font-size="8">props: val, onChange</text>
+
+  <path d="M 480 90 L 590 145" stroke="#10b981" stroke-width="2" marker-end="url(#arr-lift)"/>
+  <rect x="510" y="105" width="110" height="20" rx="3" fill="#1e293b"/>
+  <text x="565" y="119" text-anchor="middle" fill="#10b981" font-size="8">props: val (calculated)</text>
+
+  <!-- Sibling A: Celsius Input -->
+  <g transform="translate(45, 150)">
+    <rect width="260" height="65" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="130" y="24" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">SIBLING A: &lt;CelsiusInput&gt;</text>
+    <text x="130" y="42" text-anchor="middle" fill="#f8fafc" font-size="10">&lt;input value={celsius} onChange={...} /&gt;</text>
+    <text x="130" y="55" text-anchor="middle" fill="#94a3b8" font-size="8">Invokes parent callback on change</text>
+  </g>
+
+  <!-- Sibling B: Fahrenheit Display -->
+  <g transform="translate(455, 150)">
+    <rect width="260" height="65" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="130" y="24" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">SIBLING B: &lt;FahrenheitDisplay&gt;</text>
+    <text x="130" y="42" text-anchor="middle" fill="#f8fafc" font-size="10">Display: {(celsius * 9/5) + 32} &deg;F</text>
+    <text x="130" y="55" text-anchor="middle" fill="#94a3b8" font-size="8">Automatically updates in sync</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Why Lifting State Up is Required</h4><p>Often, two or more sibling components need to share or react to the same changing data. In React's unidirectional data flow, sibling components cannot pass state directly sideways to each other. To keep data synchronized, developers <strong>lift state up</strong> to their closest common ancestor component.</p><h4>2. Real-Time Example: Temperature Converter (Celsius & Fahrenheit)</h4><pre class="code-block"><code>import React, { useState } from 'react';
+
+// Child Component: Reusable Temperature Input
+function TemperatureInput({ scale, temperature, onTemperatureChange }) {
+  return (
+    &lt;fieldset style={{ margin: '8px 0' }}&gt;
+      &lt;legend&gt;Enter temperature in {scale === 'c' ? 'Celsius' : 'Fahrenheit'}:&lt;/legend&gt;
+      &lt;input
+        value={temperature}
+        onChange={e => onTemperatureChange(e.target.value)}
+        type="number"
+      /&gt;
+    &lt;/fieldset&gt;
+  );
+}
+
+// Common Parent: Holds shared state and performs synchronization
+function Calculator() {
+  const [temperature, setTemperature] = useState('');
+  const [scale, setScale] = useState('c');
+
+  const handleCelsiusChange = (val) => {
+    setScale('c');
+    setTemperature(val);
+  };
+
+  const handleFahrenheitChange = (val) => {
+    setScale('f');
+    setTemperature(val);
+  };
+
+  const celsius = scale === 'f' && temperature !== ''
+    ? ((parseFloat(temperature) - 32) * 5 / 9).toFixed(1)
+    : temperature;
+  const fahrenheit = scale === 'c' && temperature !== ''
+    ? ((parseFloat(temperature) * 9 / 5) + 32).toFixed(1)
+    : temperature;
+
+  return (
+    &lt;div&gt;
+      &lt;h3&gt;Lifting State Up Calculator&lt;/h3&gt;
+      &lt;TemperatureInput scale="c" temperature={celsius} onTemperatureChange={handleCelsiusChange} /&gt;
+      &lt;TemperatureInput scale="f" temperature={fahrenheit} onTemperatureChange={handleFahrenheitChange} /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> State must be lifted to the closest common ancestor of the components that need it, avoiding duplicated state.</p>
+    <p class="src">From: React Official Docs (Lifting State Up); Unit 2 Slides (Unit-2.pdf, pages 30–34)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="useeffect" data-tier="must" data-unit="Unit 2 &middot; Hooks & Lifecycle">
+<div class="chead">
+  <div class="rank">9</div>
+  <div class="ctitle">
+    <h2>useEffect Hook & Timers — Digital clock, interval lifecycle & cleanup function to avoid leaks</h2>
+    <div class="meta">
+      <span class="badge must">Asked 3&times; &middot; MUST DO</span>
+      <span class="unit">Unit 2 &middot; Hooks & Lifecycle</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q10b &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q2b &middot; 5M</span><span class="chip c25">SEE 2025 &middot; Q4a &middot; 5M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="useeffect"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Create a component that shows current time and updates every second using useEffect &middot; How does useEffect handle cleanup?</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the 3-step timer lifecycle: Mount &rarr; Interval registration &rarr; Unmount execution of clearInterval cleanup function.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 210" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-time" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Mount Stage -->
+  <g transform="translate(15, 20)">
+    <rect width="220" height="170" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <rect width="220" height="28" rx="8" fill="#065f46"/>
+    <text x="110" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">1. COMPONENT MOUNT</text>
+    
+    <text x="110" y="55" text-anchor="middle" fill="#f8fafc" font-size="10">Initial render completes</text>
+    <rect x="15" y="68" width="190" height="42" rx="4" fill="#1e293b" stroke="#334155"/>
+    <text x="25" y="86" fill="#38bdf8" font-size="9" font-family="monospace">const id = setInterval(() =&gt; {</text>
+    <text x="35" y="99" fill="#f8fafc" font-size="9" font-family="monospace">setTime(new Date());</text>
+    <text x="25" y="112" fill="#38bdf8" font-size="9" font-family="monospace">}, 1000);</text>
+
+    <text x="110" y="145" text-anchor="middle" fill="#a7f3d0" font-size="9">&check; Timer registered in browser</text>
+  </g>
+
+  <!-- Running Interval Cycle -->
+  <g transform="translate(270, 20)">
+    <rect width="220" height="170" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="220" height="28" rx="8" fill="#0284c7"/>
+    <text x="110" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">2. ACTIVE TICK CYCLE</text>
+    
+    <!-- Circular tick arrow -->
+    <circle cx="110" cy="85" r="32" fill="#1e293b" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5,3"/>
+    <text x="110" y="85" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">1000ms</text>
+    <text x="110" y="98" text-anchor="middle" fill="#38bdf8" font-size="8">tick</text>
+
+    <text x="110" y="140" text-anchor="middle" fill="#f8fafc" font-size="9">setTime() &rarr; Re-render</text>
+    <text x="110" y="155" text-anchor="middle" fill="#94a3b8" font-size="8">DOM displays updated second</text>
+  </g>
+
+  <!-- Unmount Cleanup Stage -->
+  <g transform="translate(525, 20)">
+    <rect width="220" height="170" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+    <rect width="220" height="28" rx="8" fill="#991b1b"/>
+    <text x="110" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">3. UNMOUNT CLEANUP</text>
+    
+    <text x="110" y="55" text-anchor="middle" fill="#f8fafc" font-size="10">Component leaves DOM</text>
+    <rect x="15" y="68" width="190" height="42" rx="4" fill="#1e293b" stroke="#ef4444"/>
+    <text x="25" y="86" fill="#fca5a5" font-size="9" font-family="monospace">return () =&gt; {</text>
+    <text x="35" y="99" fill="#ef4444" font-size="9" font-weight="700" font-family="monospace">clearInterval(id);</text>
+    <text x="25" y="112" fill="#fca5a5" font-size="9" font-family="monospace">};</text>
+
+    <text x="110" y="145" text-anchor="middle" fill="#ef4444" font-size="9" font-weight="700">&check; Memory Leak Prevented</text>
+  </g>
+
+  <!-- Connecting Arrows -->
+  <line x1="235" y1="105" x2="270" y2="105" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-time)"/>
+  <line x1="490" y1="105" x2="525" y2="105" stroke="#ef4444" stroke-width="2" marker-end="url(#arr-time)"/>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Implementation Code: Live Clock with Interval Cleanup</h4><pre class="code-block"><code>import React, { useState, useEffect } from 'react';
+
+function DigitalClock() {
+  const [time, setTime] = useState(new Date().toLocaleTimeString());
+
+  useEffect(() => {
+    // Setup: start 1-second interval timer when component mounts
+    const timerId = setInterval(() => {
+      setTime(new Date().toLocaleTimeString());
+    }, 1000);
+
+    // Cleanup: clear timer when component unmounts to prevent memory leak
+    return () => {
+      clearInterval(timerId);
+    };
+  }, []); // Empty dependency array [] = run effect once on mount
+
+  return (
+    &lt;div style={{
+      display: 'inline-block',
+      padding: '16px 24px',
+      backgroundColor: '#0f172a',
+      color: '#38bdf8',
+      borderRadius: '8px',
+      fontFamily: 'monospace',
+      fontSize: '1.5rem',
+      boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
+    }}&gt;
+      &lt;div style={{ fontSize: '0.8rem', color: '#94a3b8', textTransform: 'uppercase' }}&gt;
+        Live Time
+      &lt;/div&gt;
+      &lt;div&gt;{time}&lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default DigitalClock;</code></pre><h4>2. Explanation</h4><ul><li><strong>Dependency Array <code>[]</code>:</strong> Guarantees the interval timer starts exactly once on mount.</li><li><strong>Cleanup Function:</strong> The returned function <code>() => clearInterval(timerId)</code> is invoked automatically by React when the component unmounts, preventing memory leaks and zombie intervals.</li></ul>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> Always return a cleanup function () => clearInterval(timerId) to prevent memory leaks and zombie interval callbacks after unmounting.</p>
+    <p class="src">From: React Official Docs (Synchronizing with Effects); Unit 2 Slides (Unit-2.pdf, pages 16–18)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="bubbling" data-tier="high" data-unit="Unit 2 &middot; Event Handling">
+<div class="chead">
+  <div class="rank">10</div>
+  <div class="ctitle">
+    <h2>SyntheticEvent System & Event Bubbling — Delegation on #root & e.stopPropagation()</h2>
+    <div class="meta">
+      <span class="badge high">Asked 3&times; &middot; HIGH DO</span>
+      <span class="unit">Unit 2 &middot; Event Handling</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q5a &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q2a &middot; 4M</span><span class="chip c25">SEE 2025 &middot; Q3a &middot; 6M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="bubbling"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Describe event bubbling in React with an example &middot; How does SyntheticEvent differ from native browser events?</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the SyntheticEvent delegation model on #root and the upward bubbling path from button to outer container.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 230" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-bubble" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Left: Event Delegation on #root -->
+  <g transform="translate(15, 20)">
+    <rect width="320" height="190" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="160" y="25" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">REACT 18 EVENT DELEGATION</text>
+    
+    <rect x="20" y="42" width="280" height="34" rx="4" fill="#1e293b" stroke="#334155"/>
+    <text x="160" y="63" text-anchor="middle" fill="#f8fafc" font-size="10">Single native listener attached to <tspan fill="#38bdf8" font-weight="700">#root</tspan></text>
+
+    <rect x="20" y="86" width="280" height="50" rx="4" fill="#0369a1"/>
+    <text x="160" y="105" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">SyntheticEvent Wrapper</text>
+    <text x="160" y="122" text-anchor="middle" fill="#e0f2fe" font-size="8">Normalizes cross-browser quirks (W3C standard)</text>
+
+    <text x="160" y="160" text-anchor="middle" fill="#94a3b8" font-size="9">Native Event &rarr; SyntheticEvent &rarr; Dispatch Tree</text>
+  </g>
+
+  <!-- Right: Bubbling Path in React Tree -->
+  <g transform="translate(365, 20)">
+    <rect width="380" height="190" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="190" y="25" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">BUBBLING HIERARCHY &middot; CHILD TO ROOT</text>
+    
+    <!-- Level 3: App Container -->
+    <rect x="30" y="40" width="320" height="30" rx="4" fill="#1e293b" stroke="#64748b"/>
+    <text x="190" y="59" text-anchor="middle" fill="#f8fafc" font-size="10">3. &lt;div className="container" onClick={handleContainer}&gt;</text>
+
+    <!-- Arrow up from Card to Container -->
+    <path d="M 190 90 L 190 73" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-bubble)"/>
+
+    <!-- Level 2: Card -->
+    <rect x="50" y="90" width="280" height="30" rx="4" fill="#1e293b" stroke="#f59e0b"/>
+    <text x="190" y="109" text-anchor="middle" fill="#fde68a" font-size="10">2. &lt;div className="card" onClick={handleCard}&gt;</text>
+
+    <!-- Arrow up from Button to Card -->
+    <path d="M 190 140 L 190 123" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-bubble)"/>
+
+    <!-- Level 1: Button Target -->
+    <rect x="70" y="140" width="240" height="30" rx="4" fill="#065f46" stroke="#10b981"/>
+    <text x="190" y="159" text-anchor="middle" fill="#a7f3d0" font-size="10" font-weight="700">1. &lt;button onClick={handleClick}&gt; (Target)</text>
+
+    <!-- Stop propagation badge -->
+    <rect x="230" y="112" width="135" height="18" rx="3" fill="#991b1b"/>
+    <text x="297" y="124" text-anchor="middle" fill="#fecaca" font-size="8" font-weight="700">e.stopPropagation() halts here!</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Event Bubbling in React & SyntheticEvent</h4><p>In standard DOM event propagation, an event triggered on a deeply nested element bubbles up through its ancestors in the DOM tree. React implements a cross-browser wrapper called <strong>SyntheticEvent</strong> and attaches top-level event listeners to the root container.</p><ul><li>When an event fires on a child (e.g. button click), the event bubbles upwards through React's Virtual DOM hierarchy.</li><li>Parent handlers on the path are invoked unless explicitly stopped via <code>e.stopPropagation()</code>.</li></ul><h4>2. Code Example</h4><pre class="code-block"><code>import React from 'react';
+
+function BubblingDemo() {
+  const handleParentClick = () => {
+    alert('Parent DIV clicked (Bubbled up)!');
+  };
+
+  const handleChildClick = (e) => {
+    alert('Child BUTTON clicked!');
+    // Uncomment line below to prevent event from bubbling to parent:
+    // e.stopPropagation();
+  };
+
+  return (
+    &lt;div onClick={handleParentClick} style={{ padding: '20px', background: '#e2e8f0' }}&gt;
+      &lt;p&gt;Parent Container&lt;/p&gt;
+      &lt;button onClick={handleChildClick}&gt;Click Me&lt;/button&gt;
+    &lt;/div&gt;
+  );
+}</code></pre><p>Clicking the button triggers <em>"Child BUTTON clicked!"</em> first, followed by <em>"Parent DIV clicked (Bubbled up)!"</em>.</p>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> In React 18, events are delegated to the root container (#root) rather than the document node, preserving cross-app isolation.</p>
+    <p class="src">From: React Official Docs (Responding to Events); Unit 2 Slides (Unit-2.pdf, page 14)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="propsvsstate" data-tier="high" data-unit="Unit 1 &middot; Components & Props">
+<div class="chead">
+  <div class="rank">11</div>
+  <div class="ctitle">
+    <h2>props.children vs Named Props — Component composition, open slot pattern & card layouts</h2>
+    <div class="meta">
+      <span class="badge high">Asked 3&times; &middot; HIGH DO</span>
+      <span class="unit">Unit 1 &middot; Components & Props</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q3b &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q1b &middot; 4M</span><span class="chip c26">Core Concept &middot; 4M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="propsvsstate"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Write differences between props.children and normal props with an example &middot; Explain component composition.</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the component architecture comparing named props (attribute pairs) vs props.children (nested JSX injection slot).</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 210" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <!-- Named Props Container -->
+  <g transform="translate(15, 15)">
+    <rect width="350" height="180" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="350" height="26" rx="8" fill="#0284c7"/>
+    <text x="175" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">NORMAL NAMED PROPS (Explicit Attributes)</text>
+    
+    <rect x="20" y="38" width="310" height="42" rx="4" fill="#1e293b"/>
+    <text x="30" y="56" fill="#38bdf8" font-size="10" font-family="monospace">&lt;Card <tspan fill="#f59e0b">title</tspan>="Exam" <tspan fill="#10b981">marks</tspan>={95} /&gt;</text>
+    <text x="30" y="72" fill="#94a3b8" font-size="8">Passed as named key-value pairs on JSX tag</text>
+
+    <rect x="20" y="90" width="310" height="65" rx="4" fill="#1e293b" stroke="#334155"/>
+    <text x="30" y="108" fill="#a7f3d0" font-size="9" font-family="monospace">function Card({ title, marks }) {</text>
+    <text x="45" y="124" fill="#cbd5e1" font-size="9" font-family="monospace">return &lt;div&gt;&lt;h2&gt;{title}&lt;/h2&gt;&lt;p&gt;{marks}&lt;/p&gt;&lt;/div&gt;;</text>
+    <text x="30" y="140" fill="#a7f3d0" font-size="9" font-family="monospace">}</text>
+
+    <text x="175" y="172" text-anchor="middle" fill="#94a3b8" font-size="8">&check; Rigid &middot; Suitable for primitive data passing</text>
+  </g>
+
+  <!-- props.children Container -->
+  <g transform="translate(395, 15)">
+    <rect width="350" height="180" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <rect width="350" height="26" rx="8" fill="#065f46"/>
+    <text x="175" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">PROPS.CHILDREN (Composition Slot)</text>
+    
+    <rect x="20" y="38" width="310" height="42" rx="4" fill="#1e293b"/>
+    <text x="30" y="54" fill="#a7f3d0" font-size="9" font-family="monospace">&lt;Card&gt;</text>
+    <text x="45" y="68" fill="#f59e0b" font-size="9" font-family="monospace">&lt;Avatar /&gt; &lt;Bio /&gt; &lt;Badge /&gt; <tspan fill="#94a3b8">&lt;!-- Children --&gt;</tspan></text>
+    <text x="30" y="78" fill="#a7f3d0" font-size="9" font-family="monospace">&lt;/Card&gt;</text>
+
+    <rect x="20" y="90" width="310" height="65" rx="4" fill="#1e293b" stroke="#10b981"/>
+    <text x="30" y="108" fill="#a7f3d0" font-size="9" font-family="monospace">function Card({ children }) {</text>
+    <text x="45" y="124" fill="#10b981" font-size="9" font-weight="700" font-family="monospace">return &lt;div className="card"&gt;{children}&lt;/div&gt;;</text>
+    <text x="30" y="140" fill="#a7f3d0" font-size="9" font-family="monospace">}</text>
+
+    <text x="175" y="172" text-anchor="middle" fill="#a7f3d0" font-size="8">&check; Flexible &middot; Open Slot &middot; Component Composition Pattern</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Comparison: Normal Props vs <code>props.children</code></h4><table class="table-clean"><thead><tr><th>Feature</th><th>Normal Props (Attributes)</th><th><code>props.children</code></th></tr></thead><tbody><tr><td><strong>Syntax</strong></td><td>Passed as named attributes: <code>&lt;Component title="Hello" /&gt;</code></td><td>Passed as nested elements between open/closing tags: <code>&lt;Card&gt;&lt;p&gt;Body&lt;/p&gt;&lt;/Card&gt;</code></td></tr><tr><td><strong>Access</strong></td><td>Accessed via property name: <code>props.title</code></td><td>Accessed via special reserved property: <code>props.children</code></td></tr><tr><td><strong>Content Flexibility</strong></td><td>Typically strings, numbers, booleans, objects, or callbacks.</td><td>Accepts arbitrary nested JSX structures, text, or multiple components (component composition).</td></tr><tr><td><strong>Primary Use Case</strong></td><td>Configuration and parameterized data.</td><td>Layout wrappers, modals, containers, and card shells.</td></tr></tbody></table><h4>2. Code Example: Wrapper Component</h4><pre class="code-block"><code>// Container component using props.children and normal title prop
+function ModalDialog({ title, isOpen, children }) {
+  if (!isOpen) return null;
+  return (
+    &lt;div className="modal-backdrop"&gt;
+      &lt;div className="modal-box"&gt;
+        &lt;h2&gt;{title}&lt;/h2&gt; {/* Normal Prop */}
+        &lt;div className="modal-content"&gt;
+          {children}    {/* props.children: arbitrary content */}
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Usage:
+function App() {
+  return (
+    &lt;ModalDialog title="Confirm Action" isOpen={true}&gt;
+      &lt;p&gt;Are you sure you want to submit your CIE-1 paper?&lt;/p&gt;
+      &lt;button&gt;Yes, Submit&lt;/button&gt;
+    &lt;/ModalDialog&gt;
+  );
+}</code></pre>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> props.children allows generic wrapper/container components to pass arbitrary nested JSX without knowing what is inside ahead of time.</p>
+    <p class="src">From: React Official Docs (Composition vs Inheritance); Unit 1 Slides (UNIT-1 ReactJS.pptx, slide 38)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="declarative" data-tier="high" data-unit="Unit 1 &middot; Core Philosophy">
+<div class="chead">
+  <div class="rank">12</div>
+  <div class="ctitle">
+    <h2>Declarative vs Imperative UI — State mapping paradigm vs manual DOM manipulation</h2>
+    <div class="meta">
+      <span class="badge high">Asked 3&times; &middot; HIGH DO</span>
+      <span class="unit">Unit 1 &middot; Core Philosophy</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q1b &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q1a &middot; 4M</span><span class="chip c25">SEE 2025 &middot; Q1b &middot; 5M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="declarative"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Discuss declarative and imperative programming with examples &middot; Why is declarative programming superior for dynamic UIs?</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the paradigm comparison: Imperative (manual step-by-step mutations) vs Declarative (UI = f(State) state mapping).</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 210" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-dec" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Left: Imperative Paradigm -->
+  <g transform="translate(15, 15)">
+    <rect width="350" height="180" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect width="350" height="26" rx="8" fill="#d97706"/>
+    <text x="175" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">IMPERATIVE (Vanilla JS &middot; HOW to do it)</text>
+    
+    <rect x="20" y="38" width="310" height="100" rx="4" fill="#1e293b" stroke="#334155"/>
+    <text x="30" y="58" fill="#94a3b8" font-size="9">// Manual step-by-step DOM mutations</text>
+    <text x="30" y="74" fill="#f8fafc" font-size="9" font-family="monospace">1. const btn = document.getElementById('btn');</text>
+    <text x="30" y="90" fill="#f8fafc" font-size="9" font-family="monospace">2. btn.className = 'active';</text>
+    <text x="30" y="106" fill="#f8fafc" font-size="9" font-family="monospace">3. btn.innerText = 'Submitted';</text>
+    <text x="30" y="122" fill="#f8fafc" font-size="9" font-family="monospace">4. document.body.appendChild(btn);</text>
+
+    <text x="175" y="165" text-anchor="middle" fill="#fcd34d" font-size="8">&times; Fragile &middot; Error-prone state sync &middot; Hard to scale</text>
+  </g>
+
+  <!-- Right: Declarative Paradigm -->
+  <g transform="translate(395, 15)">
+    <rect width="350" height="180" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <rect width="350" height="26" rx="8" fill="#059669"/>
+    <text x="175" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">DECLARATIVE (React &middot; WHAT it should look like)</text>
+    
+    <rect x="20" y="38" width="310" height="100" rx="4" fill="#1e293b" stroke="#10b981"/>
+    <text x="30" y="56" fill="#a7f3d0" font-size="10" font-weight="700">Formula: UI = f(State)</text>
+    <text x="30" y="74" fill="#38bdf8" font-size="9" font-family="monospace">return (</text>
+    <text x="45" y="90" fill="#f8fafc" font-size="9" font-family="monospace">&lt;button className={isSent ? 'active' : ''}&gt;</text>
+    <text x="60" y="106" fill="#fbbf24" font-size="9" font-family="monospace">{isSent ? 'Submitted' : 'Submit'}</text>
+    <text x="45" y="122" fill="#f8fafc" font-size="9" font-family="monospace">&lt;/button&gt;</text>
+    <text x="30" y="134" fill="#38bdf8" font-size="9" font-family="monospace">);</text>
+
+    <text x="175" y="165" text-anchor="middle" fill="#a7f3d0" font-size="8">&check; React runtime handles DOM reconciliation automatically</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Declarative vs Imperative Programming</h4><table class="table-clean"><thead><tr><th>Parameter</th><th>Imperative Programming (Vanilla JS)</th><th>Declarative Programming (React)</th></tr></thead><tbody><tr><td><strong>Philosophy</strong></td><td>Describes <em>HOW</em> to achieve a result step-by-step.</td><td>Describes <em>WHAT</em> the UI should look like for a given state.</td></tr><tr><td><strong>DOM Handling</strong></td><td>Direct manual DOM manipulation (<code>getElementById</code>, <code>innerHTML</code>).</td><td>Virtual DOM automatically manages mutations based on state.</td></tr><tr><td><strong>State Sync</strong></td><td>Error-prone; state and DOM easily desynchronize.</td><td>Predictable; UI is a pure function of state: $UI = f(\text{state})$.</td></tr></tbody></table><h4>2. Code Examples</h4><p><strong>Imperative Approach (Vanilla JS):</strong></p><pre class="code-block"><code>// Manual step-by-step DOM manipulation
+const btn = document.createElement('button');
+btn.innerText = 'Count: 0';
+let count = 0;
+btn.addEventListener('click', () => {
+  count++;
+  btn.innerText = 'Count: ' + count;
+});
+document.body.appendChild(btn);</code></pre><p><strong>Declarative Approach (React):</strong></p><pre class="code-block"><code>// Developer declares what the UI looks like for count state
+function Counter() {
+  const [count, setCount] = React.useState(0);
+  return &lt;button onClick={() => setCount(count + 1)}&gt;Count: {count}&lt;/button&gt;;
+}</code></pre>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> State the equation: UI = f(State). In imperative UI you write HOW to mutate step-by-step; in declarative you declare WHAT the UI looks like for a state.</p>
+    <p class="src">From: React Official Docs; Unit 1 Slides (UNIT-1 ReactJS.pptx, slide 12)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="syntax" data-tier="high" data-unit="Unit 1 &middot; Syntax & Rules">
+<div class="chead">
+  <div class="rank">13</div>
+  <div class="ctitle">
+    <h2>JSX Syntax Rules & HTML Differences — Fragments, tag closures, camelCase & JS expressions</h2>
+    <div class="meta">
+      <span class="badge high">Asked 3&times; &middot; HIGH DO</span>
+      <span class="unit">Unit 1 &middot; Syntax & Rules</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q2b &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q1a &middot; 5M</span><span class="chip c26">Core Exam Focus &middot; 4M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="syntax"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Discuss JSX syntax rules with suitable examples &middot; Explain why class becomes className and for becomes htmlFor.</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the 4 foundational JSX syntax rules: Single root Fragment, Self-closing tags, camelCase attributes, and curly brace JS embedding.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 210" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <!-- 4 Rules Grid -->
+  <!-- Rule 1: Single Root -->
+  <g transform="translate(15, 15)">
+    <rect width="170" height="180" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="170" height="26" rx="8" fill="#0284c7"/>
+    <text x="85" y="18" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">1. SINGLE ROOT</text>
+    <text x="85" y="52" text-anchor="middle" fill="#f8fafc" font-size="9">Adjacent elements</text>
+    <text x="85" y="66" text-anchor="middle" fill="#f8fafc" font-size="9">must be wrapped</text>
+    <rect x="15" y="78" width="140" height="50" rx="4" fill="#1e293b"/>
+    <text x="85" y="98" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="monospace">&lt;&gt; ... &lt;/&gt;</text>
+    <text x="85" y="114" text-anchor="middle" fill="#94a3b8" font-size="8">React Fragment</text>
+    <text x="85" y="155" text-anchor="middle" fill="#64748b" font-size="8">Avoids extra DOM div</text>
+  </g>
+
+  <!-- Rule 2: Tag Closure -->
+  <g transform="translate(200, 15)">
+    <rect width="170" height="180" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <rect width="170" height="26" rx="8" fill="#065f46"/>
+    <text x="85" y="18" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">2. TAG CLOSURE</text>
+    <text x="85" y="52" text-anchor="middle" fill="#f8fafc" font-size="9">All void tags must</text>
+    <text x="85" y="66" text-anchor="middle" fill="#f8fafc" font-size="9">explicitly close</text>
+    <rect x="15" y="78" width="140" height="50" rx="4" fill="#1e293b"/>
+    <text x="85" y="96" text-anchor="middle" fill="#10b981" font-size="9" font-family="monospace">&lt;img src="..." /&gt;</text>
+    <text x="85" y="112" text-anchor="middle" fill="#10b981" font-size="9" font-family="monospace">&lt;input /&gt; &middot; &lt;br /&gt;</text>
+    <text x="85" y="155" text-anchor="middle" fill="#64748b" font-size="8">Strict XML compliance</text>
+  </g>
+
+  <!-- Rule 3: CamelCase Properties -->
+  <g transform="translate(385, 15)">
+    <rect width="170" height="180" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect width="170" height="26" rx="8" fill="#d97706"/>
+    <text x="85" y="18" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">3. CAMELCASE PROPS</text>
+    <text x="85" y="52" text-anchor="middle" fill="#f8fafc" font-size="9">JS keywords reserved,</text>
+    <text x="85" y="66" text-anchor="middle" fill="#f8fafc" font-size="9">use DOM property names</text>
+    <rect x="15" y="78" width="140" height="50" rx="4" fill="#1e293b"/>
+    <text x="85" y="96" text-anchor="middle" fill="#f59e0b" font-size="9" font-family="monospace">class &rarr; className</text>
+    <text x="85" y="112" text-anchor="middle" fill="#f59e0b" font-size="9" font-family="monospace">for &rarr; htmlFor</text>
+    <text x="85" y="155" text-anchor="middle" fill="#64748b" font-size="8">onclick &rarr; onClick</text>
+  </g>
+
+  <!-- Rule 4: Curly Braces JS -->
+  <g transform="translate(570, 15)">
+    <rect width="175" height="180" rx="8" fill="#0f172a" stroke="#ec4899" stroke-width="1.5"/>
+    <rect width="175" height="26" rx="8" fill="#db2777"/>
+    <text x="87" y="18" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">4. JS EXPRESSIONS</text>
+    <text x="87" y="52" text-anchor="middle" fill="#f8fafc" font-size="9">Dynamic variables</text>
+    <text x="87" y="66" text-anchor="middle" fill="#f8fafc" font-size="9">wrapped in curly braces</text>
+    <rect x="15" y="78" width="145" height="50" rx="4" fill="#1e293b"/>
+    <text x="87" y="96" text-anchor="middle" fill="#f472b6" font-size="9" font-family="monospace">{student.name}</text>
+    <text x="87" y="112" text-anchor="middle" fill="#f472b6" font-size="9" font-family="monospace">{marks * 2}</text>
+    <text x="87" y="155" text-anchor="middle" fill="#64748b" font-size="8">Evaluates in JS scope</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>Fundamental Rules of JSX Syntax</h4><ol><li><strong>Single Root Element:</strong> Every JSX expression must return a single top-level parent element. Multiple sibling elements must be wrapped in a container tag (e.g. <code>&lt;div&gt;</code>) or a React Fragment (<code>&lt;&gt;...&lt;/&gt;</code>):<pre class="code-block"><code>// Correct:
+return (
+  &lt;&gt;
+    &lt;h1&gt;Header&lt;/h1&gt;
+    &lt;p&gt;Paragraph&lt;/p&gt;
+  &lt;/&gt;
+);</code></pre></li><li><strong>Close All Tags:</strong> All elements must be explicitly closed. Self-closing tags must end with <code>/&gt;</code>:<pre class="code-block"><code>&lt;img src="logo.png" alt="Logo" /&gt;
+&lt;input type="text" /&gt;
+&lt;br /&gt;</code></pre></li><li><strong>camelCase Property Naming:</strong> Because JSX compiles to JavaScript objects, HTML attribute names that collide with JS reserved words use camelCase:<ul><li><code>class</code> $\rightarrow$ <code>className</code></li><li><code>for</code> $\rightarrow$ <code>htmlFor</code></li><li><code>tabindex</code> $\rightarrow$ <code>tabIndex</code></li><li><code>onclick</code> $\rightarrow$ <code>onClick</code></li></ul></li><li><strong>JavaScript Expressions in Curly Braces:</strong> Any valid JavaScript variable, function call, or expression can be embedded inside <code>{ }</code>:<pre class="code-block"><code>const user = 'Aki';
+return &lt;h2&gt;Hello, {user.toUpperCase()}!&lt;/h2&gt;;</code></pre></li><li><strong>Inline Style Objects:</strong> Styles are written as JavaScript objects with camelCase keys:<pre class="code-block"><code>&lt;div style={{ backgroundColor: '#1e293b', padding: '10px' }}&gt;Card&lt;/div&gt;</code></pre></li></ol>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> Emphasize: 1. Single parent wrapper (Fragment); 2. All tags must close; 3. camelCase attributes; 4. JavaScript expressions wrapped in {}.</p>
+    <p class="src">From: React Official Docs; Unit 1 Slides (UNIT-1 ReactJS.pptx, slides 20–24)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="inputs" data-tier="high" data-unit="Unit 2 &middot; Form Controls">
+<div class="chead">
+  <div class="rank">14</div>
+  <div class="ctitle">
+    <h2>Handling Multi-Input Forms — Checkbox, textarea, select & dynamic [name] handlers</h2>
+    <div class="meta">
+      <span class="badge high">Asked 3&times; &middot; HIGH DO</span>
+      <span class="unit">Unit 2 &middot; Form Controls</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q6a &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q2b &middot; 5M</span><span class="chip c26">Lab Exam Focus &middot; 4M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="inputs"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Discuss handling inputs like checkbox and textarea with examples &middot; How do you manage multiple inputs with a single handler?</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the generic multi-input handler reading [name]: type === 'checkbox' ? checked : value to update a single state object.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 210" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-form" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Left: Inputs -->
+  <g transform="translate(15, 15)">
+    <rect width="220" height="180" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <text x="110" y="24" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700">FORM INPUT ELEMENTS</text>
+    
+    <rect x="15" y="38" width="190" height="36" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="25" y="54" fill="#38bdf8" font-size="9" font-family="monospace">&lt;input name="username" /&gt;</text>
+    <text x="25" y="66" fill="#64748b" font-size="8">type="text" &middot; value={data.username}</text>
+
+    <rect x="15" y="82" width="190" height="36" rx="4" fill="#1e293b" stroke="#f59e0b"/>
+    <text x="25" y="98" fill="#fde68a" font-size="9" font-family="monospace">&lt;textarea name="bio" /&gt;</text>
+    <text x="25" y="110" fill="#64748b" font-size="8">value={data.bio}</text>
+
+    <rect x="15" y="126" width="190" height="36" rx="4" fill="#1e293b" stroke="#10b981"/>
+    <text x="25" y="142" fill="#a7f3d0" font-size="9" font-family="monospace">&lt;input name="isAdult" /&gt;</text>
+    <text x="25" y="154" fill="#64748b" font-size="8">type="checkbox" &middot; checked={data.isAdult}</text>
+  </g>
+
+  <path d="M 235 105 L 265 105" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-form)"/>
+
+  <!-- Center: Unified Handler -->
+  <g transform="translate(265, 15)">
+    <rect width="250" height="180" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <text x="125" y="24" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">UNIFIED DYNAMIC HANDLER</text>
+    
+    <rect x="15" y="38" width="220" height="120" rx="5" fill="#1e293b" stroke="#334155"/>
+    <text x="25" y="58" fill="#38bdf8" font-size="9" font-family="monospace">const handleChange = (e) =&gt; {</text>
+    <text x="35" y="74" fill="#f8fafc" font-size="9" font-family="monospace">const { name, type, value, checked }</text>
+    <text x="50" y="88" fill="#cbd5e1" font-size="8" font-family="monospace">= e.target;</text>
+    <text x="35" y="106" fill="#f59e0b" font-size="9" font-family="monospace">const val = type === "checkbox"</text>
+    <text x="50" y="120" fill="#f59e0b" font-size="9" font-family="monospace">? checked : value;</text>
+    <text x="35" y="136" fill="#10b981" font-size="9" font-family="monospace">setFormData(prev =&gt; ({</text>
+    <text x="50" y="148" fill="#10b981" font-size="9" font-family="monospace">...prev, [name]: val</text>
+    <text x="35" y="158" fill="#10b981" font-size="9" font-family="monospace">})); };</text>
+  </g>
+
+  <path d="M 515 105 L 545 105" stroke="#10b981" stroke-width="2" marker-end="url(#arr-form)"/>
+
+  <!-- Right: State Object -->
+  <g transform="translate(545, 15)">
+    <rect width="200" height="180" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="100" y="24" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">SINGLE STATE OBJECT</text>
+    
+    <rect x="15" y="45" width="170" height="95" rx="5" fill="#1e293b"/>
+    <text x="25" y="65" fill="#a7f3d0" font-size="10" font-family="monospace">{</text>
+    <text x="35" y="82" fill="#f8fafc" font-size="9" font-family="monospace">username: "Rahul",</text>
+    <text x="35" y="100" fill="#f8fafc" font-size="9" font-family="monospace">bio: "CSE Student",</text>
+    <text x="35" y="118" fill="#f8fafc" font-size="9" font-family="monospace">isAdult: true</text>
+    <text x="25" y="132" fill="#a7f3d0" font-size="10" font-family="monospace">}</text>
+
+    <text x="100" y="165" text-anchor="middle" fill="#94a3b8" font-size="8">&check; Scalable to N form fields</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Handling Diverse Form Inputs in React</h4><p>In React, all form inputs become <strong>controlled components</strong> when their display value is tied to React state and updated via an <code>onChange</code> handler.</p><ul><li><strong>Textarea:</strong> In HTML, <code>&lt;textarea&gt;</code> takes text between tags. In React, it uses a <code>value</code> prop identically to single-line text inputs.</li><li><strong>Checkbox:</strong> Controlled using the <code>checked</code> boolean attribute (not <code>value</code>) and checked state is accessed via <code>e.target.checked</code>.</li></ul><h4>2. Multi-Input Form Code Example</h4><pre class="code-block"><code>import React, { useState } from 'react';
+
+function FeedbackForm() {
+  const [formData, setFormData] = useState({
+    feedback: '',
+    subscribe: false
+  });
+
+  const handleChange = (e) => {
+    const { name, type, checked, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value
+    }));
+  };
+
+  return (
+    &lt;form onSubmit={e => e.preventDefault()}&gt;
+      &lt;label&gt;Your Comments:&lt;/label&gt;
+      &lt;textarea
+        name="feedback"
+        value={formData.feedback}
+        onChange={handleChange}
+        rows="3"
+      /&gt;
+
+      &lt;label style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '8px' }}&gt;
+        &lt;input
+          type="checkbox"
+          name="subscribe"
+          checked={formData.subscribe}
+          onChange={handleChange}
+        /&gt;
+        Receive exam notifications by email
+      &lt;/label&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> For checkbox, read e.target.checked rather than e.target.value, and compute the property key with [name]: val.</p>
+    <p class="src">From: React Official Docs (Forms); Unit 2 Slides (Unit-2.pdf, pages 25–28)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="reactdom" data-tier="high" data-unit="Unit 1 &middot; DOM Rendering">
+<div class="chead">
+  <div class="rank">15</div>
+  <div class="ctitle">
+    <h2>Role of ReactDOM — createRoot, mounting container & reconciling VDOM with browser DOM</h2>
+    <div class="meta">
+      <span class="badge high">Asked 2&times; &middot; HIGH DO</span>
+      <span class="unit">Unit 1 &middot; DOM Rendering</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q1a &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q1a &middot; 4M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="reactdom"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Explain the role of ReactDOM in connecting React components with the browser DOM &middot; Contrast ReactDOM.createRoot with legacy ReactDOM.render.</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw ReactDOM bridging the declarative React Virtual DOM component tree with the real HTML browser container.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 210" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-dom" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- React Code Component Tree -->
+  <g transform="translate(15, 20)">
+    <rect width="210" height="170" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="105" y="25" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">REACT COMPONENT TREE</text>
+    
+    <rect x="20" y="42" width="170" height="30" rx="4" fill="#1e293b"/>
+    <text x="105" y="61" text-anchor="middle" fill="#f8fafc" font-size="10">&lt;App /&gt;</text>
+    <line x1="105" y1="72" x2="60" y2="92" stroke="#475569" stroke-width="1.5"/>
+    <line x1="105" y1="72" x2="150" y2="92" stroke="#475569" stroke-width="1.5"/>
+    <rect x="25" y="92" width="70" height="24" rx="4" fill="#1e293b"/>
+    <text x="60" y="108" text-anchor="middle" fill="#94a3b8" font-size="9">&lt;Header /&gt;</text>
+    <rect x="115" y="92" width="70" height="24" rx="4" fill="#1e293b"/>
+    <text x="150" y="108" text-anchor="middle" fill="#94a3b8" font-size="9">&lt;Main /&gt;</text>
+
+    <text x="105" y="150" text-anchor="middle" fill="#64748b" font-size="8">Virtual declarative hierarchy</text>
+  </g>
+
+  <!-- ReactDOM Bridge in Middle -->
+  <g transform="translate(265, 20)">
+    <rect width="230" height="170" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="115" y="25" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">REACTDOM BRIDGE</text>
+    
+    <rect x="15" y="42" width="200" height="40" rx="5" fill="#0f172a" stroke="#38bdf8"/>
+    <text x="115" y="58" text-anchor="middle" fill="#a7f3d0" font-size="9" font-family="monospace">ReactDOM.createRoot(el)</text>
+    <text x="115" y="72" text-anchor="middle" fill="#94a3b8" font-size="8">Initializes React 18 Concurrent Root</text>
+
+    <rect x="15" y="90" width="200" height="35" rx="5" fill="#0f172a" stroke="#10b981"/>
+    <text x="115" y="106" text-anchor="middle" fill="#f8fafc" font-size="9" font-family="monospace">root.render(&lt;App /&gt;)</text>
+    <text x="115" y="118" text-anchor="middle" fill="#10b981" font-size="8">Mounts VDOM onto host DOM</text>
+
+    <text x="115" y="150" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700">Diffing &middot; Batched Commits</text>
+  </g>
+
+  <!-- Browser Host DOM -->
+  <g transform="translate(535, 20)">
+    <rect width="210" height="170" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <text x="105" y="25" text-anchor="middle" fill="#10b981" font-size="11" font-weight="700">BROWSER REAL DOM</text>
+    
+    <rect x="20" y="42" width="170" height="36" rx="4" fill="#065f46" stroke="#10b981"/>
+    <text x="105" y="60" text-anchor="middle" fill="#ffffff" font-size="9" font-family="monospace">&lt;div id="root"&gt;&lt;/div&gt;</text>
+    <text x="105" y="72" text-anchor="middle" fill="#a7f3d0" font-size="8">Container in index.html</text>
+
+    <rect x="20" y="88" width="170" height="45" rx="4" fill="#1e293b"/>
+    <text x="105" y="106" text-anchor="middle" fill="#f8fafc" font-size="9">HTMLDocument Nodes</text>
+    <text x="105" y="120" text-anchor="middle" fill="#94a3b8" font-size="8">Rendered &amp; styled by Browser</text>
+
+    <text x="105" y="150" text-anchor="middle" fill="#64748b" font-size="8">Paint, Layout, Composite</text>
+  </g>
+
+  <!-- Connecting Arrows -->
+  <line x1="225" y1="105" x2="265" y2="105" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-dom)"/>
+  <line x1="495" y1="105" x2="535" y2="105" stroke="#10b981" stroke-width="2" marker-end="url(#arr-dom)"/>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Role of ReactDOM</h4><p><strong>ReactDOM</strong> acts as the bridge or rendering engine between React's declarative component tree (Virtual DOM) and the actual browser Document Object Model (Real DOM).</p><ul><li><strong>Root Creation and Mounting:</strong> In modern React 18+, <code>ReactDOM.createRoot(container)</code> initializes a React root on an existing HTML container node (usually <code>&lt;div id="root"&gt;&lt;/div&gt;</code>).</li><li><strong>Rendering Virtual Trees:</strong> <code>root.render(&lt;App /&gt;)</code> takes the top-level React element, evaluates its component tree, and builds the in-memory Virtual DOM representation.</li><li><strong>DOM Reconciliation & Commit:</strong> When state changes, ReactDOM receives the reconciliation diff from React and efficiently performs the minimum necessary DOM mutations (insertions, updates, deletions) using browser DOM APIs (like <code>document.createElement</code>, <code>appendChild</code>).</li><li><strong>Portals Support:</strong> <code>ReactDOM.createPortal(child, domNode)</code> allows rendering components into a DOM node outside the parent component's DOM hierarchy (critical for modals, tooltips, dialogs).</li></ul><pre class="code-block"><code>import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(&lt;App /&gt;);</code></pre>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> ReactDOM separates React's core platform-independent logic (component modeling, hooks) from the browser-specific DOM implementation.</p>
+    <p class="src">From: React Official Docs; Unit 1 Slides (UNIT-1 ReactJS.pptx, slide 8)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="parentchild" data-tier="high" data-unit="Unit 1 &middot; Component Communication">
+<div class="chead">
+  <div class="rank">16</div>
+  <div class="ctitle">
+    <h2>Parent-to-Child Props Communication — Message passing, props validation & immutability</h2>
+    <div class="meta">
+      <span class="badge high">Asked 2&times; &middot; HIGH DO</span>
+      <span class="unit">Unit 1 &middot; Component Communication</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q4a &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q1b &middot; 4M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="parentchild"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Write a Parent and Child component where parent passes a message through props &middot; Why must props remain immutable?</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the parent-to-child data pipeline showing prop passing and immutability inside the child component.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 210" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <!-- Parent Component -->
+  <g transform="translate(30, 20)">
+    <rect width="320" height="170" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <rect width="320" height="26" rx="8" fill="#0284c7"/>
+    <text x="160" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">PARENT: &lt;MessageSender&gt;</text>
+    
+    <rect x="15" y="38" width="290" height="50" rx="4" fill="#1e293b"/>
+    <text x="25" y="56" fill="#38bdf8" font-size="9" font-family="monospace">const msg = "All the best for CIE-1!";</text>
+    <text x="25" y="74" fill="#a7f3d0" font-size="9" font-family="monospace">return &lt;MessageReceiver text={msg} /&gt;;</text>
+
+    <text x="160" y="115" text-anchor="middle" fill="#f8fafc" font-size="10" font-weight="700">Props Passing Mechanism</text>
+    <text x="160" y="130" text-anchor="middle" fill="#94a3b8" font-size="8">Passes data as attribute on Child tag</text>
+    <text x="160" y="148" text-anchor="middle" fill="#64748b" font-size="8">Unidirectional &middot; Read-only</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 350 105 L 410 105" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr-p)"/>
+  <rect x="360" y="75" width="40" height="20" rx="3" fill="#1e293b"/>
+  <text x="380" y="89" text-anchor="middle" fill="#38bdf8" font-size="8" font-weight="700">props</text>
+
+  <!-- Child Component -->
+  <g transform="translate(410, 20)">
+    <rect width="320" height="170" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+    <rect width="320" height="26" rx="8" fill="#065f46"/>
+    <text x="160" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">CHILD: &lt;MessageReceiver&gt;</text>
+    
+    <rect x="15" y="38" width="290" height="50" rx="4" fill="#1e293b"/>
+    <text x="25" y="56" fill="#a7f3d0" font-size="9" font-family="monospace">function MessageReceiver({ text }) {</text>
+    <text x="40" y="74" fill="#cbd5e1" font-size="9" font-family="monospace">return &lt;p className="alert"&gt;{text}&lt;/p&gt;;</text>
+    <text x="25" y="82" fill="#a7f3d0" font-size="9" font-family="monospace">}</text>
+
+    <text x="160" y="115" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">Pure Presentation</text>
+    <text x="160" y="130" text-anchor="middle" fill="#a7f3d0" font-size="8">props are strictly read-only and immutable</text>
+    <text x="160" y="148" text-anchor="middle" fill="#ef4444" font-size="8">&times; Never modify props inside child!</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Implementation Code</h4><pre class="code-block"><code>import React from 'react';
+
+// Child Component: receives message via props and displays it
+function MessageBanner({ message, sender }) {
+  return (
+    &lt;div style={{
+      padding: '12px',
+      backgroundColor: '#f0fdf4',
+      border: '1px solid #86efac',
+      borderRadius: '6px',
+      margin: '8px 0'
+    }}&gt;
+      &lt;h4 style={{ margin: '0 0 4px 0', color: '#166534' }}&gt;From: {sender}&lt;/h4&gt;
+      &lt;p style={{ margin: 0, color: '#14532d' }}&gt;{message}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Parent Component: defines state/data and passes to child
+function Dashboard() {
+  const welcomeMsg = 'Welcome to Semester V CIE-1 Preparation Portal!';
+  const faculty = 'ISE Department';
+
+  return (
+    &lt;div style={{ padding: '20px', fontFamily: 'sans-serif' }}&gt;
+      &lt;h2&gt;Parent Dashboard&lt;/h2&gt;
+      {/* Passing data down to Child via props */}
+      &lt;MessageBanner message={welcomeMsg} sender={faculty} /&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default Dashboard;</code></pre><h4>2. Explanation</h4><ul><li>In React, data flows unidirectionally from parent to child (Top-Down data flow).</li><li>The parent <code>Dashboard</code> passes <code>message</code> and <code>sender</code> as attributes.</li><li>The child <code>MessageBanner</code> receives them as immutable arguments (<code>props</code>) and renders them.</li></ul>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> Props are strictly read-only within child components. Attempting to assign props.msg = 'new' in strict mode will throw a TypeError.</p>
+    <p class="src">From: React Official Docs (Passing Props to a Component); Unit 1 Slides (UNIT-1 ReactJS.pptx, slide 35)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="propdrill" data-tier="high" data-unit="Unit 1 &middot; State Architecture">
+<div class="chead">
+  <div class="rank">17</div>
+  <div class="ctitle">
+    <h2>Prop Drilling Problem & Context API — Deep component traversal vs createContext / useContext</h2>
+    <div class="meta">
+      <span class="badge high">Asked 2&times; &middot; HIGH DO</span>
+      <span class="unit">Unit 1 &middot; State Architecture</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q4b &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q2b &middot; 6M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="propdrill"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> What is Prop Drilling? How does the useContext hook solve this problem? &middot; When should Context be avoided?</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the architecture comparison: Prop drilling threading through intermediate nodes vs Context Provider broadcasting directly to consumer.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 220" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <!-- Left: Prop Drilling Trap -->
+  <g transform="translate(15, 15)">
+    <rect width="350" height="190" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1.5"/>
+    <rect width="350" height="26" rx="8" fill="#991b1b"/>
+    <text x="175" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">&times; PROP DRILLING (Unnecessary Threading)</text>
+    
+    <rect x="25" y="38" width="300" height="26" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="175" y="55" text-anchor="middle" fill="#f8fafc" font-size="9">&lt;App user={user} /&gt; (Source)</text>
+    <text x="175" y="73" text-anchor="middle" fill="#ef4444" font-size="9">&darr; passes prop</text>
+
+    <rect x="45" y="78" width="260" height="24" rx="4" fill="#1e293b" stroke="#64748b"/>
+    <text x="175" y="94" text-anchor="middle" fill="#94a3b8" font-size="8">&lt;Header user={user} /&gt; (Doesn't need it)</text>
+    <text x="175" y="110" text-anchor="middle" fill="#ef4444" font-size="9">&darr; passes prop</text>
+
+    <rect x="65" y="115" width="220" height="24" rx="4" fill="#1e293b" stroke="#64748b"/>
+    <text x="175" y="131" text-anchor="middle" fill="#94a3b8" font-size="8">&lt;Nav user={user} /&gt; (Doesn't need it)</text>
+    <text x="175" y="147" text-anchor="middle" fill="#ef4444" font-size="9">&darr; passes prop</text>
+
+    <rect x="85" y="152" width="180" height="24" rx="4" fill="#065f46" stroke="#10b981"/>
+    <text x="175" y="168" text-anchor="middle" fill="#a7f3d0" font-size="8">&lt;UserAvatar user={user} /&gt; (Target)</text>
+  </g>
+
+  <!-- Right: Context API Solution -->
+  <g transform="translate(395, 15)">
+    <rect width="350" height="190" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <rect width="350" height="26" rx="8" fill="#065f46"/>
+    <text x="175" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">&check; CONTEXT API (Teleportation / Global)</text>
+    
+    <rect x="25" y="38" width="300" height="34" rx="4" fill="#0369a1" stroke="#38bdf8"/>
+    <text x="175" y="55" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="700">&lt;UserContext.Provider value={user}&gt;</text>
+    <text x="175" y="66" text-anchor="middle" fill="#e0f2fe" font-size="8">Broadcasts value to entire subtree</text>
+
+    <!-- Intermediate components bypassed -->
+    <rect x="45" y="82" width="260" height="45" rx="4" fill="#1e293b" stroke="#475569" stroke-dasharray="4,2"/>
+    <text x="175" y="100" text-anchor="middle" fill="#64748b" font-size="8">&lt;Header&gt; &rarr; &lt;Nav&gt; &rarr; &lt;Menu&gt;</text>
+    <text x="175" y="116" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">COMPLETELY BYPASSED &middot; NO DRILLING!</text>
+
+    <!-- Leaf Component consumes directly -->
+    <rect x="45" y="137" width="260" height="36" rx="4" fill="#065f46" stroke="#10b981"/>
+    <text x="175" y="153" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="700">const user = useContext(UserContext);</text>
+    <text x="175" y="165" text-anchor="middle" fill="#d1fae5" font-size="8">Deep leaf consumes directly in 1 step</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Prop Drilling Problem</h4><p><strong>Prop drilling</strong> occurs when data must be passed from a high-level parent component to a deeply nested child component through multiple intermediate components that do not actually need the data themselves, acting solely as pass-through conduits.</p><h4>2. Solution: React Context & <code>useContext</code></h4><p>Context provides a way to pass data through the component tree without having to pass props down manually at every level.</p><pre class="code-block"><code>import React, { createContext, useContext, useState } from 'react';
+
+// 1. Create Context
+const ThemeContext = createContext('light');
+
+// 2. Provider Component
+function App() {
+  const [theme, setTheme] = useState('dark');
+  return (
+    &lt;ThemeContext.Provider value={theme}&gt;
+      &lt;PageLayout /&gt; {/* Intermediate component does not pass theme */}
+    &lt;/ThemeContext.Provider&gt;
+  );
+}
+
+// 3. Deep Consumer Component
+function ThemedButton() {
+  // Access theme directly without prop drilling!
+  const theme = useContext(ThemeContext);
+  return &lt;button className={`btn-${theme}`}&gt;Current Theme: {theme}&lt;/button&gt;;
+}</code></pre>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> Show how intermediate components (Header, Nav) are forced to pass props they do not use, whereas Context Provider allows direct leaf consumption.</p>
+    <p class="src">From: React Official Docs (Passing Data Deeply with Context); Unit 2 Slides (Unit-2.pdf, pages 19–21)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="typing" data-tier="high" data-unit="Unit 2 &middot; Implementation">
+<div class="chead">
+  <div class="rank">18</div>
+  <div class="ctitle">
+    <h2>Live Character Counter Input Component — Controlled textarea with dynamic length & limits</h2>
+    <div class="meta">
+      <span class="badge high">Asked 2&times; &middot; HIGH DO</span>
+      <span class="unit">Unit 2 &middot; Implementation</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q5b &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q2a &middot; 5M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="typing"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Build a functional component where users can type into an input box, and the app displays the current character count below it.</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the interactive character counter component wireframe showing textarea input, dynamic length, and remaining character meter.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 210" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <!-- Component Wireframe Mockup -->
+  <g transform="translate(180, 15)">
+    <rect width="400" height="180" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+    <rect width="400" height="26" rx="10" fill="#0284c7"/>
+    <text x="200" y="18" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">&lt;CharacterCounter maxLength={100} /&gt;</text>
+    
+    <!-- Input Textarea -->
+    <rect x="25" y="38" width="350" height="60" rx="6" fill="#1e293b" stroke="#64748b"/>
+    <text x="35" y="58" fill="#f8fafc" font-size="10">Hello Professor, here is my answer for CIE-1...</text>
+    <text x="35" y="75" fill="#64748b" font-size="9">[Cursor typing here... onChange triggers setText]</text>
+
+    <!-- Progress Bar -->
+    <rect x="25" y="110" width="350" height="8" rx="4" fill="#334155"/>
+    <rect x="25" y="110" width="175" height="8" rx="4" fill="#10b981"/>
+
+    <!-- Stats Row below -->
+    <rect x="25" y="128" width="165" height="32" rx="4" fill="#1e293b" stroke="#10b981"/>
+    <text x="107" y="144" text-anchor="middle" fill="#a7f3d0" font-size="9" font-weight="700">Characters: 50 / 100</text>
+    <text x="107" y="154" text-anchor="middle" fill="#94a3b8" font-size="8">text.length</text>
+
+    <rect x="210" y="128" width="165" height="32" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+    <text x="292" y="144" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700">Remaining: 50</text>
+    <text x="292" y="154" text-anchor="middle" fill="#94a3b8" font-size="8">maxLength - text.length</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Component Implementation</h4><pre class="code-block"><code>import React, { useState } from 'react';
+
+function CharacterCounter() {
+  const [text, setText] = useState('');
+  const maxLimit = 100;
+
+  const handleChange = (e) => {
+    setText(e.target.value);
+  };
+
+  const charCount = text.length;
+  const isOverLimit = charCount > maxLimit;
+
+  return (
+    &lt;div style={{ maxWidth: '400px', padding: '16px', fontFamily: 'sans-serif' }}&gt;
+      &lt;label htmlFor="user-input" style={{ fontWeight: 'bold', display: 'block', marginBottom: '6px' }}&gt;
+        Enter your text:
+      &lt;/label&gt;
+      &lt;input
+        id="user-input"
+        type="text"
+        value={text}
+        onChange={handleChange}
+        placeholder="Type something..."
+        style={{
+          width: '100%',
+          padding: '8px 12px',
+          borderRadius: '6px',
+          border: `1px solid ${isOverLimit ? '#ef4444' : '#cbd5e1'}`,
+          boxSizing: 'border-box'
+        }}
+      /&gt;
+      &lt;div style={{
+        marginTop: '8px',
+        fontSize: '0.88rem',
+        color: isOverLimit ? '#ef4444' : '#64748b',
+        display: 'flex',
+        justifyContent: 'space-between'
+      }}&gt;
+        &lt;span&gt;Characters: &lt;strong&gt;{charCount}&lt;/strong&gt;&lt;/span&gt;
+        &lt;span&gt;Remaining: &lt;strong&gt;{maxLimit - charCount}&lt;/strong&gt;&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+}
+
+export default CharacterCounter;</code></pre><h4>2. Key Mechanics</h4><ul><li>The <code>text</code> state is bound directly to the input's <code>value</code> (Controlled Input).</li><li>The <code>onChange</code> listener extracts <code>e.target.value</code> and updates state on every keystroke.</li><li>The character count is derived reactively via <code>text.length</code> without needing duplicate state.</li></ul>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> Ensure you calculate length dynamically via text.length and optionally show remaining characters (e.g. 100 - text.length) with a warning color.</p>
+    <p class="src">From: React Official Docs (Sharing State Between Components); Unit 2 Slides (Unit-2.pdf, page 22)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="funcprops" data-tier="high" data-unit="Unit 1 &middot; Implementation">
+<div class="chead">
+  <div class="rank">19</div>
+  <div class="ctitle">
+    <h2>Student Marks & Grade Functional Component — Props destructuring & conditional badge grading</h2>
+    <div class="meta">
+      <span class="badge high">Asked 2&times; &middot; HIGH DO</span>
+      <span class="unit">Unit 1 &middot; Implementation</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Q3a &middot; 4M</span><span class="chip cie">CIE-1 &middot; Q1b &middot; 5M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="funcprops"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Write a functional component that accepts props for name and marks and displays grade &middot; Include S, A, B, C, F scale.</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the component flow from input props {name, marks} through grade calculation branches to the rendered student badge card.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 210" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr-gr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Left: Component Props Input -->
+  <g transform="translate(15, 20)">
+    <rect width="210" height="170" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="210" height="26" rx="8" fill="#0284c7"/>
+    <text x="105" y="18" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">INPUT PROPS</text>
+    
+    <rect x="15" y="45" width="180" height="40" rx="4" fill="#1e293b"/>
+    <text x="25" y="65" fill="#38bdf8" font-size="9" font-family="monospace">&lt;StudentGrade</text>
+    <text x="35" y="78" fill="#f59e0b" font-size="9" font-family="monospace">name="Pooja" marks={88} /&gt;</text>
+
+    <text x="105" y="115" text-anchor="middle" fill="#f8fafc" font-size="9">Props contract:</text>
+    <text x="105" y="130" text-anchor="middle" fill="#94a3b8" font-size="8">name: string</text>
+    <text x="105" y="142" text-anchor="middle" fill="#94a3b8" font-size="8">marks: number (0-100)</text>
+  </g>
+
+  <path d="M 225 105 L 265 105" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-gr)"/>
+
+  <!-- Center: Logic Decision -->
+  <g transform="translate(265, 20)">
+    <rect width="230" height="170" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect width="230" height="26" rx="8" fill="#d97706"/>
+    <text x="115" y="18" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">EVALUATION LOGIC</text>
+    
+    <rect x="15" y="38" width="200" height="110" rx="4" fill="#1e293b"/>
+    <text x="25" y="55" fill="#f8fafc" font-size="8" font-family="monospace">&ge; 90 &rarr; S (Outstanding)</text>
+    <text x="25" y="72" fill="#10b981" font-size="8" font-weight="700" font-family="monospace">&ge; 80 &rarr; A (Excellent) &larr; (88)</text>
+    <text x="25" y="89" fill="#f8fafc" font-size="8" font-family="monospace">&ge; 70 &rarr; B (Very Good)</text>
+    <text x="25" y="106" fill="#f8fafc" font-size="8" font-family="monospace">&ge; 50 &rarr; C (Satisfactory)</text>
+    <text x="25" y="123" fill="#ef4444" font-size="8" font-family="monospace">&lt; 50 &rarr; F (Fail)</text>
+
+    <text x="115" y="162" text-anchor="middle" fill="#94a3b8" font-size="8">Pure function mapping</text>
+  </g>
+
+  <path d="M 495 105 L 535 105" stroke="#10b981" stroke-width="2" marker-end="url(#arr-gr)"/>
+
+  <!-- Right: Rendered UI Card -->
+  <g transform="translate(535, 20)">
+    <rect width="210" height="170" rx="8" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+    <rect width="210" height="26" rx="8" fill="#059669"/>
+    <text x="105" y="18" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">RENDERED CARD UI</text>
+    
+    <text x="105" y="55" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">Student: Pooja</text>
+    <text x="105" y="75" text-anchor="middle" fill="#cbd5e1" font-size="10">Marks: 88 / 100</text>
+    
+    <rect x="55" y="90" width="100" height="30" rx="6" fill="#065f46" stroke="#10b981" stroke-width="1.5"/>
+    <text x="105" y="110" text-anchor="middle" fill="#a7f3d0" font-size="12" font-weight="700">GRADE A</text>
+
+    <text x="105" y="150" text-anchor="middle" fill="#10b981" font-size="9" font-weight="700">Status: PASSED</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    <h4>1. Component Implementation</h4><pre class="code-block"><code>import React from 'react';
+
+function StudentReport({ name, marks }) {
+  // Calculate letter grade based on marks
+  let grade = 'F';
+  if (marks >= 90) grade = 'A+';
+  else if (marks >= 80) grade = 'A';
+  else if (marks >= 70) grade = 'B';
+  else if (marks >= 60) grade = 'C';
+  else if (marks >= 50) grade = 'D';
+
+  const isPass = marks >= 50;
+
+  return (
+    &lt;div style={{
+      border: '1px solid #cbd5e1',
+      borderRadius: '8px',
+      padding: '16px',
+      maxWidth: '300px',
+      fontFamily: 'sans-serif'
+    }}&gt;
+      &lt;h3 style={{ margin: '0 0 8px 0', color: '#0f172a' }}&gt;Student Report&lt;/h3&gt;
+      &lt;p&gt;&lt;strong&gt;Name:&lt;/strong&gt; {name}&lt;/p&gt;
+      &lt;p&gt;&lt;strong&gt;Marks:&lt;/strong&gt; {marks} / 100&lt;/p&gt;
+      &lt;p&gt;
+        &lt;strong&gt;Grade:&lt;/strong&gt;{' '}
+        &lt;span style={{ color: isPass ? '#16a34a' : '#dc2626', fontWeight: 'bold' }}&gt;
+          {grade} ({isPass ? 'Passed' : 'Failed'})
+        &lt;/span&gt;
+      &lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// Usage example:
+// &lt;StudentReport name="Aki" marks={88} /&gt;
+export default StudentReport;</code></pre><h4>2. Explanation</h4><ul><li>The component destructures <code>name</code> and <code>marks</code> directly from its <code>props</code> parameter.</li><li>A clean conditional evaluation assigns letter grades (<code>A+</code>, <code>A</code>, <code>B</code>, <code>C</code>, <code>D</code>, <code>F</code>).</li><li>Conditional inline styling dynamically highlights pass/fail status in green or red.</li></ul>
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> Destructure props cleanly: function StudentGrade({ name, marks }) { ... } and use conditional styling for Pass vs Fail badges.</p>
+    <p class="src">From: React Official Docs (Components and Props); Unit 1 Slides (UNIT-1 ReactJS.pptx, slide 32)</p>
+  </div>
+</details>
+</section>
+<section class="card" id="see-mcq" data-tier="must" data-unit="Unit 1 &amp; Unit 2 &middot; Objective Diagnostic Bank">
+<div class="chead">
+  <div class="rank">20</div>
+  <div class="ctitle">
+    <h2>23ISAEC594 SEE Jan-2026 Part-A — All 10 Diagnostic Objective Questions Solved with Technical Rationales</h2>
+    <div class="meta">
+      <span class="badge must">Asked 100% &middot; MUST DO</span>
+      <span class="unit">Unit 1 &amp; Unit 2 &middot; Objective Diagnostic Bank</span>
+    </div>
+    <div class="chips">
+      <span class="chip c26">SEE Jan-2026 &middot; Part-A &middot; 10M</span><span class="chip cie">CIE-1 Core Focus &middot; 10M</span>
+    </div>
+  </div>
+  <label class="done-label"><input type="checkbox" data-k="see-mcq"> done</label>
+</div>
+<details class="ans" open>
+  <summary>Answer</summary>
+  <div class="abody">
+    <p class="qv"><b>Variants asked:</b> Complete solved Part-A from the Autonomous / VTU Semester End Examination (Jan 2026) paper for 23ISAEC594 Frontend Development using React JS. Includes complete options, highlighted correct keys, and rigorous technical examiner rationale for each question.</p>
+    <div class="exam-diag">
+  <div class="diag-header">
+    <span class="diag-tag">EXAM DIAGRAM &middot; DRAW IN EXAM</span>
+    <span class="diag-sub">Draw the 10-concept architectural summary map reflecting the January 2026 SEE Examination paper.</span>
+  </div>
+  <div class="diag-canvas">
+    
+<svg viewBox="0 0 760 240" style="width:100%;height:auto;max-width:760px;display:block;margin:0 auto;" xmlns="http://www.w3.org/2000/svg">
+  <rect x="15" y="10" width="730" height="30" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="380" y="30" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">23ISAEC594 SEE JANUARY 2026 &middot; 10 CORE OBJECTIVE ARCHITECTURAL CONCEPTS</text>
+
+  <!-- Row 1: 5 Boxes -->
+  <g transform="translate(15, 50)">
+    <rect width="138" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="69" y="20" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700">Q1. COMPOSITION</text>
+    <text x="69" y="38" text-anchor="middle" fill="#f8fafc" font-size="8">Favored over</text>
+    <text x="69" y="50" text-anchor="middle" fill="#f8fafc" font-size="8">Inheritance via</text>
+    <text x="69" y="66" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">reusable components</text>
+  </g>
+  <g transform="translate(163, 50)">
+    <rect width="138" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="69" y="20" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700">Q2. JSX TRANSFORM</text>
+    <text x="69" y="38" text-anchor="middle" fill="#f8fafc" font-size="8">Compiles JSX to</text>
+    <text x="69" y="52" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">React.createElement</text>
+    <text x="69" y="66" text-anchor="middle" fill="#64748b" font-size="7">via Babel</text>
+  </g>
+  <g transform="translate(311, 50)">
+    <rect width="138" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="69" y="20" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700">Q3. API CALLS</text>
+    <text x="69" y="38" text-anchor="middle" fill="#f8fafc" font-size="8">Invoked inside</text>
+    <text x="69" y="52" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">componentDidMount</text>
+    <text x="69" y="66" text-anchor="middle" fill="#64748b" font-size="7">(useEffect [] in hooks)</text>
+  </g>
+  <g transform="translate(459, 50)">
+    <rect width="138" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="69" y="20" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700">Q4. SNAPSHOT METHOD</text>
+    <text x="69" y="38" text-anchor="middle" fill="#f8fafc" font-size="8">getSnapshot...</text>
+    <text x="69" y="52" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">Updating Phase</text>
+    <text x="69" y="66" text-anchor="middle" fill="#64748b" font-size="7">Captures scroll pos</text>
+  </g>
+  <g transform="translate(607, 50)">
+    <rect width="138" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="69" y="20" text-anchor="middle" fill="#38bdf8" font-size="9" font-weight="700">Q5. INLINE HANDLERS</text>
+    <text x="69" y="38" text-anchor="middle" fill="#f8fafc" font-size="8">Best practice for</text>
+    <text x="69" y="52" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">Small actions</text>
+    <text x="69" y="66" text-anchor="middle" fill="#64748b" font-size="7">() =&gt; setIsOpen(true)</text>
+  </g>
+
+  <!-- Row 2: 5 Boxes -->
+  <g transform="translate(15, 140)">
+    <rect width="138" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="69" y="20" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700">Q6. CONTROLLED</text>
+    <text x="69" y="38" text-anchor="middle" fill="#f8fafc" font-size="8">Identified by</text>
+    <text x="69" y="52" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">value + onChange</text>
+    <text x="69" y="66" text-anchor="middle" fill="#64748b" font-size="7">State drives DOM</text>
+  </g>
+  <g transform="translate(163, 140)">
+    <rect width="138" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="69" y="20" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700">Q7. USEPARAMS</text>
+    <text x="69" y="38" text-anchor="middle" fill="#f8fafc" font-size="8">React Router hook</text>
+    <text x="69" y="52" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">URL parameters</text>
+    <text x="69" y="66" text-anchor="middle" fill="#64748b" font-size="7">Extracts :id from path</text>
+  </g>
+  <g transform="translate(311, 140)">
+    <rect width="138" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="69" y="20" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700">Q8. LINK COMPONENT</text>
+    <text x="69" y="38" text-anchor="middle" fill="#f8fafc" font-size="8">SPA routing link</text>
+    <text x="69" y="52" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">Prevents page reload</text>
+    <text x="69" y="66" text-anchor="middle" fill="#64748b" font-size="7">Client-side navigation</text>
+  </g>
+  <g transform="translate(459, 140)">
+    <rect width="138" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="69" y="20" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700">Q9. .ENV PREFIX</text>
+    <text x="69" y="38" text-anchor="middle" fill="#f8fafc" font-size="8">CRA required prefix</text>
+    <text x="69" y="52" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">REACT_APP_</text>
+    <text x="69" y="66" text-anchor="middle" fill="#64748b" font-size="7">Security &amp; bundle access</text>
+  </g>
+  <g transform="translate(607, 140)">
+    <rect width="138" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="69" y="20" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700">Q10. PROD BUILD</text>
+    <text x="69" y="38" text-anchor="middle" fill="#f8fafc" font-size="8">Generates minified</text>
+    <text x="69" y="52" text-anchor="middle" fill="#10b981" font-size="8" font-weight="700">Optimized JS/CSS</text>
+    <text x="69" y="66" text-anchor="middle" fill="#64748b" font-size="7">Tree-shaking &middot; Bundling</text>
+  </g>
+</svg>
+
+  </div>
+</div>
+    
+<h3>23ISAEC594 Semester End Examinations (January 2026) &middot; Part-A Complete Solved Key</h3>
+<p>In accordance with the official Autonomous / VTU exam format (10 marks total, 1 mark per question), below are the complete questions, verified answer options, and comprehensive technical rationales.</p>
+
+<div class="mcq-block" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0;">
+  <p><b>Q1. React favors Composition over Inheritance. This means that instead of extending classes, UI parts are built by:</b></p>
+  <ul>
+    <li><b style="color:var(--green);">&#x2714; (a) Combining reusable components</b></li>
+    <li>(b) Using the imperative DOM update style</li>
+    <li>(c) Directly manipulating the real DOM</li>
+    <li>(d) Writing new &lt;button&gt; elements for every specific case</li>
+  </ul>
+  <p><i>Technical Rationale:</i> React's architectural philosophy states that components should use props and <code>children</code> to nest and customize components rather than creating inheritance hierarchies (e.g. <code>class SpecialButton extends Button</code>). Composition provides vastly greater modularity and flexibility.</p>
+</div>
+
+<div class="mcq-block" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0;">
+  <p><b>Q2. The process of converting JSX code into calls to React.createElement() is known as the:</b></p>
+  <ul>
+    <li>(a) Diffing Algorithm</li>
+    <li>(b) Change Detection</li>
+    <li><b style="color:var(--green);">&#x2714; (c) JSX Transform</b></li>
+    <li>(d) Virtual DOM Sync</li>
+  </ul>
+  <p><i>Technical Rationale:</i> Browsers cannot parse JSX syntax natively. The Babel compiler parses JSX tags into an Abstract Syntax Tree (AST) and transpiles them into <code>React.createElement()</code> function invocations (or the new JSX runtime <code>_jsx()</code>). This step is formally called the <b>JSX Transform</b>.</p>
+</div>
+
+<div class="mcq-block" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0;">
+  <p><b>Q3. Which lifecycle method is used to call APIs?</b></p>
+  <ul>
+    <li>(a) constructor</li>
+    <li>(b) render</li>
+    <li><b style="color:var(--green);">&#x2714; (c) componentDidMount</b></li>
+    <li>(d) componentWillUnmount</li>
+  </ul>
+  <p><i>Technical Rationale:</i> <code>componentDidMount()</code> executes exactly once after the component has mounted and rendered its initial HTML into the DOM. Calling asynchronous fetch/AJAX requests here ensures that DOM nodes are present and prevents blocking the initial visual paint. In functional components, this corresponds to <code>useEffect(() =&gt; { ... }, [])</code>.</p>
+</div>
+
+<div class="mcq-block" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0;">
+  <p><b>Q4. getSnapshotBeforeUpdate is used in the:</b></p>
+  <ul>
+    <li>(a) Mounting phase</li>
+    <li><b style="color:var(--green);">&#x2714; (b) Updating phase</b></li>
+    <li>(c) Unmounting</li>
+    <li>(d) Error handling</li>
+  </ul>
+  <p><i>Technical Rationale:</i> <code>getSnapshotBeforeUpdate(prevProps, prevState)</code> is called right after the render output is generated but before it is actually committed to the Real DOM. It enables the component to capture information from the DOM (such as user scroll position) before changes occur. Any returned value is passed to <code>componentDidUpdate()</code>.</p>
+</div>
+
+<div class="mcq-block" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0;">
+  <p><b>Q5. Inline event handlers are:</b></p>
+  <ul>
+    <li>(a) Recommended for reusable logic</li>
+    <li><b style="color:var(--green);">&#x2714; (b) Good for small actions</b></li>
+    <li>(c) Not allowed</li>
+    <li>(d) Replace addEventListener</li>
+  </ul>
+  <p><i>Technical Rationale:</i> Inline arrow handlers such as <code>onClick={() =&gt; setCount(c + 1)}</code> are concise and ideal for single-line actions. For heavy or reusable handlers, standalone methods (optionally wrapped with <code>useCallback</code>) are preferred to prevent allocating new function references on every render.</p>
+</div>
+
+<div class="mcq-block" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0;">
+  <p><b>Q6. Which of the following is a controlled component?</b></p>
+  <ul>
+    <li>(a) &lt;input defaultValue="abc" /&gt;</li>
+    <li><b style="color:var(--green);">&#x2714; (b) &lt;input value={x} onChange={f} /&gt;</b></li>
+    <li>(c) &lt;input type="file" /&gt;</li>
+    <li>(d) &lt;textarea&gt;&lt;/textarea&gt;</li>
+  </ul>
+  <p><i>Technical Rationale:</i> An input element whose displayed value is driven by React component state via the <code>value</code> attribute, and whose updates occur through an <code>onChange</code> listener, is a controlled component. <code>defaultValue</code> creates an uncontrolled component, and <code>type="file"</code> is always uncontrolled in React because its value is read-only.</p>
+</div>
+
+<div class="mcq-block" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0;">
+  <p><b>Q7. useParams returns:</b></p>
+  <ul>
+    <li><b style="color:var(--green);">&#x2714; (a) URL parameters</b></li>
+    <li>(b) Query string</li>
+    <li>(c) Location object</li>
+    <li>(d) Component props</li>
+  </ul>
+  <p><i>Technical Rationale:</i> In React Router (v5/v6), <code>useParams()</code> is a standard hook that returns an object containing key/value pairs of dynamic URL route parameters matched by the path pattern (e.g. <code>/users/:id</code> returns <code>{ id: "123" }</code>).</p>
+</div>
+
+<div class="mcq-block" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0;">
+  <p><b>Q8. Link component prevents:</b></p>
+  <ul>
+    <li>(a) JSX errors</li>
+    <li><b style="color:var(--green);">&#x2714; (b) Page reload</b></li>
+    <li>(c) DOM mutation</li>
+    <li>(d) API calls</li>
+  </ul>
+  <p><i>Technical Rationale:</i> Unlike traditional HTML anchor tags (<code>&lt;a href="..."&gt;</code>) which trigger a full network request and browser reload, the React Router <code>&lt;Link to="..."&gt;</code> component intercepts clicks, calls <code>event.preventDefault()</code>, and uses the HTML5 History API (<code>pushState</code>) to navigate client-side seamlessly.</p>
+</div>
+
+<div class="mcq-block" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0;">
+  <p><b>Q9. Environment variables in React must start with:</b></p>
+  <ul>
+    <li>(a) VAR_</li>
+    <li>(b) ENV_</li>
+    <li><b style="color:var(--green);">&#x2714; (c) REACT_APP_</b></li>
+    <li>(d) APP_ENV_</li>
+  </ul>
+  <p><i>Technical Rationale:</i> In Create React App (CRA) and standard React toolchains, any environment variable declared in a <code>.env</code> file must start with <code>REACT_APP_</code> (e.g. <code>REACT_APP_API_URL</code>). Any variable without this prefix is ignored during the build to prevent accidental exposure of private server credentials on the client machine.</p>
+</div>
+
+<div class="mcq-block" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:14px;margin:12px 0;">
+  <p><b>Q10. Which step generates optimized JavaScript/CSS files?</b></p>
+  <ul>
+    <li>(a) Development mode</li>
+    <li><b style="color:var(--green);">&#x2714; (b) Production build</b></li>
+    <li>(c) Testing mode</li>
+    <li>(d) Node server</li>
+  </ul>
+  <p><i>Technical Rationale:</i> Running <code>npm run build</code> invokes the production bundler (Webpack / Rollup / Vite), which strips development warnings, dead code (tree-shaking), minifies and mangles JavaScript/CSS, and outputs hashed asset bundles optimized for high-performance browser caching.</p>
+</div>
+
+    <p class="warn"><b>Heads-up / Common Pitfall:</b> Pay careful attention to Q3 (APIs are called in componentDidMount, never render or constructor), Q4 (getSnapshotBeforeUpdate belongs strictly to Updating phase), and Q9 (environment variables in React MUST begin with REACT_APP_).</p>
+    <p class="src">From: Autonomous / VTU 23ISAEC594 Semester End Examinations (January 2026) Paper</p>
+  </div>
+</details>
+</section>
+</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  if (window.renderMathInElement) {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "\\[", right: "\\]", display: true}
+      ],
+      throwOnError: false,
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code", "svg"]
+    });
+  }
+
+  // Interactive Search
+  const searchBox = document.getElementById("searchBox");
+  const cards = document.querySelectorAll(".card");
+  const rows = document.querySelectorAll("table.freq-table tbody tr");
+
+  searchBox.addEventListener("input", function() {
+    const q = this.value.toLowerCase().trim();
+    cards.forEach(c => {
+      const match = c.innerText.toLowerCase().includes(q);
+      c.style.display = match ? "" : "none";
+    });
+    rows.forEach(r => {
+      const match = r.innerText.toLowerCase().includes(q);
+      r.style.display = match ? "" : "none";
+    });
+  });
+
+  // Filter Buttons
+  const buttons = document.querySelectorAll(".btn[data-filter]");
+  buttons.forEach(btn => {
+    btn.addEventListener("click", function() {
+      const f = this.dataset.filter;
+      if (f === "expand") {
+        document.querySelectorAll("details.ans").forEach(d => d.open = true);
+        return;
+      }
+      if (f === "collapse") {
+        document.querySelectorAll("details.ans").forEach(d => d.open = false);
+        return;
+      }
+      buttons.forEach(b => b.classList.remove("active"));
+      this.classList.add("active");
+
+      cards.forEach(c => {
+        if (f === "all" || c.dataset.tier === f) {
+          c.style.display = "";
+        } else {
+          c.style.display = "none";
+        }
+      });
+      rows.forEach(r => {
+        if (f === "all" || r.dataset.tier === f) {
+          r.style.display = "";
+        } else {
+          r.style.display = "none";
+        }
+      });
+    });
+  });
+
+  // Done Checkboxes
+  const checks = document.querySelectorAll("input[type=checkbox][data-k]");
+  const doneCount = document.getElementById("doneCount");
+
+  function updateDone() {
+    let count = 0;
+    checks.forEach(ch => {
+      const k = "react_q_" + ch.dataset.k;
+      if (ch.checked) count++;
+      localStorage.setItem(k, ch.checked ? "1" : "0");
+    });
+    doneCount.textContent = count;
+  }
+
+  checks.forEach(ch => {
+    const k = "react_q_" + ch.dataset.k;
+    if (localStorage.getItem(k) === "1") {
+      ch.checked = true;
+    }
+    ch.addEventListener("change", updateDone);
+  });
+  updateDone();
+});
+</script>
+</body>
+</html>

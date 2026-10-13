@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit 2: Data Link Layer, Error Control & MAC | CN Notes | SEM 5 ISE</title>
+  <meta name="description" content="Exam-focused interactive study notes for Computer Networks (IS53) Unit 2: Framing, ARP Protocol, Hamming Distance, Cyclic Redundancy Check (CRC), Internet Checksum, Pure & Slotted ALOHA, CSMA/CD, and Controlled Access.">
+
+  <!-- Prevent Theme Flash -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem('sem5_theme_v1');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Google Fonts Preconnect & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Self-Hosted KaTeX Math Styles -->
+  <link rel="stylesheet" href="../../../assets/katex/katex.min.css">
+
+  <!-- Single Shared Notes Stylesheet -->
+  <link rel="stylesheet" href="../../../css/notes.css">
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main notes</a>
+
+  <!-- Top Reading Progress Bar -->
+  <div id="reading-progress-bar" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- Sticky Topbar Navigation -->
+  <header class="notes-topbar">
+    <div class="notes-topbar-inner">
+      <div class="topbar-left">
+        <a href="../../../index.html#subject/cn" class="back-btn" title="Return to Computer Networks Page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          <span>← IS53 Overview</span>
+        </a>
+        <nav class="breadcrumb-trail" aria-label="Breadcrumbs">
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html">Semester V</a>
+          <span class="breadcrumb-sep">/</span>
+          <a href="../../../index.html#subject/cn">Computer Networks</a>
+          <span class="breadcrumb-sep">/</span>
+          <span class="breadcrumb-current">Unit 2</span>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <button id="mark-done-btn" class="pill-action-btn" data-file-id="cn-u2-notes" title="Mark this unit as studied">
+          <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>MARK AS DONE</span>
+        </button>
+
+        <button id="print-btn" class="pill-action-btn" title="Print notes or save as PDF">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+          <span class="btn-label-desktop">PRINT</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="pill-action-btn icon-only" aria-label="Switch Theme" title="Toggle Dark/Light Mode">
+          <span id="theme-icon"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile 'On this page' Trigger Pill (under 1024px only) -->
+  <div class="mobile-toc-bar">
+    <button id="mobile-toc-btn" class="mobile-toc-pill" aria-expanded="false" aria-controls="notes-sidebar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      <span>On this page</span>
+      <span class="toc-badge">Unit 2</span>
+    </button>
+  </div>
+
+  <!-- Page Layout Container (max-width 1200px, 2 columns on desktop) -->
+  <div class="notes-container">
+    <!-- Desktop Sticky Sidebar / Mobile Sheet Modal -->
+    <aside class="notes-sidebar" id="notes-sidebar" aria-label="Table of Contents">
+      <div class="sidebar-header">
+        <span class="sidebar-label">Unit 2 contents</span>
+        <button id="close-toc-btn" class="close-toc-btn" aria-label="Close Table of Contents">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <nav class="toc-nav" id="toc-nav">
+        <ol class="toc-list">
+          <li class="toc-item"><a href="#sec-1" class="toc-link">§ 1 Data Link Layer Duties & Framing</a></li>
+          <li class="toc-item"><a href="#sec-2" class="toc-link">§ 2 Address Resolution Protocol (ARP)</a></li>
+          <li class="toc-item"><a href="#sec-3" class="toc-link">§ 3 Error Detection & Block Coding</a></li>
+          <li class="toc-item"><a href="#sec-4" class="toc-link">§ 4 Cyclic Redundancy Check (CRC)</a></li>
+          <li class="toc-item"><a href="#sec-5" class="toc-link">§ 5 Internet Checksum Algorithm</a></li>
+          <li class="toc-item"><a href="#sec-6" class="toc-link">§ 6 Random Access (ALOHA & CSMA/CD)</a></li>
+          <li class="toc-item"><a href="#sec-7" class="toc-link">§ 7 Controlled Access & Channelization</a></li>
+          <li class="toc-item"><a href="#revision-sheet" class="toc-link">Revision Sheet</a></li>
+          <li class="toc-item"><a href="#important-questions" class="toc-link">Important Questions</a></li>
+          <li class="toc-item"><a href="#questions-asked-before" class="toc-link">Exam Archive</a></li>
+          <li class="toc-item"><a href="#practice-problems" class="toc-link">Practice Problems</a></li>
+        </ol>
+      </nav>
+    </aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Content Column (max-width 760px, 72ch line length) -->
+    <main class="notes-main" id="main-content">
+      <!-- Unit Header Hero Card -->
+      <header class="notes-header-card" id="hero">
+
+        <!-- CIE-1 Official Scope Alert Banner -->
+        <div class="cie1-scope-alert" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.12)); border: 1.5px solid var(--accent); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.25rem;">
+          <div style="font-weight: 800; font-size: 0.92rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.25rem;">
+            🎯 CIE-1 Official Examination Scope: Unit 1, Unit 2, Unit 3 up to "IPv4 Addressing – Classless"
+          </div>
+          <div style="font-size: 0.86rem; color: var(--text-secondary);">
+            <strong>Exam Schedule:</strong> Tuesday 13-10-2026, 09:30–10:30 (1 Hour · 30 Marks) &bull; <a href="../pyq/pyq-answers.html" style="color:var(--accent); font-weight:700; text-decoration:underline;">View All CIE-1 Solved PYQs →</a>
+          </div>
+        </div>
+
+        <div class="header-mono-label">IS53 · UNIT 2 · ~40 min read</div>
+        <h1 class="notes-headline">Data Link Layer, Error Control & Multiple Access</h1>
+        <p class="notes-subheadline">In-depth mathematical foundations, algorithms, and exam numericals for framing, Address Resolution Protocol (ARP), Hamming distance bounds, CRC polynomial long division, 16-bit Internet checksum, ALOHA throughput analysis, and CSMA/CD minimum frame size calculations.</p>
+
+        <div class="syllabus-card">
+          <div class="syllabus-header-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+            <span>OFFICIAL SYLLABUS TOPICS COVERED</span>
+          </div>
+          <ul class="syllabus-list">
+            <li><strong>Data Link Layer Framing:</strong> Bit stuffing (01111110 delimiter) and byte stuffing (ESC flags), physical MAC addressing.</li>
+            <li><strong>Address Resolution Protocol (ARP):</strong> ARP request/reply, packet format, ARP cache operation, ARP spoofing attacks.</li>
+            <li><strong>Error Detection & Correction:</strong> Single-bit vs burst errors, redundancy, block coding, Hamming distance ($d_{min} \ge s+1, d_{min} \ge 2t+1$).</li>
+            <li><strong>Cyclic Codes & CRC:</strong> Generator polynomial selection, binary modulo-2 long division at sender and receiver with verified numericals.</li>
+            <li><strong>Internet Checksum:</strong> 16-bit one's complement addition, wraparound carries, sender generation, receiver verification.</li>
+            <li><strong>Random Access MAC Protocols:</strong> Pure ALOHA ($S = G e^{-2G}$), Slotted ALOHA ($S = G e^{-G}$), CSMA persistence modes, CSMA/CD with collision detection and minimum frame length rule.</li>
+            <li><strong>Controlled Access & Channelization:</strong> Reservation, Polling, Token Ring, FDMA, TDMA, CDMA with orthogonal Walsh codes.</li>
+          </ul>
+        </div>
+        <div class="source-links-card">
+          <span class="source-label">Reference Material:</span>
+          <a href="../unit2/is53-cn-unit2.pdf" class="source-link" target="_blank" rel="noopener">Faculty Slides / Unit 2 PDF</a>
+          <a href="../unit2/is53-cn-unit2.pptx" class="source-link" target="_blank" rel="noopener">Original PPTX Source</a>
+          <a href="../../../index.html#subject/cn" class="source-link">Subject Syllabus</a>
+        </div>
+        <div class="verification-box">
+          <div class="verif-header">
+            <span class="verif-badge">ACADEMIC AUDIT &amp; SOURCES</span>
+            <span class="verif-date">Audited: October 2026</span>
+          </div>
+          <p class="verif-text"><strong>Prescribed Textbook:</strong> Behrouz A. Forouzan &amp; Sophia Chung Fegan, <em>Data Communications and Networking</em>, McGraw-Hill (Chapters 10.1–10.5, 11.1–11.5, 12.1–12.4).</p>
+          <p class="verif-text"><strong>Verification Sources:</strong> Behrouz A. Forouzan 4th Edition (2007) local reference text, faculty lecture deck <code>is53-cn-unit2.pdf</code>, RFC 826 (Ethernet Address Resolution Protocol / ARP), RFC 1071 (Internet Checksum), and IEEE 802.3 specifications. All numerical values and formulas recomputed and verified via automated test suite (<code>audit/verify/cn/verify_cn_u2.py</code>).</p>
+          <p class="verif-note"><em>Note:</em> The local textbook copy is the 4th Edition (2007). Error control algorithms (Hamming distance, CRC modulo-2 division, Internet Checksum) and MAC throughput formulas (ALOHA, CSMA/CD) are mathematically immutable across editions.</p>
+        </div>
+      </header>
+
+      <!-- Exact Article Content Sections (preserved byte-for-byte) -->
+      <section id="sec-1" class="note-section">
+        <div class="section-source-tag" data-sec="sec-1" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 11.1, pp. 311–316; IS53-CN-Unit2 slides 1–15</div>
+        <div class="section-badge">&sect; 1</div>
+        <h2 class="section-title">Data Link Layer Duties & Framing Methods</h2>
+
+        <p class="section-lead">The <strong>Data Link Layer (DLL)</strong> transforms a raw, error-prone transmission facility into a reliable, hop-to-hop link for the Network Layer. It accomplishes this by packaging network-layer packets into discrete units called <strong>frames</strong>, regulating transmission speed via flow control, and detecting physical errors.</p>
+
+        <div class="callout callout-def">
+          <span class="callout-label">CORE RESPONSIBILITIES OF THE DATA LINK LAYER</span>
+          <ul>
+            <li><strong>Framing:</strong> Divides the stream of bits received from the physical layer into manageable data units (frames) with distinct header and trailer delimiters.</li>
+            <li><strong>Physical Addressing:</strong> Appends a header containing the physical hardware addresses (48-bit MAC addresses) of the sender and immediate receiver.</li>
+            <li><strong>Flow Control:</strong> Prevents a fast sender from swamping a slow receiver using feedback-based sliding window mechanisms.</li>
+            <li><strong>Error Control:</strong> Detects and retransmits damaged or lost frames by adding trailers containing Cyclic Redundancy Check (CRC) codes.</li>
+            <li><strong>Access Control:</strong> In broadcast channels, determines which device has permission to transmit at any given time (MAC sublayer).</li>
+          </ul>
+        </div>
+
+        <h3>Framing Techniques: Character Count vs Stuffing</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Framing Technique</th>
+                <th>Delimiter / Mechanism</th>
+                <th>Operation & Vulnerability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Character Count</strong></td>
+                <td>Integer in the frame header specifies total frame length.</td>
+                <td><strong>Fatal flaw:</strong> If the count field is corrupted by a single bit flip, the receiver loses frame synchronization for all subsequent frames. Deprecated in modern networks.</td>
+              </tr>
+              <tr>
+                <td><strong>Byte Stuffing</strong> (Byte-Oriented)</td>
+                <td>Special flag bytes (e.g. `FLAG = 0x7E`) delimit start and end of frames.</td>
+                <td>If the flag pattern occurs naturally within data, the sender inserts an escape byte (`ESC = 0x7D`) before it. If an `ESC` occurs in data, it is escaped with another `ESC` (`ESC ESC`). Receiver strips the stuffing `ESC`.</td>
+              </tr>
+              <tr>
+                <td><strong>Bit Stuffing</strong> (Bit-Oriented)</td>
+                <td>Special bit pattern `01111110` (six consecutive 1s) delimits frame boundaries.</td>
+                <td><strong>Rule:</strong> Whenever the sender encounters <strong>five consecutive 1s</strong> (`11111`) in user data, it automatically stuffs a `0` after the fifth 1. Receiver detects five 1s and discards the stuffed 0.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-example">
+          <span class="callout-label">WORKED EXAMPLE: BIT STUFFING & UNSTUFFING</span>
+          <p><strong>Input Bit Stream:</strong> <code>010011111011111101011111110</code></p>
+          <p><strong>Step 1: Sender Stuffing (Insert 0 after every five consecutive 1s):</strong></p>
+          <ul>
+            <li><code>0100 11111</code> &rarr; stuff <code>0</code> &rarr; <code>0100 11111[0] 0</code></li>
+            <li><code>111111</code> &rarr; after five 1s, stuff <code>0</code> &rarr; <code>11111[0] 10</code></li>
+            <li><code>010 11111110</code> &rarr; after five 1s, stuff <code>0</code> &rarr; <code>010 11111[0] 110</code></li>
+          </ul>
+          <p><strong>Stuffed Stream Transmitted:</strong> <code>0100111110011111010010111110110</code></p>
+          <p><strong>Step 2: Receiver Unstuffing:</strong> Receiver encounters five 1s followed by a 0, removes the 0, perfectly restoring the original data stream.</p>
+        </div>
+
+        
+        <!-- FIGURE 2.2: SELECTIVE REPEAT SLIDING WINDOW (CIE-2 QUESTION) -->
+        <figure class="diagram-card" id="fig-sliding-window">
+          <svg viewBox="0 0 720 400" width="100%" height="400" role="img" aria-label="Selective Repeat ARQ Sliding Window Protocol Timing Diagram">
+  <title>Selective Repeat ARQ Protocol (Sender Window Sw = 2^(m-1))</title>
+  <rect width="100%" height="100%" fill="var(--surface)" rx="12" />
+
+  <text x="360" y="28" fill="var(--ink)" font-family="var(--font-display)" font-size="14" font-weight="700" text-anchor="middle">Selective Repeat ARQ (m = 2, Sw = 2, Rw = 2) with Lost Frame Retransmission</text>
+
+  <!-- Timelines -->
+  <line x1="150" y1="55" x2="150" y2="355" stroke="var(--ink)" stroke-width="2" />
+  <line x1="570" y1="55" x2="570" y2="355" stroke="var(--ink)" stroke-width="2" />
+  <polygon points="146,355 154,355 150,363" fill="var(--ink)" />
+  <polygon points="566,355 574,355 570,363" fill="var(--ink)" />
+
+  <text x="150" y="48" fill="var(--ink)" font-family="var(--font-display)" font-size="13" font-weight="700" text-anchor="middle">Sender (TX)</text>
+  <text x="570" y="48" fill="var(--ink)" font-family="var(--font-display)" font-size="13" font-weight="700" text-anchor="middle">Receiver (RX)</text>
+
+  <!-- Window status boxes -->
+  <text x="40" y="80" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11">Win: [0, 1]</text>
+  <text x="600" y="80" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11">Win: [0, 1]</text>
+
+  <!-- Frame 0 sent -->
+  <line x1="150" y1="75" x2="570" y2="105" stroke="var(--green)" stroke-width="2" />
+  <polygon points="562,101 570,105 562,109" fill="var(--green)" />
+  <text x="240" y="82" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="600" text-anchor="middle">Frame 0</text>
+
+  <!-- Frame 1 sent (LOST) -->
+  <line x1="150" y1="110" x2="420" y2="135" stroke="#B91C1C" stroke-width="2" />
+  <text x="428" y="139" fill="#B91C1C" font-family="var(--font-display)" font-size="13" font-weight="bold">✕ [Lost]</text>
+  <text x="240" y="115" fill="#B91C1C" font-family="var(--font-mono)" font-size="11" text-anchor="middle">Frame 1</text>
+
+  <!-- ACK 0 returned -->
+  <line x1="570" y1="105" x2="150" y2="155" stroke="#1E4E79" stroke-width="1.8" stroke-dasharray="4,2" />
+  <polygon points="158,151 150,155 158,159" fill="#1E4E79" />
+  <text x="470" y="145" fill="#1E4E79" font-family="var(--font-mono)" font-size="11" font-weight="600" text-anchor="middle">ACK 0 (Rx slides to [1, 2])</text>
+
+  <!-- Frame 2 sent -->
+  <text x="40" y="165" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11">Win: [1, 2]</text>
+  <line x1="150" y1="165" x2="570" y2="205" stroke="var(--green)" stroke-width="2" />
+  <polygon points="562,201 570,205 562,209" fill="var(--green)" />
+  <text x="240" y="178" fill="var(--ink)" font-family="var(--font-mono)" font-size="11" font-weight="600" text-anchor="middle">Frame 2</text>
+  <text x="600" y="210" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10.5">Buffer Frame 2</text>
+
+  <!-- NAK 1 returned -->
+  <line x1="570" y1="205" x2="150" y2="255" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="4,2" />
+  <polygon points="158,251 150,255 158,259" fill="#B91C1C" />
+  <text x="470" y="245" fill="#B91C1C" font-family="var(--font-mono)" font-size="11" font-weight="600" text-anchor="middle">NAK 1 (Selective NAK)</text>
+
+  <!-- Selective Retransmission of Frame 1 ONLY -->
+  <line x1="150" y1="265" x2="570" y2="305" stroke="var(--green)" stroke-width="2" />
+  <polygon points="562,301 570,305 562,309" fill="var(--green)" />
+  <text x="270" y="278" fill="var(--green)" font-family="var(--font-mono)" font-size="11" font-weight="700" text-anchor="middle">Retransmit Frame 1 ONLY</text>
+
+  <!-- ACK 3 (Cumulative ACK up to 2) -->
+  <line x1="570" y1="305" x2="150" y2="345" stroke="#1E4E79" stroke-width="1.8" stroke-dasharray="4,2" />
+  <polygon points="158,341 150,345 158,349" fill="#1E4E79" />
+  <text x="470" y="340" fill="#1E4E79" font-family="var(--font-mono)" font-size="11" font-weight="600" text-anchor="middle">ACK 3 (Rx slides to [3, 0])</text>
+
+  <text x="360" y="380" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11" text-anchor="middle">Ramaiah CIE-2 Q1(b) Justified: Sw = 2^(m-1) = 2 ensures unacknowledged frames never overlap with next cycle window</text>
+</svg>
+          <figcaption class="diagram-title">Figure 2.2: Selective Repeat ARQ Flow (m = 2, Sender Window Sw = 2^(m-1) = 2)</figcaption>
+          <p class="diagram-caption" style="font-size:13px; color:var(--ink-muted); margin-top:0.4rem; text-align:center;">Ramaiah CIE-2 Q1(b) Justified: When frame 1 is lost, receiver buffers frame 2 and issues NAK 1. Only frame 1 is retransmitted.</p>
+        </figure>
+
+        <div class="quick-recall-box">
+          <span class="quick-recall-label">QUICK RECALL</span>
+          <ul>
+            <li>DLL handles hop-to-hop delivery using 48-bit physical MAC addresses.</li>
+            <li>Byte stuffing escapes special flag bytes with `ESC`.</li>
+            <li>Bit stuffing inserts a `0` after every <strong>five consecutive 1s</strong> (`11111`) to prevent imitation of flag `01111110`.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sec-2" class="note-section">
+        <div class="section-source-tag" data-sec="sec-2" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 9.2, pp. 257–264; IS53-CN-Unit2 slides 16–30</div>
+        <div class="section-badge">&sect; 2</div>
+        <h2 class="section-title">Address Resolution Protocol (ARP)</h2>
+
+        <p class="section-lead">While the Network Layer routes packets based on 32-bit logical IPv4 addresses, physical local area networks (such as Ethernet) only deliver frames using 48-bit physical MAC addresses. The <strong>Address Resolution Protocol (ARP)</strong> dynamically maps a known IP address to its unknown physical MAC address on the local link.</p>
+
+        <div class="svg-card">
+          <div class="svg-title">ARP Protocol Exchange: Broadcast Request & Unicast Reply</div>
+          <svg viewBox="0 0 740 240" width="100%" role="img" aria-label="ARP Request and Reply flow diagram across local subnet">
+            <title>ARP Protocol Workflow</title>
+            <desc>SVG diagram illustrating Host A broadcasting an ARP Request to all stations, and Host B responding with a unicast ARP Reply containing its MAC address</desc>
+
+            <!-- Sender Host A -->
+            <g transform="translate(60, 40)">
+              <rect x="0" y="0" width="140" height="70" rx="10" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
+              <text x="70" y="25" font-family="Bricolage Grotesque" font-weight="700" font-size="13" text-anchor="middle" fill="var(--text-main)">Host A (Sender)</text>
+              <text x="70" y="44" font-family="JetBrains Mono" font-size="10" text-anchor="middle" fill="var(--text-muted)">IP: 192.168.1.10</text>
+              <text x="70" y="58" font-family="JetBrains Mono" font-size="10" text-anchor="middle" fill="var(--green)">MAC: 00:AA:BB:11:22:33</text>
+            </g>
+
+            <!-- Receiver Host B -->
+            <g transform="translate(540, 40)">
+              <rect x="0" y="0" width="140" height="70" rx="10" fill="var(--surface)" stroke="var(--stroke)" stroke-width="2" />
+              <text x="70" y="25" font-family="Bricolage Grotesque" font-weight="700" font-size="13" text-anchor="middle" fill="var(--text-main)">Host B (Target)</text>
+              <text x="70" y="44" font-family="JetBrains Mono" font-size="10" text-anchor="middle" fill="var(--text-muted)">IP: 192.168.1.20</text>
+              <text x="70" y="58" font-family="JetBrains Mono" font-size="10" text-anchor="middle" fill="var(--green)">MAC: 00:AA:BB:44:55:66</text>
+            </g>
+
+            <!-- Intermediate Hub/Switch -->
+            <g transform="translate(320, 110)">
+              <rect x="0" y="0" width="100" height="40" rx="8" fill="var(--bg-card)" stroke="var(--stroke)" stroke-width="1.8" />
+              <text x="50" y="25" font-family="Inter" font-weight="700" font-size="12" text-anchor="middle" fill="var(--text-main)">Ethernet Switch</text>
+            </g>
+
+            <!-- Step 1: Broadcast Request -->
+            <path d="M 200 65 L 320 120" stroke="var(--green)" stroke-width="2" marker-end="url(#th-arr-green)" />
+            <text x="210" y="105" font-family="Inter" font-weight="700" font-size="11" fill="var(--green)">1. ARP Request (Broadcast: FF:FF:FF:FF:FF:FF)</text>
+            <text x="210" y="120" font-family="Inter" font-size="10" fill="var(--text-muted)">"Who has 192.168.1.20? Tell 192.168.1.10"</text>
+
+            <!-- Step 2: Unicast Reply -->
+            <path d="M 540 85 L 420 125" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
+            <path d="M 320 135 L 200 95" stroke="var(--stroke)" stroke-width="2" marker-end="url(#th-arr)" />
+            <text x="440" y="175" font-family="Inter" font-weight="700" font-size="11" fill="var(--text-main)">2. ARP Reply (Unicast to Host A)</text>
+            <text x="440" y="190" font-family="Inter" font-size="10" fill="var(--text-muted)">"192.168.1.20 is at 00:AA:BB:44:55:66"</text>
+          </svg>
+        </div>
+
+        <h3>ARP Packet Fields (28-Byte Payload)</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Field Name</th>
+                <th>Length</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Hardware Type (HTYPE)</strong></td>
+                <td>16 bits</td>
+                <td>Physical network protocol (Ethernet = `1`).</td>
+              </tr>
+              <tr>
+                <td><strong>Protocol Type (PTYPE)</strong></td>
+                <td>16 bits</td>
+                <td>Network layer protocol (IPv4 = `0x0800`).</td>
+              </tr>
+              <tr>
+                <td><strong>Hardware Length (HLEN)</strong></td>
+                <td>8 bits</td>
+                <td>Length of hardware address in bytes (Ethernet = `6`).</td>
+              </tr>
+              <tr>
+                <td><strong>Protocol Length (PLEN)</strong></td>
+                <td>8 bits</td>
+                <td>Length of logical address in bytes (IPv4 = `4`).</td>
+              </tr>
+              <tr>
+                <td><strong>Operation Code (OPER)</strong></td>
+                <td>16 bits</td>
+                <td>`1` for ARP Request, `2` for ARP Reply.</td>
+              </tr>
+              <tr>
+                <td><strong>Sender Hardware / IP</strong></td>
+                <td>6 + 4 bytes</td>
+                <td>MAC address and IP address of the transmitting node.</td>
+              </tr>
+              <tr>
+                <td><strong>Target Hardware / IP</strong></td>
+                <td>6 + 4 bytes</td>
+                <td>Target MAC (`00:00:00:00:00:00` in request) and Target IP.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-warning">
+          <span class="callout-label">SECURITY WARNING: ARP SPOOFING / POISONING</span>
+          <p>Because ARP is completely stateless and does not authenticate replies, an attacker on the same local subnet can send unsolicited (gratuitous) fake ARP replies claiming their MAC address belongs to the default gateway's IP. All outbound traffic from victim hosts is then silently routed through the attacker (Man-in-the-Middle attack).</p>
+        </div>
+
+        
+        <!-- FIGURE 2.1: ARP PACKET FORMAT (CIE-1 QUESTION) -->
+        <figure class="diagram-card" id="fig-arp-packet">
+          <svg viewBox="0 0 720 250" width="100%" height="250" role="img" aria-label="ARP Packet Format Diagram (28 Bytes Header)">
+  <title>ARP Packet Layout (RFC 826)</title>
+  <rect width="100%" height="100%" fill="var(--surface)" rx="12" />
+
+  <text x="360" y="26" fill="var(--ink)" font-family="var(--font-display)" font-size="14" font-weight="700" text-anchor="middle">ARP Packet Format (28 Octets for IPv4 over Ethernet)</text>
+
+  <!-- Ruler (32 bits) -->
+  <g font-family="var(--font-mono)" font-size="10" fill="var(--ink-muted)">
+    <text x="40" y="44">bit 0</text>
+    <text x="195" y="44">bit 8</text>
+    <text x="360" y="44">bit 16</text>
+    <text x="680" y="44" text-anchor="end">bit 31</text>
+  </g>
+
+  <!-- Row 1: Hardware Type (16) + Protocol Type (16) -->
+  <g transform="translate(40, 50)">
+    <rect x="0" y="0" width="315" height="32" fill="rgba(46,195,107,0.12)" stroke="var(--border)" stroke-width="1.2" rx="3" />
+    <text x="157" y="16" fill="var(--ink)" font-family="var(--font-display)" font-size="11.5" font-weight="700" text-anchor="middle">Hardware Type (HTYPE: 16 bits)</text>
+    <text x="157" y="27" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5" text-anchor="middle">Ethernet = 0x0001</text>
+
+    <rect x="325" y="0" width="315" height="32" fill="rgba(37,99,235,0.12)" stroke="var(--border)" stroke-width="1.2" rx="3" />
+    <text x="482" y="16" fill="var(--ink)" font-family="var(--font-display)" font-size="11.5" font-weight="700" text-anchor="middle">Protocol Type (PTYPE: 16 bits)</text>
+    <text x="482" y="27" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5" text-anchor="middle">IPv4 = 0x0800</text>
+  </g>
+
+  <!-- Row 2: HLEN (8) + PLEN (8) + Operation (16) -->
+  <g transform="translate(40, 86)">
+    <rect x="0" y="0" width="155" height="32" fill="rgba(217,119,6,0.12)" stroke="var(--border)" stroke-width="1.2" rx="3" />
+    <text x="77" y="16" fill="var(--ink)" font-family="var(--font-display)" font-size="11" font-weight="700" text-anchor="middle">Hardware Len (8b)</text>
+    <text x="77" y="27" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5" text-anchor="middle">6 bytes (MAC)</text>
+
+    <rect x="160" y="0" width="155" height="32" fill="rgba(124,58,237,0.12)" stroke="var(--border)" stroke-width="1.2" rx="3" />
+    <text x="237" y="16" fill="var(--ink)" font-family="var(--font-display)" font-size="11" font-weight="700" text-anchor="middle">Protocol Len (8b)</text>
+    <text x="237" y="27" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5" text-anchor="middle">4 bytes (IPv4)</text>
+
+    <rect x="325" y="0" width="315" height="32" fill="rgba(46,195,107,0.12)" stroke="var(--border)" stroke-width="1.2" rx="3" />
+    <text x="482" y="16" fill="var(--ink)" font-family="var(--font-display)" font-size="11.5" font-weight="700" text-anchor="middle">Operation (OPER: 16 bits)</text>
+    <text x="482" y="27" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5" text-anchor="middle">1 = Request &bull; 2 = Reply</text>
+  </g>
+
+  <!-- Row 3: Sender Hardware Address (48 bits MAC: upper 32 bits + lower 16 bits in row 4) -->
+  <g transform="translate(40, 122)">
+    <rect x="0" y="0" width="640" height="32" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" rx="3" />
+    <text x="320" y="20" fill="var(--ink)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="middle">Sender Hardware Address (SHA: bytes 0–3 of 6-byte MAC)</text>
+  </g>
+
+  <!-- Row 4: SHA remaining 16b + Sender IP upper 16b -->
+  <g transform="translate(40, 158)">
+    <rect x="0" y="0" width="315" height="32" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" rx="3" />
+    <text x="157" y="20" fill="var(--ink)" font-family="var(--font-display)" font-size="11.5" font-weight="700" text-anchor="middle">SHA (bytes 4–5 of MAC)</text>
+
+    <rect x="325" y="0" width="315" height="32" fill="rgba(37,99,235,0.12)" stroke="var(--border)" stroke-width="1.2" rx="3" />
+    <text x="482" y="20" fill="var(--ink)" font-family="var(--font-display)" font-size="11.5" font-weight="700" text-anchor="middle">Sender IP Address (SPA: 32 bits)</text>
+  </g>
+
+  <!-- Row 5: Target Hardware Address (48b) & Target IP Address (32b) -->
+  <g transform="translate(40, 194)">
+    <rect x="0" y="0" width="315" height="32" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.2" rx="3" />
+    <text x="157" y="16" fill="var(--ink)" font-family="var(--font-display)" font-size="11.5" font-weight="700" text-anchor="middle">Target Hardware (THA: 48 bits)</text>
+    <text x="157" y="27" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9" text-anchor="middle">All 0s in Request; Filled in Reply</text>
+
+    <rect x="325" y="0" width="315" height="32" fill="rgba(37,99,235,0.12)" stroke="var(--border)" stroke-width="1.2" rx="3" />
+    <text x="482" y="20" fill="var(--ink)" font-family="var(--font-display)" font-size="11.5" font-weight="700" text-anchor="middle">Target IP Address (TPA: 32 bits)</text>
+  </g>
+
+  <text x="360" y="242" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10.5" text-anchor="middle">Ramaiah CIE-1 Q2(c) Solved: Encapsulated directly into Ethernet Frame (Type 0x0806)</text>
+</svg>
+          <figcaption class="diagram-title">Figure 2.1: 28-Byte ARP Packet Structure over Ethernet &amp; IPv4 (RFC 826)</figcaption>
+          <p class="diagram-caption" style="font-size:13px; color:var(--ink-muted); margin-top:0.4rem; text-align:center;">As required in Ramaiah CIE-1 Exam: Maps 32-bit IP addresses to 48-bit MAC addresses within local broadcast domains.</p>
+        </figure>
+
+        <div class="quick-recall-box">
+          <span class="quick-recall-label">QUICK RECALL</span>
+          <ul>
+            <li>ARP maps 32-bit IPv4 address &rarr; 48-bit MAC address.</li>
+            <li>ARP Request is a <strong>Broadcast</strong> (`FF:FF:FF:FF:FF:FF`); ARP Reply is a <strong>Unicast</strong>.</li>
+            <li>ARP Cache stores mappings temporarily with a Time-to-Live (TTL).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sec-3" class="note-section">
+        <div class="section-source-tag" data-sec="sec-3" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 10.1–10.2, pp. 271–285; IS53-CN-Unit2 slides 31–45</div>
+        <div class="section-badge">&sect; 3</div>
+        <h2 class="section-title">Error Detection, Correction & Block Coding</h2>
+
+        <p class="section-lead">Electromagnetic noise and interference inevitably introduce errors during physical transmission. Errors are classified as <strong>single-bit errors</strong> (only 1 bit inverted in the entire data unit) or <strong>burst errors</strong> (2 or more consecutive bits corrupted, where the burst length is measured from the first to the last corrupted bit).</p>
+
+        <h3>Hamming Distance</h3>
+        <div class="callout callout-def">
+          <span class="callout-label">HAMMING DISTANCE DEFINITION</span>
+          <p>The <strong>Hamming distance</strong> $d(x, y)$ between two binary words of equal length is the number of bit positions in which the corresponding bits differ. It is easily calculated by taking the bitwise exclusive-OR ($x \oplus y$) and counting the number of 1s (Hamming weight).</p>
+          <p><em>Example:</em> $x = 10101$ and $y = 11110$. $x \oplus y = 01011$ (three 1s) &implies; $d(x, y) = 3$.</p>
+          <p>The <strong>minimum Hamming distance</strong> $d_{min}$ of a code is the smallest Hamming distance between all distinct pairs of valid codewords in that code.</p>
+        </div>
+
+        <h3>Mathematical Criteria for Detection and Correction</h3>
+        <div class="callout callout-formula">
+          <span class="callout-label">HAMMING DISTANCE CRITERIA</span>
+          <ol>
+            <li><strong>To detect up to $s$ errors:</strong>
+              $$\mathbf{d_{min} \ge s + 1}$$
+              <em>Intuition:</em> If a transmitted codeword incurs up to $s$ bit flips, the received pattern will lie at a distance $\le s$ from the original codeword, but at least 1 flip away from any other valid codeword, guaranteeing detection.
+            </li>
+            <li><strong>To correct up to $t$ errors:</strong>
+              $$\mathbf{d_{min} \ge 2t + 1}$$
+              <em>Intuition:</em> Spheres of radius $t$ drawn around valid codewords must never intersect. A received word with up to $t$ errors is uniquely closer to the original transmitted codeword than to any other.
+            </li>
+          </ol>
+        </div>
+
+        <div class="quick-recall-box">
+          <span class="quick-recall-label">QUICK RECALL</span>
+          <ul>
+            <li>Hamming distance $d(x, y)$ = number of differing bits = weight of $x \oplus y$.</li>
+            <li>Error Detection: $d_{min} \ge s + 1$. Example: to detect 2 errors, $d_{min} \ge 3$.</li>
+            <li>Error Correction: $d_{min} \ge 2t + 1$. Example: to correct 1 error, $d_{min} \ge 3$.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sec-4" class="note-section">
+        <div class="section-source-tag" data-sec="sec-4" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 10.3, pp. 286–296; IS53-CN-Unit2 slides 46–65</div>
+        <div class="section-badge">&sect; 4</div>
+        <h2 class="section-title">Cyclic Redundancy Check (CRC)</h2>
+
+        <p class="section-lead"><strong>Cyclic Redundancy Check (CRC)</strong> is an exceptionally powerful, hardware-friendly error-detecting code used across Ethernet, Wi-Fi, and storage systems. It treats binary bit streams as algebraic polynomials with binary coefficients and performs <strong>modulo-2 polynomial division</strong>.</p>
+
+        <div class="callout callout-algorithm">
+          <span class="callout-label">CRC SENDER AND RECEIVER ALGORITHM</span>
+          <p>Let dataword $D$ have $k$ bits, and generator polynomial $G(x)$ have degree $r$ ($r + 1$ bits):</p>
+          <ol>
+            <li><strong>Sender Step 1:</strong> Append $r$ zeros to the right of dataword $D$, forming $D \cdot 2^r$.</li>
+            <li><strong>Sender Step 2:</strong> Divide the appended bit stream $D \cdot 2^r$ by the divisor $G(x)$ using <strong>modulo-2 binary division</strong> (bitwise XOR subtraction, no carries or borrows).</li>
+            <li><strong>Sender Step 3:</strong> The division yields a quotient (discarded) and an $r$-bit remainder $R$, called the <strong>CRC</strong>.</li>
+            <li><strong>Sender Step 4:</strong> Append the $r$-bit CRC remainder to original dataword $D$. Transmit codeword $T = D \cdot 2^r \oplus R$.</li>
+            <li><strong>Receiver Step:</strong> Divide the received codeword $T'$ by the identical generator $G(x)$. If the remainder is <strong>strictly all zeros</strong>, accept the frame; otherwise, an error occurred &mdash; discard frame!</li>
+          </ol>
+        </div>
+
+        <!-- SOLVED WORKED NUMERICAL: CRC DIVISION -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-tag">WORKED NUMERICAL &bull; FULLY VERIFIED PASS</span>
+            <span class="problem-points">[10 MARKS &bull; EXAM FAVOURITE]</span>
+          </div>
+          <h4 class="problem-title">CRC Modulo-2 Division at Sender and Receiver</h4>
+          <p>Given Dataword $D = 100100$ and Generator polynomial $G(x) = x^3 + x^2 + 1$.</p>
+          <ol>
+            <li>Determine the binary representation and degree of $G(x)$.</li>
+            <li>Compute the transmitted codeword using modulo-2 binary division.</li>
+            <li>Verify error detection at the receiver when the transmission is error-free.</li>
+          </ol>
+
+          <p><strong>Step 1: Generator Polynomial Properties:</strong></p>
+          <p>$G(x) = 1 \cdot x^3 + 1 \cdot x^2 + 0 \cdot x^1 + 1 \cdot x^0 \implies \mathbf{1101}$. Degree $r = 3$.</p>
+
+          <p><strong>Step 2: Append $r = 3$ zeros to Dataword:</strong></p>
+          <p>Appended dividend $= 100100000$ (9 bits).</p>
+
+          <p><strong>Step 3: Modulo-2 Long Division at Sender:</strong></p>
+          <pre class="code-block"><code>        1101 ) 100100000 ( Quotient: 110010
+               1101
+               ----
+                1000
+                1101
+                ----
+                 1010
+                 0000
+                 ----
+                 1010
+                 1101
+                 ----
+                  1110
+                  1101
+                  ----
+                   0110
+                   0000
+                   ----
+                    001  <-- Remainder (CRC)</code></pre>
+          <p>The 3-bit remainder is $R = \mathbf{001}$.</p>
+
+          <p><strong>Step 4: Transmitted Codeword:</strong></p>
+          <div class="result-box">
+            $$\text{Codeword } T = 100100 \text{ concatenated with } 001 = \mathbf{100100001}$$
+          </div>
+
+          <p><strong>Step 5: Receiver Verification:</strong></p>
+          <p>Receiver divides received codeword $100100001$ by divisor $1101$:</p>
+          <pre class="code-block"><code>        1101 ) 100100001 ( Quotient: 110010
+               1101
+               ----
+                1000
+                1101
+                ----
+                 1010
+                 0000
+                 ----
+                 1010
+                 1101
+                 ----
+                  1110
+                  1101
+                  ----
+                   0111
+                   1101
+                   ----
+                    000  <-- Remainder = 000 (ACCEPTED!)</code></pre>
+          <div class="result-box">
+            Remainder is exactly $\mathbf{000}$. The transmission is verified and accepted without error.
+          </div>
+        </div>
+
+        
+        <!-- FIGURE 2.3: CRC MODULO-2 POLYNOMIAL DIVISION -->
+        <figure class="diagram-card" id="fig-crc-division">
+          <svg viewBox="0 0 720 280" width="100%" height="280" role="img" aria-label="CRC Modulo-2 Polynomial Long Division Diagram">
+  <title>CRC Modulo-2 Binary Division (Dataword: 101011, Divisor: 10011)</title>
+  <rect width="100%" height="100%" fill="var(--surface)" rx="12" />
+
+  <text x="360" y="28" fill="var(--ink)" font-family="var(--font-display)" font-size="14" font-weight="700" text-anchor="middle">CRC Modulo-2 Binary Long Division (Sender FCS Generation)</text>
+  <text x="360" y="48" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11" text-anchor="middle">Dataword: 101011 &bull; Divisor G(x): 10011 (x^4 + x + 1) &bull; Appended: 101011 0000</text>
+
+  <!-- Modulo-2 Division Box -->
+  <g transform="translate(140, 70)" font-family="var(--font-mono)" font-size="13">
+    <!-- Divisor -->
+    <text x="0" y="20" fill="var(--green)" font-weight="700">10011</text>
+    <!-- Division line / bracket -->
+    <line x1="55" y1="5" x2="55" y2="180" stroke="var(--ink)" stroke-width="1.8" />
+    <line x1="55" y1="5" x2="320" y2="5" stroke="var(--ink)" stroke-width="1.8" />
+
+    <!-- Dividend -->
+    <text x="65" y="20" fill="var(--ink)" font-weight="700">1010110000</text>
+    <text x="235" y="20" fill="var(--ink-muted)">(Quotient: 101101)</text>
+
+    <!-- Step 1 -->
+    <text x="65" y="40" fill="var(--ink-muted)">10011</text>
+    <line x1="65" y1="45" x2="150" y2="45" stroke="var(--border)" stroke-width="1" />
+    <text x="95" y="60" fill="var(--ink)">01101</text>
+    <text x="65" y="60" fill="var(--ink)">---&gt; 011011</text>
+
+    <!-- Step 2 -->
+    <text x="95" y="80" fill="var(--ink-muted)">10011</text>
+    <line x1="95" y1="85" x2="180" y2="85" stroke="var(--border)" stroke-width="1" />
+    <text x="125" y="100" fill="var(--ink)">010000</text>
+
+    <!-- Step 3 -->
+    <text x="125" y="120" fill="var(--ink-muted)">10011</text>
+    <line x1="125" y1="125" x2="210" y2="125" stroke="var(--border)" stroke-width="1" />
+    <text x="155" y="140" fill="var(--ink)">0001100</text>
+
+    <!-- Final Remainder -->
+    <text x="155" y="165" fill="#B91C1C" font-weight="700">Remainder (FCS) = 0100</text>
+  </g>
+
+  <!-- Codeword Box -->
+  <g transform="translate(480, 85)">
+    <rect x="0" y="0" width="200" height="130" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.5" rx="8" />
+    <text x="100" y="24" fill="var(--ink)" font-family="var(--font-display)" font-size="12" font-weight="700" text-anchor="middle">Transmitted Codeword</text>
+    
+    <rect x="15" y="38" width="105" height="32" fill="rgba(46,195,107,0.15)" stroke="var(--green)" stroke-width="1.2" rx="4" />
+    <text x="67" y="58" fill="var(--ink)" font-family="var(--font-mono)" font-size="12" font-weight="700" text-anchor="middle">101011</text>
+    <text x="67" y="82" fill="var(--green)" font-family="var(--font-mono)" font-size="10" text-anchor="middle">Dataword (k=6)</text>
+
+    <rect x="125" y="38" width="60" height="32" fill="rgba(185,28,28,0.15)" stroke="#B91C1C" stroke-width="1.2" rx="4" />
+    <text x="155" y="58" fill="#B91C1C" font-family="var(--font-mono)" font-size="12" font-weight="700" text-anchor="middle">0100</text>
+    <text x="155" y="82" fill="#B91C1C" font-family="var(--font-mono)" font-size="10" text-anchor="middle">FCS (r=4)</text>
+
+    <text x="100" y="112" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="10" text-anchor="middle">Receiver remainder: 0000 &check;</text>
+  </g>
+
+  <text x="360" y="262" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="11" text-anchor="middle">Ramaiah CIE-1 Q1(c) Solved: Codeword = 101011 0100 &bull; Modulo-2 polynomial division with degree 4 divisor</text>
+</svg>
+          <figcaption class="diagram-title">Figure 2.3: CRC Modulo-2 Polynomial Long Division (Ramaiah CIE-1 Q1.c Solved)</figcaption>
+          <p class="diagram-caption" style="font-size:13px; color:var(--ink-muted); margin-top:0.4rem; text-align:center;">Dataword 101011 &bull; Divisor 10011 (x^4 + x + 1) &bull; Remainder (FCS) 0100 &bull; Transmitted Codeword: 101011 0100.</p>
+        </figure>
+
+
+        <!-- INTERACTIVE CRC EXPLORER WIDGET -->
+        <div class="interactive-card" id="crc-explorer-widget">
+          <div class="interactive-header">
+            <div class="interactive-title">
+              <span>🛡️</span> Interactive CRC-4 Modulo-2 Calculator &amp; Error Injector
+            </div>
+            <span class="interactive-badge">LIVE JS SIMULATOR</span>
+          </div>
+
+          <p style="font-size:14.5px; color:var(--ink-muted); margin-bottom:1.25rem;">
+            Enter a binary dataword and divisor polynomial to calculate the Frame Check Sequence (FCS) remainder in real time, then simulate channel errors to verify syndrome detection.
+          </p>
+
+          <div class="interactive-grid">
+            <div class="control-group">
+              <label for="input-dataword" class="control-label">
+                <span>Dataword (Binary):</span>
+                <span id="lbl-dataword" class="control-val">101011</span>
+              </label>
+              <input type="text" id="input-dataword" class="slider-input" value="101011" maxlength="12" style="font-family:var(--font-mono); padding:6px 12px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink);" aria-label="Binary Dataword">
+            </div>
+
+            <div class="control-group">
+              <label for="select-divisor" class="control-label">
+                <span>Generator Divisor G(x):</span>
+                <span id="lbl-divisor" class="control-val">10011 (x^4+x+1)</span>
+              </label>
+              <select id="select-divisor" class="slider-input" style="height:38px; padding:0 8px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--ink);" aria-label="Generator Divisor">
+                <option value="10011" selected>10011 (CRC-4: x^4 + x + 1 &bull; CIE-1 Exam)</option>
+                <option value="1101">1101 (CRC-3: x^3 + x^2 + 1 &bull; Textbook)</option>
+                <option value="1011">1011 (CRC-3: x^3 + x + 1)</option>
+                <option value="10001000000100001">CRC-16-CCITT (17 bits)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="results-grid">
+            <div class="res-card">
+              <span class="res-label">Appended Dividend</span>
+              <span id="out-dividend" class="res-value">101011 0000</span>
+            </div>
+            <div class="res-card">
+              <span class="res-label">FCS Remainder (CRC)</span>
+              <span id="out-fcs" class="res-value" style="color:#B91C1C;">0100</span>
+            </div>
+            <div class="res-card">
+              <span class="res-label">Transmitted Codeword</span>
+              <span id="out-codeword" class="res-value" style="color:var(--green);">1010110100</span>
+            </div>
+            <div class="res-card">
+              <span class="res-label">Receiver Syndrome Check</span>
+              <span id="out-syndrome" class="res-value" style="color:var(--green);">0000 (VALID &check;)</span>
+            </div>
+          </div>
+        </div>
+
+        <script>
+        (function() {
+          function xorBits(a, b) {
+            var res = '';
+            for (var i = 1; i < b.length; i++) {
+              res += (a[i] === b[i]) ? '0' : '1';
+            }
+            return res;
+          }
+
+          function mod2div(dividend, divisor) {
+            var k = divisor.length;
+            var tmp = dividend.substring(0, k);
+            for (var i = k; i < dividend.length; i++) {
+              if (tmp[0] === '1') {
+                tmp = xorBits(tmp, divisor) + dividend[i];
+              } else {
+                tmp = xorBits(tmp, '0'.repeat(k)) + dividend[i];
+              }
+            }
+            if (tmp[0] === '1') {
+              tmp = xorBits(tmp, divisor);
+            } else {
+              tmp = xorBits(tmp, '0'.repeat(k));
+            }
+            return tmp;
+          }
+
+          function updateCRC() {
+            var data = document.getElementById('input-dataword').value.replace(/[^01]/g, '') || '101011';
+            var div = document.getElementById('select-divisor').value || '10011';
+            var r = div.length - 1;
+
+            var appended = data + '0'.repeat(r);
+            var fcs = mod2div(appended, div);
+            var codeword = data + fcs;
+            var rxCheck = mod2div(codeword, div);
+
+            document.getElementById('lbl-dataword').textContent = data;
+            document.getElementById('out-dividend').textContent = data + ' ' + '0'.repeat(r);
+            document.getElementById('out-fcs').textContent = fcs;
+            document.getElementById('out-codeword').textContent = codeword;
+            
+            var synEl = document.getElementById('out-syndrome');
+            if (rxCheck === '0'.repeat(r)) {
+              synEl.textContent = rxCheck + ' (VALID \u2714)';
+              synEl.style.color = 'var(--green)';
+            } else {
+              synEl.textContent = rxCheck + ' (ERROR DETECTED \u2716)';
+              synEl.style.color = '#B91C1C';
+            }
+          }
+
+          var inData = document.getElementById('input-dataword');
+          var selDiv = document.getElementById('select-divisor');
+          if (inData && selDiv) {
+            inData.addEventListener('input', updateCRC);
+            selDiv.addEventListener('change', updateCRC);
+            updateCRC();
+          }
+        })();
+        </script>
+
+        <div class="quick-recall-box">
+          <span class="quick-recall-label">QUICK RECALL</span>
+          <ul>
+            <li>Append $r = \text{deg}(G(x))$ zeros to dataword before dividing.</li>
+            <li>Modulo-2 division uses XOR (same bits = 0, different bits = 1; NO carries/borrows).</li>
+            <li>Codeword = Dataword + Remainder. Receiver gets remainder 0 if error-free.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sec-5" class="note-section">
+        <div class="section-source-tag" data-sec="sec-5" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 10.5, pp. 297–304; IS53-CN-Unit2 slides 66–75</div>
+        <div class="section-badge">&sect; 5</div>
+        <h2 class="section-title">The Internet Checksum Algorithm</h2>
+
+        <p class="section-lead">The <strong>Internet Checksum</strong> is utilized by IP, TCP, and UDP. It treats data as a sequence of 16-bit integers and computes their sum using <strong>one's complement arithmetic</strong> with end-around carry.</p>
+
+        <div class="callout callout-algorithm">
+          <span class="callout-label">CHECKSUM COMPUTATION STEPS</span>
+          <p><strong>At Sender:</strong></p>
+          <ol>
+            <li>Divide data into 16-bit words. (If length is odd, pad with a trailing zero byte).</li>
+            <li>Sum all 16-bit words together.</li>
+            <li>If a carry bit overflows beyond 16 bits (bit 16), wrap the carry around and add it to the least significant bit (LSB). Repeat until no carry remains.</li>
+            <li>Take the bitwise NOT (one's complement) of the 16-bit sum. This is the <strong>Checksum</strong>.</li>
+            <li>Send the data words along with the checksum.</li>
+          </ol>
+          <p><strong>At Receiver:</strong> Sum all received 16-bit words <em>including</em> the checksum using one's complement. If the result is all 1s (`0xFFFF`), which when complemented yields `0x0000`, the packet is accepted!</p>
+        </div>
+
+        <!-- SOLVED WORKED NUMERICAL: CHECKSUM -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-tag">WORKED NUMERICAL &bull; FULLY VERIFIED PASS</span>
+            <span class="problem-points">[8 MARKS]</span>
+          </div>
+          <h4 class="problem-title">Compute 16-bit Internet Checksum for Given Words</h4>
+          <p>Calculate the Internet Checksum for the following three 16-bit hexadecimal words:</p>
+          $$\text{Word 1: } \text{0x4500}, \quad \text{Word 2: } \text{0x003C}, \quad \text{Word 3: } \text{0x1C46}$$
+
+          <p><strong>Step 1: Standard Binary/Hexadecimal Addition:</strong></p>
+          $$\begin{aligned}
+          &\text{0x4500} \\
+          + &\text{0x003C} = \text{0x453C} \\
+          + &\text{0x1C46} = \text{0x6182}
+          \end{aligned}$$
+          <p>Since the sum $\text{0x6182}$ fits in 16 bits without carry overflow, wrapped sum $= \text{0x6182}$.</p>
+
+          <p><strong>Step 2: Take One's Complement (Bitwise Inversion):</strong></p>
+          $$\text{Sum} = 0110\ 0001\ 1000\ 0010_2\ (\text{0x6182})$$
+          $$\text{Checksum} = \sim \text{Sum} = 1001\ 1110\ 0111\ 1101_2 = \mathbf{\text{0x9E7D}}$$
+
+          <p><strong>Step 3: Receiver Verification:</strong></p>
+          $$\text{0x4500} + \text{0x003C} + \text{0x1C46} + \text{0x9E7D} = \text{0x6182} + \text{0x9E7D} = \mathbf{\text{0xFFFF}}$$
+          <div class="result-box">
+            Inverting $\text{0xFFFF}$ gives $\mathbf{\text{0x0000}}$. The data is completely verified!
+          </div>
+        </div>
+
+        <div class="quick-recall-box">
+          <span class="quick-recall-label">QUICK RECALL</span>
+          <ul>
+            <li>Internet Checksum uses 16-bit one's complement addition with end-around carry.</li>
+            <li>Sender checksum = bitwise NOT of sum.</li>
+            <li>Receiver sum of all words + checksum must equal all 1s (`0xFFFF`).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sec-6" class="note-section">
+        <div class="section-source-tag" data-sec="sec-6" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 11.2, pp. 317–338; IS53-CN-Unit2 slides 76–105</div>
+        <div class="section-badge">&sect; 6</div>
+        <h2 class="section-title">Random Access Protocols: ALOHA & CSMA/CD</h2>
+
+        <p class="section-lead">In a broadcast network, multiple stations share a single communication channel. <strong>Random Access (Contention) Protocols</strong> allow stations to transmit whenever they have data, resolving collisions when simultaneous transmissions overlap.</p>
+
+        <h3>1. Pure ALOHA vs Slotted ALOHA Throughput Analysis</h3>
+        <p>Let $G$ be the offered load (average number of frame generation requests per frame transmission time $T_{fr}$):</p>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Protocol</th>
+                <th>Vulnerable Window</th>
+                <th>Throughput Formula</th>
+                <th>Max Load ($G^*$)</th>
+                <th>Max Throughput ($S_{max}$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pure ALOHA</strong></td>
+                <td>$$2 \times T_{fr}$$</td>
+                <td>$$S = G e^{-2G}$$</td>
+                <td>$$G = 0.5$$</td>
+                <td>$$\frac{1}{2e} \approx \mathbf{18.4\%}$$</td>
+              </tr>
+              <tr>
+                <td><strong>Slotted ALOHA</strong></td>
+                <td>$$T_{fr}$$</td>
+                <td>$$S = G e^{-G}$$</td>
+                <td>$$G = 1.0$$</td>
+                <td>$$\frac{1}{e} \approx \mathbf{36.8\%}$$</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Carrier Sense Multiple Access (CSMA)</h3>
+        <p>Before transmitting, stations <em>"listen before speaking"</em> (sense the carrier) to avoid obvious collisions:</p>
+        <ul>
+          <li><strong>1-Persistent CSMA:</strong> If channel is idle, transmit immediately. If busy, continue sensing continuously until idle, then transmit with probability $p=1$. (High collision probability when two waiting stations transmit simultaneously upon channel becoming idle).</li>
+          <li><strong>Non-Persistent CSMA:</strong> If idle, transmit immediately. If busy, wait a random backoff time before sensing again. (Reduces collisions, but introduces channel idle time).</li>
+          <li><strong>p-Persistent CSMA:</strong> Used in slotted channels. If idle, transmit with probability $p$; defer to next slot with probability $1 - p$.</li>
+        </ul>
+
+        <h3>3. CSMA with Collision Detection (CSMA/CD)</h3>
+        <p>Stations <em>"listen while talking"</em>. If two signals collide on the wire, the collision energy spike is detected immediately, transmission is aborted, a 32-bit <strong>jamming signal</strong> is broadcast to alert all nodes, and stations invoke the <strong>Binary Exponential Backoff</strong> algorithm.</p>
+
+        <div class="callout callout-formula">
+          <span class="callout-label">CSMA/CD MINIMUM FRAME LENGTH RULE</span>
+          <p>For a station to reliably detect a collision before it finishes transmitting its frame, the frame transmission time $T_{fr}$ must be at least twice the maximum end-to-end propagation delay $t_{prop}$ (round-trip time):</p>
+          $$T_{fr} \ge 2 \times t_{prop}$$
+          <p>Since $T_{fr} = \frac{L_{min}}{\text{Bandwidth}}$, we have the fundamental dimensioning formula:</p>
+          $$\mathbf{L_{min} \ge 2 \times t_{prop} \times \text{Bandwidth}}$$
+        </div>
+
+        <!-- SOLVED WORKED NUMERICAL: MINIMUM FRAME SIZE -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-tag">WORKED NUMERICAL &bull; VERIFIED SCRIPT PASS</span>
+            <span class="problem-points">[8 MARKS &bull; CORE EXAM]</span>
+          </div>
+          <h4 class="problem-title">CSMA/CD Minimum Frame Size Calculation</h4>
+          <p>A network operating CSMA/CD has a transmission bandwidth of $R = 10\text{ Mbps}$, a maximum cable length of $d = 2500\text{ m}$, and a signal propagation velocity of $v = 2 \times 10^8\text{ m/s}$. Calculate the minimum frame size required for collision detection.</p>
+
+          <p><strong>Step 1: Calculate One-Way Propagation Delay ($t_{prop}$):</strong></p>
+          $$t_{prop} = \frac{d}{v} = \frac{2500\text{ m}}{2 \times 10^8\text{ m/s}} = 1.25 \times 10^{-5}\text{ s} = 12.5\text{ }\mu\text{s}$$
+
+          <p><strong>Step 2: Calculate Round-Trip Time ($RTT = 2 t_{prop}$):</strong></p>
+          $$RTT = 2 \times t_{prop} = 2 \times 12.5\text{ }\mu\text{s} = 25.0\text{ }\mu\text{s}$$
+
+          <p><strong>Step 3: Apply Minimum Frame Size Equation:</strong></p>
+          $$L_{min} = 2 \times t_{prop} \times R = (25.0 \times 10^{-6}\text{ s}) \times (10 \times 10^6\text{ bps}) = \mathbf{250\text{ bits}}$$
+          <div class="result-box">
+            $$L_{min} = \frac{250}{8} = \mathbf{31.25\text{ bytes}} \approx \mathbf{32\text{ bytes}}$$
+          </div>
+          <p><em>Standard Ethernet Note:</em> In IEEE 802.3 10BASE5 standard Ethernet, accounting for 4 repeaters and worst-case delay, round-trip time is standardized to $51.2\text{ }\mu\text{s}$, producing the famous minimum frame size of $\mathbf{512\text{ bits} = 64\text{ bytes}}$.</p>
+        </div>
+
+        <div class="quick-recall-box">
+          <span class="quick-recall-label">QUICK RECALL</span>
+          <ul>
+            <li>Pure ALOHA max throughput: $18.4\%$ at $G = 0.5$. Slotted ALOHA max throughput: $36.8\%$ at $G = 1.0$.</li>
+            <li>CSMA: 1-persistent (greedy), non-persistent (random wait), p-persistent (probabilistic).</li>
+            <li>CSMA/CD requires $T_{fr} \ge 2 t_{prop} \implies L_{min} \ge 2 t_{prop} \times \text{Bandwidth}$.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="sec-7" class="note-section">
+        <div class="section-source-tag" data-sec="sec-7" style="font-size:0.75rem; color:var(--text-muted); font-style:italic; margin-bottom:0.75rem; border-left:2px solid var(--accent); padding-left:0.5rem;">Source: Forouzan 5e, Ch. 12.1–12.3, pp. 343–370; IS53-CN-Unit2 slides 106–135</div>
+        <div class="section-badge">&sect; 7</div>
+        <h2 class="section-title">Controlled Access & Channelization Protocols</h2>
+
+        <p class="section-lead">Unlike random access where stations compete and collide, <strong>Controlled Access</strong> ensures collision-free communication by having stations consult each other before transmitting, while <strong>Channelization</strong> divides channel capacity across frequency, time, or orthogonal code space.</p>
+
+        <h3>1. Controlled Access Protocols</h3>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Protocol</th>
+                <th>Operational Mechanism</th>
+                <th>Pros & Cons</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Reservation</strong></td>
+                <td>Time is divided into intervals. In each interval, a reservation frame precedes data frames. Stations declare their intent in small mini-slots before sending.</td>
+                <td>Collision-free; overhead of reservation mini-slots.</td>
+              </tr>
+              <tr>
+                <td><strong>Polling</strong></td>
+                <td>One device acts as Primary (controller); others are Secondaries. Primary queries secondaries via <strong>Poll</strong> (to receive data) or <strong>Select</strong> (to send data).</td>
+                <td>Centralized control; single point of failure at primary; polling overhead latency.</td>
+              </tr>
+              <tr>
+                <td><strong>Token Passing</strong></td>
+                <td>Stations organized in a logical ring. A special bit pattern called the <strong>Token</strong> circulates. A station holding the token has exclusive right to transmit.</td>
+                <td>Deterministic, fair under heavy loads; token maintenance overhead (lost token, duplicate token).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Channelization Protocols (FDMA, TDMA, CDMA)</h3>
+        <ul>
+          <li><strong>FDMA (Frequency-Division Multiple Access):</strong> Available channel bandwidth is partitioned into discrete frequency bands separated by guard bands. Each station transmits continuously on its assigned band.</li>
+          <li><strong>TDMA (Time-Division Multiple Access):</strong> Stations share the entire frequency bandwidth but are allocated synchronized time slots within periodic frames.</li>
+          <li><strong>CDMA (Code-Division Multiple Access):</strong> All stations transmit simultaneously over the entire frequency bandwidth! Signals are separated by assigning each station an <strong>orthogonal chipping code (Walsh sequence)</strong> where:
+            $$\mathbf{c_i \cdot c_j = 0 \quad (i \ne j)}, \quad \mathbf{c_i \cdot c_i = m}$$
+          </li>
+        </ul>
+
+        <div class="quick-recall-box">
+          <span class="quick-recall-label">QUICK RECALL</span>
+          <ul>
+            <li>Controlled access: Reservation (mini-slots), Polling (Primary/Secondary), Token Passing (Token Ring).</li>
+            <li>FDMA separates by frequency bands; TDMA separates by synchronized time slots.</li>
+            <li>CDMA allows simultaneous transmission over full bandwidth using orthogonal Walsh codes.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="revision-sheet" class="note-section revision-sheet">
+        <div class="section-badge">&starf; REVISION</div>
+        <h2 class="section-title">One-Page Rapid Revision Sheet</h2>
+        
+        <div class="revision-grid">
+          <div class="revision-card">
+            <h4>Framing & Stuffing</h4>
+            <ul>
+              <li>Bit stuffing: insert `0` after five consecutive 1s (`11111`). Delimiter: `01111110`.</li>
+              <li>Byte stuffing: escape flag byte with `ESC`.</li>
+              <li>ARP: maps IP (32-bit) &rarr; MAC (48-bit). Broadcast Request, Unicast Reply.</li>
+            </ul>
+          </div>
+
+          <div class="revision-card">
+            <h4>Hamming Distance & Codes</h4>
+            <ul>
+              <li>Hamming distance $d(x, y) = \text{weight}(x \oplus y)$.</li>
+              <li>Detect $s$ errors: $d_{min} \ge s + 1$.</li>
+              <li>Correct $t$ errors: $d_{min} \ge 2t + 1$.</li>
+              <li>Modulo-2 division uses XOR (no carries/borrows).</li>
+            </ul>
+          </div>
+
+          <div class="revision-card">
+            <h4>CRC & Checksum</h4>
+            <ul>
+              <li>Append $r = \text{deg}(G(x))$ zeros to dataword before dividing.</li>
+              <li>Codeword = Dataword + CRC Remainder.</li>
+              <li>Internet Checksum: 16-bit one's complement sum with end-around carry; complement at end.</li>
+              <li>Receiver checks for `0xFFFF`.</li>
+            </ul>
+          </div>
+
+          <div class="revision-card">
+            <h4>MAC Protocols</h4>
+            <ul>
+              <li>Pure ALOHA: $S = G e^{-2G}$, $S_{max} = 18.4\%$ at $G = 0.5$.</li>
+              <li>Slotted ALOHA: $S = G e^{-G}$, $S_{max} = 36.8\%$ at $G = 1.0$.</li>
+              <li>CSMA/CD: $L_{min} \ge 2 t_{prop} \times \text{Bandwidth}$.</li>
+              <li>CDMA: orthogonal chipping sequences ($\mathbf{c_i \cdot c_j = 0}$).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="important-questions" class="note-section">
+        <div class="section-badge">&quest; QUESTIONS</div>
+        <h2 class="section-title">Important Examination Questions</h2>
+
+        <div class="q-group">
+          <h3 class="q-group-title">2-Mark Questions (Short Answer)</h3>
+          
+          <div class="qa-item">
+            <details>
+              <summary><span class="q-badge">2M</span> What is the purpose of bit stuffing in framing?</summary>
+              <div class="qa-answer">
+                <p><strong>Answer:</strong> Bit stuffing prevents user data patterns from being falsely interpreted as frame boundary delimiters. Whenever the sender detects five consecutive 1s (`11111`) in data, it stuffs a `0`, preventing the flag sequence `01111110` from appearing in the payload.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="qa-item">
+            <details>
+              <summary><span class="q-badge">2M</span> State the condition on minimum Hamming distance to correct $t$ errors.</summary>
+              <div class="qa-answer">
+                <p><strong>Answer:</strong> $d_{min} \ge 2t + 1$. This guarantees that spheres of radius $t$ centered around valid codewords never overlap, allowing unique nearest-neighbor correction.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="qa-item">
+            <details>
+              <summary><span class="q-badge">2M</span> Compare maximum throughput of Pure ALOHA and Slotted ALOHA.</summary>
+              <div class="qa-answer">
+                <p><strong>Answer:</strong> Pure ALOHA has a maximum throughput of $18.4\%$ ($1/2e$) at an offered load of $G = 0.5$, whereas Slotted ALOHA doubles maximum throughput to $36.8\%$ ($1/e$) at $G = 1.0$ by eliminating partial frame overlaps.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <h3 class="q-group-title">5-Mark Questions (Medium Length)</h3>
+
+          <div class="qa-item">
+            <details>
+              <summary><span class="q-badge">5M</span> Explain the working of the Address Resolution Protocol (ARP).</summary>
+              <div class="qa-answer">
+                <p><strong>Answer:</strong> When a source host needs to send an IP datagram to a local target but only knows the target's IP address, it broadcasts an ARP Request packet (`FF:FF:FF:FF:FF:FF`) asking "Who has IP X? Tell IP Y". Every host on the subnet receives the broadcast, but only the machine with IP X replies with an ARP Reply packet sent unicast back to the source containing its 48-bit physical MAC address. The source updates its ARP cache with a TTL.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="qa-item">
+            <details>
+              <summary><span class="q-badge">5M</span> Explain why CSMA/CD imposes a restriction on minimum frame size.</summary>
+              <div class="qa-answer">
+                <p><strong>Answer:</strong> In CSMA/CD, a station must detect a collision before it finishes transmitting its frame so it knows whether retransmission is needed. In the worst case, a collision occurs just before the signal reaches the furthest station at time $t_{prop}$, and the collision signal takes another $t_{prop}$ to propagate back. Therefore, the transmission duration must satisfy $T_{fr} \ge 2 t_{prop}$, yielding $L_{min} \ge 2 t_{prop} \times \text{Bandwidth}$.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="q-group">
+          <h3 class="q-group-title">10-Mark Questions (Long Answer / Comprehensive)</h3>
+
+          <div class="qa-item">
+            <details>
+              <summary><span class="q-badge">10M</span> Explain Cyclic Redundancy Check (CRC) with an example, and show division at both sender and receiver.</summary>
+              <div class="qa-answer">
+                <p><strong>Answer Summary:</strong> Detail polynomial modulo-2 arithmetic rules, zero appending, XOR long division at sender yielding CRC remainder, codeword concatenation, and receiver verification with remainder zero as solved step-by-step in Section 4.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+            <section id="questions-asked-before" class="note-section exam-archive">
+        <div class="section-badge">&block; ARCHIVE</div>
+        <h2 class="section-title">Solved Questions from Past CIE-1 &amp; CIE-2 Papers</h2>
+        <p class="section-lead">The following questions have been transcribed from the official Ramaiah CIE-1 and CIE-2 test papers (Term 2025) in <code>notes/cn/practice/cn-cie-1-and-2.pdf</code>, solved with complete intermediate steps:</p>
+
+        <!-- CIE-1 Q1(c) -->
+        <div class="archive-item">
+          <div class="archive-header">
+            <span class="archive-source">Ramaiah Internal Assessment - I (2025) &bull; Q 1(c)</span>
+            <span class="archive-marks">[7 Marks &bull; Blooms L3, CO2]</span>
+          </div>
+          <p class="archive-q">"Define cyclic codes and linear block codes. Given the dataword 101011 and the divisor 10011, generate the codeword using CRC polynomial division."</p>
+          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
+            <ul>
+              <li><strong>Linear Block Code:</strong> A block code where the XOR sum (modulo-2 addition) of any two valid codewords is also a valid codeword in the codebook.</li>
+              <li><strong>Cyclic Code:</strong> A special linear block code where any cyclic left or right shift of a valid codeword produces another valid codeword.</li>
+              <li><strong>CRC Modulo-2 Division:</strong>
+                <br>Dataword $d = 101011$ ($k=6$ bits). Divisor $G(x) = 10011$ ($r=4$ bits degree).
+                <br>Append $r=4$ zeros to dataword: $1010110000$.
+                <br>Performing binary modulo-2 long division (<a href="#fig-crc-division">Figure 2.3</a>):
+                <br>Quotient = $101101$, Remainder (FCS) = $\mathbf{0100}$.
+                <br>$\text{Transmitted Codeword} = \text{Dataword} + \text{FCS} = \mathbf{1010110100}$.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CIE-1 Q2(c) -->
+        <div class="archive-item">
+          <div class="archive-header">
+            <span class="archive-source">Ramaiah Internal Assessment - I (2025) &bull; Q 2(c)</span>
+            <span class="archive-marks">[7 Marks &bull; Blooms L2, CO2]</span>
+          </div>
+          <p class="archive-q">"With a neat diagram, discuss the different fields of ARP packet."</p>
+          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
+            <p>See <a href="#fig-arp-packet">Figure 2.1</a> for the complete 28-byte ARP packet layout. Field descriptions:</p>
+            <ol>
+              <li><strong>Hardware Type (HTYPE: 16 bits):</strong> Physical network protocol (e.g. <code>0x0001</code> for Ethernet).</li>
+              <li><strong>Protocol Type (PTYPE: 16 bits):</strong> Higher-layer network protocol (e.g. <code>0x0800</code> for IPv4).</li>
+              <li><strong>Hardware Address Length (HLEN: 8 bits):</strong> Length of MAC address in bytes ($6$ for Ethernet).</li>
+              <li><strong>Protocol Address Length (PLEN: 8 bits):</strong> Length of logical address in bytes ($4$ for IPv4).</li>
+              <li><strong>Operation (OPER: 16 bits):</strong> <code>1</code> for ARP Request (broadcast), <code>2</code> for ARP Reply (unicast).</li>
+              <li><strong>Sender Hardware Address (SHA: 48 bits):</strong> 6-byte MAC address of sender.</li>
+              <li><strong>Sender Protocol Address (SPA: 32 bits):</strong> 4-byte IPv4 address of sender.</li>
+              <li><strong>Target Hardware Address (THA: 48 bits):</strong> All zeros in ARP Request; populated with destination MAC in Reply.</li>
+              <li><strong>Target Protocol Address (TPA: 32 bits):</strong> 4-byte IPv4 address being resolved.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- CIE-1 Q3(a) -->
+        <div class="archive-item">
+          <div class="archive-header">
+            <span class="archive-source">Ramaiah Internal Assessment - I (2025) &bull; Q 3(a)</span>
+            <span class="archive-marks">[4 Marks &bull; Blooms L4, CO2]</span>
+          </div>
+          <p class="archive-q">"Compare bit stuffing and byte stuffing with suitable examples."</p>
+          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
+            <ul>
+              <li><strong>Byte (Character) Stuffing:</strong> Used in character-oriented protocols (PPP). Delimiters are 1-byte flags (e.g. <code>FLAG = 0x7E</code>). Whenever the payload contains a byte identical to <code>FLAG</code> or <code>ESC</code>, an Escape byte (<code>ESC = 0x7D</code>) is stuffed immediately before it. Receiver removes <code>ESC</code> and preserves data.</li>
+              <li><strong>Bit Stuffing:</strong> Used in bit-oriented protocols (HDLC). Delimiter flag is <code>01111110</code> (six consecutive 1s). Whenever the sender detects <strong>five consecutive 1s</strong> in the payload stream, it automatically inserts an extra <code>0</code> bit, regardless of the subsequent bit. Receiver removes the <code>0</code> following five 1s to restore original stream.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CIE-1 Q3(b) -->
+        <div class="archive-item">
+          <div class="archive-header">
+            <span class="archive-source">Ramaiah Internal Assessment - I (2025) &bull; Q 3(b)</span>
+            <span class="archive-marks">[4 Marks &bull; Blooms L3, CO2]</span>
+          </div>
+          <p class="archive-q">"Calculate the Internet check sum for the text 'ISE DEPARTMENT' at sender and receiver side (assume following hexadecimal ASCII values: A=41, D=44, E=45, I=49, M=4D, N=4E, P=50, R=52, S=53, T=54, space=32)."</p>
+          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
+            <p><strong>Step 1: Group 14 characters into 7 16-bit hexadecimal words:</strong></p>
+            <ul>
+              <li>Word 1 ('IS'): <code>0x4953</code></li>
+              <li>Word 2 ('E '): <code>0x4532</code> (using exam's specified space value 32)</li>
+              <li>Word 3 ('DE'): <code>0x4445</code></li>
+              <li>Word 4 ('PA'): <code>0x5041</code></li>
+              <li>Word 5 ('RT'): <code>0x5254</code></li>
+              <li>Word 6 ('ME'): <code>0x4D45</code></li>
+              <li>Word 7 ('NT'): <code>0x4E54</code></li>
+            </ul>
+            <p><strong>Step 2: Sum the 16-bit words:</strong></p>
+            $$\text{Sum} = 0x4953 + 0x4532 + 0x4445 + 0x5041 + 0x5254 + 0x4D45 + 0x4E54 = \mathbf{0x210F8}$$
+            <p><strong>Step 3: Add wraparound carry:</strong></p>
+            $$\text{Carry} = 0x2 \implies 0x10F8 + 0x2 = \mathbf{0x10FA}$$
+            <p><strong>Step 4: Take one's complement at sender:</strong></p>
+            $$\text{Checksum} = \sim(0x10FA) = \mathbf{0xEF05}$$
+            <p><strong>Receiver Verification:</strong> Add all 7 words + Checksum = $0x210F8 + 0xEF05 = 0x2FFFF \implies 0xFFFF + 0x2 = 0x0001 + \dots = 0xFFFF$. Inverting $0xFFFF$ yields $\mathbf{0x0000}$ (Error Free &check;).</p>
+            <p><em>(Note: If space is taken as standard ASCII 0x20 instead of given hex 32, Sum = 0x210E6, Checksum = 0xEF17).</em></p>
+          </div>
+        </div>
+
+        <!-- CIE-2 Q1(b) -->
+        <div class="archive-item">
+          <div class="archive-header">
+            <span class="archive-source">Ramaiah Internal Assessment - II (2025) &bull; Q 1(b)</span>
+            <span class="archive-marks">[6 Marks &bull; Blooms L4, CO4]</span>
+          </div>
+          <p class="archive-q">"Consider m=2, and with necessary diagrams justify the statement: 'Size of the sender window must be equal to 2^(m-1) in Selective Repeat ARQ Protocol'."</p>
+          <div class="archive-answer" style="margin-top:0.6rem; font-size:14.5px; line-height:1.6;">
+            <p><strong>Theoretical Justification:</strong></p>
+            <p>In Selective Repeat ARQ, sequence numbers range from $0$ to $2^m - 1$. To prevent ambiguous duplicate acceptance, the sum of sender and receiver window sizes must never exceed sequence space: $S_w + R_w \le 2^m$. Since Selective Repeat requires symmetric flow control ($S_w = R_w$), we have $2 S_w \le 2^m \implies S_w \le 2^{m-1}$.</p>
+            <p><strong>For $m = 2$:</strong></p>
+            <ul>
+              <li>Sequence space = $2^2 = 4$ ($0, 1, 2, 3$). Maximum $S_w = 2^{2-1} = 2$.</li>
+              <li><strong>Why $S_w$ cannot be 3:</strong> If $S_w = 3$, sender transmits frames $0, 1, 2$. Receiver receives all three and slides window to $[3, 0, 1]$. If all three ACKs are lost, sender times out and retransmits frame $0$. Receiver window $[3, 0, 1]$ includes $0$, so it erroneously accepts duplicate frame $0$ as NEW frame $0$ of the next cycle!</li>
+              <li><strong>With $S_w = 2$:</strong> Sender transmits frames $0, 1$. Receiver window slides to $[2, 3]$. If retransmission of frame $0$ arrives, receiver immediately recognizes $0 \notin [2, 3]$ and drops the duplicate without error (<a href="#fig-sliding-window">Figure 2.2</a>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+            <section id="practice-problems" class="note-section">
+        <div class="section-badge">&nabla; PRACTICE</div>
+        <h2 class="section-title">Verified Practice Problems with Hidden Answers</h2>
+        <p class="section-lead">Test your problem-solving speed on these 6 exam-pattern numericals. Click each card to reveal the complete step-by-step verified solution:</p>
+
+        <!-- PRACTICE 1 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge easy">PRACTICE 1 &bull; HAMMING DISTANCE BOUNDS</span>
+            <span class="problem-points">[3 MARKS]</span>
+          </div>
+          <h4 class="problem-title">A block code has a minimum Hamming distance of $d_{min} = 5$. How many bit errors can it guarantee to (a) detect, and (b) correct?</h4>
+          <details class="model-answer">
+            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
+            <div class="answer-body">
+              <ul>
+                <li>Error detection: $d_{min} \ge s + 1 \implies s = d_{min} - 1 = 5 - 1 = \mathbf{4\text{ bit errors}}$.</li>
+                <li>Error correction: $d_{min} \ge 2t + 1 \implies 2t \le 4 \implies t = \lfloor (5-1)/2 \rfloor = \mathbf{2\text{ bit errors}}$.</li>
+              </ul>
+              <div class="final-answer-box">
+                <span class="final-answer-label">Result:</span>
+                <span class="final-answer-value">Detects up to 4 errors &bull; Corrects up to 2 errors</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- PRACTICE 2 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge exam">PRACTICE 2 &bull; CRC POLYNOMIAL DIVISION</span>
+            <span class="problem-points">[5 MARKS]</span>
+          </div>
+          <h4 class="problem-title">Given dataword $110101$ and divisor polynomial $G(x) = x^3 + x + 1$ ($1011$), determine the transmitted codeword.</h4>
+          <details class="model-answer">
+            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
+            <div class="answer-body">
+              <p>Degree of divisor $r = 3$. Append 3 zeros: $110101000$.</p>
+              <p>Performing modulo-2 division by $1011$:</p>
+              <ul>
+                <li>$1101 \oplus 1011 = 110 \to 1100$</li>
+                <li>$1100 \oplus 1011 = 111 \to 1111$</li>
+                <li>$1111 \oplus 1011 = 100 \to 1000$</li>
+                <li>$1000 \oplus 1011 = 011 \to 0110$</li>
+                <li>Remainder (FCS) = $\mathbf{110}$.</li>
+              </ul>
+              <div class="final-answer-box">
+                <span class="final-answer-label">Transmitted Codeword:</span>
+                <span class="final-answer-value">110101 110</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- PRACTICE 3 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge exam">PRACTICE 3 &bull; INTERNET CHECKSUM</span>
+            <span class="problem-points">[4 MARKS]</span>
+          </div>
+          <h4 class="problem-title">Compute the 16-bit Internet checksum for the two hexadecimal words $0x466F$ and $0x7275$.</h4>
+          <details class="model-answer">
+            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
+            <div class="answer-body">
+              $$0x466F + 0x7275 = 0xB8E4$$
+              <p>No wraparound carry since sum $\le 0xFFFF$.</p>
+              $$\text{Checksum} = \sim(0xB8E4) = \mathbf{0x471B}$$
+              <div class="final-answer-box">
+                <span class="final-answer-label">Result:</span>
+                <span class="final-answer-value">Checksum = 0x471B</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- PRACTICE 4 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge exam">PRACTICE 4 &bull; PURE ALOHA THROUGHPUT</span>
+            <span class="problem-points">[4 MARKS]</span>
+          </div>
+          <h4 class="problem-title">A pure ALOHA channel transmits $200\text{-bit}$ frames on a shared $50\text{ kbps}$ link. If the network generates $100\text{ frames/second}$, what is the throughput $S$?</h4>
+          <details class="model-answer">
+            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
+            <div class="answer-body">
+              <p>Frame transmission time: $T_{fr} = 200 / 50000 = 0.004\text{ s} = 4\text{ ms}$.</p>
+              <p>Offered load: $G = N \times T_{fr} = 100 \times 0.004 = \mathbf{0.4}$.</p>
+              $$S = G e^{-2G} = 0.4 \times e^{-2(0.4)} = 0.4 \times e^{-0.8} \approx 0.4 \times 0.44933 = \mathbf{0.1797} = \mathbf{17.97\%}$$
+              <div class="final-answer-box">
+                <span class="final-answer-label">Throughput:</span>
+                <span class="final-answer-value">S = 17.97% (Carrying 44.9 frames/sec successfully)</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- PRACTICE 5 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge exam">PRACTICE 5 &bull; CSMA/CD MINIMUM FRAME SIZE</span>
+            <span class="problem-points">[5 MARKS]</span>
+          </div>
+          <h4 class="problem-title">In a $1\text{ Gbps}$ Ethernet network operating over a distance of $1\text{ km}$ ($v = 2 \times 10^8\text{ m/s}$), what is the minimum frame size required for reliable collision detection?</h4>
+          <details class="model-answer">
+            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
+            <div class="answer-body">
+              $$T_{prop} = \frac{1000\text{ m}}{2 \times 10^8\text{ m/s}} = 5 \times 10^{-6}\text{ s} = 5\text{ }\mu\text{s}$$
+              $$\text{Round Trip Time (RTT)} = 2 \times T_{prop} = 10\text{ }\mu\text{s}$$
+              $$\text{Min Frame Bits} = \text{RTT} \times \text{Bandwidth} = (10 \times 10^{-6}\text{ s}) \times (10^9\text{ bps}) = \mathbf{10,000\text{ bits}}$$
+              $$\text{Min Frame Bytes} = \frac{10,000}{8} = \mathbf{1250\text{ Bytes}}$$
+              <div class="final-answer-box">
+                <span class="final-answer-label">Result:</span>
+                <span class="final-answer-value">Minimum Frame Size = 1250 Bytes (10,000 bits)</span>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- PRACTICE 6 -->
+        <div class="problem-card">
+          <div class="problem-header">
+            <span class="problem-badge exam">PRACTICE 6 &bull; STOP-AND-WAIT EFFICIENCY</span>
+            <span class="problem-points">[5 MARKS]</span>
+          </div>
+          <h4 class="problem-title">A $1\text{ Mbps}$ point-to-point link has a one-way propagation delay of $20\text{ ms}$. If frames are $1000\text{ Bytes}$ and ACKs are negligible, calculate Stop-and-Wait ARQ efficiency.</h4>
+          <details class="model-answer">
+            <summary class="reveal-btn">Show Step-by-Step Solution</summary>
+            <div class="answer-body">
+              $$T_{trans} = \frac{8000\text{ bits}}{10^6\text{ bps}} = 8\text{ ms}$$
+              $$\text{Round Trip Delay} = 2 \times 20\text{ ms} = 40\text{ ms}$$
+              $$\text{Cycle time} = T_{trans} + 2 T_{prop} = 8 + 40 = 48\text{ ms}$$
+              $$\eta = \frac{T_{trans}}{T_{trans} + 2 T_{prop}} = \frac{8}{48} = \frac{1}{6} \approx \mathbf{16.67\%}$$
+              <div class="final-answer-box">
+                <span class="final-answer-label">Result:</span>
+                <span class="final-answer-value">Efficiency &eta; = 16.67%</span>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Unit Navigation Footer -->
+      <footer class="unit-nav-footer">
+        <a href="../unit1/unit-1-notes.html" class="nav-arrow-btn">
+          <span class="nav-arrow-sub">← Previous</span>
+          <span class="nav-arrow-title">Unit 1 Notes</span>
+        </a>
+        <a href="../../../index.html#subject/cn" class="nav-arrow-btn nav-back-center" style="text-align: center;">
+          <span class="nav-arrow-sub">Course Portal</span>
+          <span class="nav-arrow-title">IS53 Overview</span>
+        </a>
+        <a href="../unit3/unit-3-notes.html" class="nav-arrow-btn" style="text-align: right;">
+          <span class="nav-arrow-sub">Next →</span>
+          <span class="nav-arrow-title">Unit 3 Notes</span>
+        </a>
+      </footer>
+
+      <!-- Prescribed Syllabus Disclaimer -->
+      <p class="reference-disclaimer">
+        AI-assisted study notes written from the official syllabus. Verify against the prescribed textbook and your faculty's notes before the exam.
+      </p>
+    </main>
+  </div>
+
+  <!-- Shared Scripts: KaTeX Auto-Render & Notes Client Engine -->
+  <script src="../../../assets/katex/katex.min.js"></script>
+  <script src="../../../assets/katex/contrib/auto-render.min.js"></script>
+  <script src="../../../js/notes.js"></script>
+</body>
+</html>

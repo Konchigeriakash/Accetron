@@ -10,7 +10,7 @@ based strictly on Ramaiah Institute of Technology syllabus and R. Panneerselvam 
 import os
 import json
 
-ROOT = r"C:\Dev\SEM5_NOTES-main"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_JSON = os.path.join(ROOT, "data", "pyq", "ee.json")
 
 DATA = {

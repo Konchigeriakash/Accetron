@@ -1,9 +1,9 @@
 # 🎓 SEM 5 · ISE Notes Portal
 
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Deploy-success?style=for-the-badge&logo=github)](https://ananthakshay.github.io/SEM5_NOTES/)
-[![Semester](https://img.shields.io/badge/Semester-V%20(5th%20Sem)-indigo?style=for-the-badge)](https://ananthakshay.github.io/SEM5_NOTES/)
-[![Department](https://img.shields.io/badge/Department-ISE-blue?style=for-the-badge)](https://ananthakshay.github.io/SEM5_NOTES/)
-[![Tech Stack](https://img.shields.io/badge/Tech-HTML5%20%7C%20CSS3%20%7C%20Vanilla%20JS-amber?style=for-the-badge)](https://ananthakshay.github.io/SEM5_NOTES/)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Deploy-success?style=for-the-badge&logo=github)](https://konchigeriakash.github.io/Accetron/)
+[![Semester](https://img.shields.io/badge/Semester-V%20(5th%20Sem)-indigo?style=for-the-badge)](https://konchigeriakash.github.io/Accetron/)
+[![Department](https://img.shields.io/badge/Department-ISE-blue?style=for-the-badge)](https://konchigeriakash.github.io/Accetron/)
+[![Tech Stack](https://img.shields.io/badge/Tech-HTML5%20%7C%20CSS3%20%7C%20Vanilla%20JS-amber?style=for-the-badge)](https://konchigeriakash.github.io/Accetron/)
 [![License](https://img.shields.io/badge/License-MIT%20%2F%20Academic-emerald?style=for-the-badge)](LICENSE)
 
 > **Department of Information Science & Engineering (ISE) · Semester V**  
@@ -23,7 +23,7 @@
 > - **Environmental Studies (`24HS510`):** Units 1 & 2 (Full)  
 > - **Theory of Computation (`24IS54`):** Units 1 & 2 (Full)
 
-🌐 **Live Website**: [https://ananthakshay.github.io/SEM5_NOTES/](https://ananthakshay.github.io/SEM5_NOTES/)
+🌐 **Live Website**: [https://konchigeriakash.github.io/Accetron/](https://konchigeriakash.github.io/Accetron/)
 
 ---
 
@@ -412,8 +412,8 @@ Clone the repository and run any simple static server:
 
 ```bash
 # Clone the repository
-git clone https://github.com/AnanthAkshay/SEM5_NOTES.git
-cd SEM5_NOTES
+git clone https://github.com/Konchigeriakash/Accetron.git
+cd Accetron
 
 # Preview with Python:
 python -m http.server 3000
@@ -437,7 +437,7 @@ The repository is pre-configured with relative paths and `.nojekyll` for GitHub 
    ```
 
 2. **Enable GitHub Pages**:
-   - Go to your repository on GitHub (`https://github.com/AnanthAkshay/SEM5_NOTES`).
+   - Go to your repository on GitHub (`https://github.com/Konchigeriakash/Accetron`).
    - Click **Settings** ➔ **Pages** (under *Code and automation*).
    - Under **Build and deployment**:
      - **Source**: `Deploy from a branch`
@@ -448,7 +448,7 @@ The repository is pre-configured with relative paths and `.nojekyll` for GitHub 
 3. **Verify Live Deployment**:
    Run the automated live site verification test suite against the deployed site:
    ```bash
-   node scripts/check_live.js https://ananthakshay.github.io/SEM5_NOTES/
+   node scripts/check_live.js https://konchigeriakash.github.io/Accetron/
    ```
 
 ---
@@ -463,6 +463,6 @@ The repository is pre-configured with relative paths and `.nojekyll` for GitHub 
 
 ## ⚖️ License & Attributions
 
-- **Study Notes & Notebooks**: Copyright &copy; 2024–2026 Akshay A. All rights reserved. Prepared for personal, non-commercial educational study only.
+- **Study Notes & Notebooks**: Copyright &copy; 2024–2026 Akash Konchigeri. All rights reserved. Prepared for personal, non-commercial educational study only.
 - **Curriculum & Exam Papers**: Original syllabus outlines, lecture presentations, and examination question papers are the intellectual property of the respective course faculty and Ramaiah Institute of Technology (MSRIT) / VTU.
 - **Third-Party Libraries & Fonts**: Distributed under open-source licenses (KaTeX: MIT, Rough.js: MIT, Handwritten Fonts: SIL OFL 1.1). See [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for full license details.

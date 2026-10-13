@@ -1,7 +1,7 @@
 {
-  "name": "sem5-notes",
+  "name": "accetron",
   "version": "1.0.0",
-  "description": "SEM 5 · ISE Notes Portal - Centralized study portal for 5th Semester ISE engineering students",
+  "description": "Accetron - Centralized study portal for 5th Semester ISE engineering students",
   "private": true,
   "scripts": {
     "verify": "python scripts/verify_cie1_gates.py",

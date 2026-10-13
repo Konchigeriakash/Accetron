@@ -213,7 +213,7 @@ function Card({ children, title }) {
 
 // Usage:
 <Card title="Student Profile">
-  <p>Name: Akshay</p>
+  <p>Name: Akash</p>
   <p>Department: ISE</p>
 </Card>
 ```
@@ -248,7 +248,7 @@ React checks state changes via **shallow reference equality** (`Object.is`). Mut
 
 ```javascript
 // A. Updating State Object Immutably:
-const [user, setUser] = useState({ name: 'Akshay', score: 85 });
+const [user, setUser] = useState({ name: 'Akash', score: 85 });
 const updateScore = (newScore) => {
   setUser(prev => ({
     ...prev,          // Copy existing properties

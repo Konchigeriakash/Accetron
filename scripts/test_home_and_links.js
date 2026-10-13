@@ -41,7 +41,11 @@ function startServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       let reqPath = decodeURIComponent(req.url.split('?')[0]);
-      if (reqPath.startsWith('/SEM5_NOTES/')) {
+      if (reqPath.startsWith('/Accetron/')) {
+        reqPath = reqPath.slice('/Accetron/'.length);
+      } else if (reqPath === '/Accetron') {
+        reqPath = '';
+      } else if (reqPath.startsWith('/SEM5_NOTES/')) {
         reqPath = reqPath.slice('/SEM5_NOTES/'.length);
       } else if (reqPath === '/SEM5_NOTES') {
         reqPath = '';

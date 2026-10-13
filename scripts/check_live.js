@@ -12,15 +12,15 @@
  *   node scripts/check_live.js [BASE_URL]
  * 
  * Examples:
- *   node scripts/check_live.js https://ananthakshay.github.io/SEM5_NOTES
- *   node scripts/check_live.js http://localhost:8088/SEM5_NOTES
+ *   node scripts/check_live.js https://konchigeriakash.github.io/Accetron
+ *   node scripts/check_live.js http://localhost:8088/Accetron
  */
 
 const { chromium } = require('playwright');
 const https = require('https');
 const http = require('http');
 
-const DEFAULT_BASE = 'https://ananthakshay.github.io/SEM5_NOTES';
+const DEFAULT_BASE = 'https://konchigeriakash.github.io/Accetron';
 const targetBase = (process.argv[2] || DEFAULT_BASE).replace(/\/+$/, '');
 
 const SUBJECTS = [

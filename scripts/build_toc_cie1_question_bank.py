@@ -14,7 +14,7 @@ import re
 import base64
 import fitz
 
-ROOT = r"C:\Dev\SEM5_NOTES-main"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOC_JSON = os.path.join(ROOT, "data", "pyq", "toc.json")
 OUT_ROOT = os.path.join(ROOT, "TOC_CIE1_Question_Bank.html")
 OUT_MAT = os.path.join(ROOT, "TOC_Materials", "TOC_CIE1_Question_Bank.html")

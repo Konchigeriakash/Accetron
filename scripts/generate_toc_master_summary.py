@@ -6,7 +6,8 @@ High-yield, mathematically rigorous exam summary for Theory of Computation (24IS
 
 import os
 
-TOC_MAT = r"c:\Dev\SEM5_NOTES-main\TOC_Materials"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TOC_MAT = os.path.join(ROOT, "TOC_Materials")
 TARGET_FILE = os.path.join(TOC_MAT, "TOC_EXAM_MASTER_SUMMARY.md")
 
 CONTENT = r"""# 🧠 Theory of Computation (24IS54) — Exam Master Revision Summary

@@ -32,7 +32,9 @@ function startServer() {
       let reqPath = req.url.split('?')[0];
       reqPath = decodeURIComponent(reqPath);
 
-      if (reqPath.startsWith('/SEM5_NOTES/')) {
+      if (reqPath.startsWith('/Accetron/')) {
+        reqPath = reqPath.replace('/Accetron/', '/');
+      } else if (reqPath.startsWith('/SEM5_NOTES/')) {
         reqPath = reqPath.replace('/SEM5_NOTES/', '/');
       }
 

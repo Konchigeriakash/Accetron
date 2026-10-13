@@ -14,7 +14,7 @@ import json
 import base64
 import fitz
 
-ROOT = r"C:\Dev\SEM5_NOTES-main"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RMIPR_JSON = os.path.join(ROOT, "data", "pyq", "rmipr.json")
 OUT_ROOT = os.path.join(ROOT, "RMIPR_CIE1_Question_Bank.html")
 OUT_MAT = os.path.join(ROOT, "RMIPR_Materials", "RMIPR_CIE1_Question_Bank.html")

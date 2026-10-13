@@ -2,7 +2,7 @@
 
 ## Executive Summary
 - **Total Pages Audited:** 24 units across all 8 subjects.
-- **Asset Loading (HTTP Status):** 100% PASS (0 asset failures across all 24 pages). CSS, JS, KaTeX CSS/JS/fonts, and images return HTTP 200 with valid MIME types under the `/SEM5_NOTES/` sub-path.
+- **Asset Loading (HTTP Status):** 100% PASS (0 asset failures across all 24 pages). CSS, JS, KaTeX CSS/JS/fonts, and images return HTTP 200 with valid MIME types under the `/Accetron/` sub-path.
 - **Console Errors:** 0 errors across all pages.
 - **Root Cause of Visual Breakdown:** **Markup Structure Inconsistency**.
   - 4 pages (**ML Units 1, 2, 3** and **TOC Unit 1**) use the canonical template structure (`.notes-container`, `.notes-sidebar`, `.notes-header-card`, `.notes-headline`, `.notes-section`, `ol.toc-list > li.toc-item > a`).
